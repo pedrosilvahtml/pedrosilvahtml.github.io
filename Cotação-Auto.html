@@ -104,6 +104,10 @@
 										<input type="tel" id="Telefone" autocomplete="tel" inputmode="tel" required />
 									</div>
 									<div>
+										<label class="qf-label" for="NIF">Número de Identificação Fiscal (NIF)</label>
+										<input type="text" id="NIF" autocomplete="off" inputmode="numeric" maxlength="9" pattern="[0-9]{9}" title="9 dígitos | 9 digits" required />
+									</div>
+									<div>
 										<label class="qf-label" for="DataNascimento">Data de Nascimento <small>| Date of Birth</small></label>
 										<input type="date" id="DataNascimento" autocomplete="bday" min="1900-01-01" required />
 									</div>
@@ -119,7 +123,7 @@
 									</div>
 									<div>
 										<label class="qf-label" for="CodigoPostal">Código Postal <small>| Postal Code</small></label>
-										<input type="text" id="CodigoPostal" autocomplete="postal-code" inputmode="numeric" placeholder="9370-612" pattern="[0-9]{4}-[0-9]{3}" title="Formato: 0000-000 | Format: 0000-000" required />
+										<input type="text" id="CodigoPostal" autocomplete="postal-code" inputmode="numeric" placeholder="0000-000" pattern="[0-9]{4}-[0-9]{3}" title="Formato: 0000-000 | Format: 0000-000" required />
 									</div>
 								</div>
 							</fieldset>
@@ -279,7 +283,8 @@
 			var $btn = $('#qfSubmit');
 			if ($btn.prop('disabled')) { return; }   // blocks double submits
 			$('#qfError').hide();
-			$btn.prop('disabled', true).val('A enviar... | Sending...');
+			$btn.prop('disabled', true);
+			$('#qfSubmitText').text(' A enviar... | Sending...');
 
 			function v(id) { return $.trim($('#' + id).val()); }
 
@@ -289,6 +294,7 @@
 
 			var data = {
 				"entry.2050492562": v('NomeCompleto'),
+				"entry.1427946566": v('NIF'),
 				"entry.1698073975": v('Email'),
 				"entry.370527646":  v('Telefone'),
 				"entry.1880792968": v('Morada'),
@@ -320,7 +326,8 @@
 					// Anything else, such as a timeout, means we should let the user retry.
 					if (xhr.status !== 0 && xhr.status !== 200) {
 						$('#qfError').show();
-						$btn.prop('disabled', false).val('Enviar pedido | Send request');
+						$btn.prop('disabled', false);
+						$('#qfSubmitText').text(' Enviar pedido | Send request');
 					}
 				}
 			});
