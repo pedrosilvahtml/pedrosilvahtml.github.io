@@ -22,6 +22,8 @@
 		<!-- Quote form styles (scoped to .qf so the rest of the template is untouched) -->
 		<style>
 			.qf { --blue:#042c62; --blue-soft:#eaf0f8; --line:#d3dae4; --error:#b3261e; max-width:760px; }
+			/* Centre the main column on desktop */
+			#main .inner > section, #main .inner > p { max-width:760px; margin-left:auto; margin-right:auto; }
 			.qf-intro { text-align:center; margin-bottom:2rem; }
 			.qf-intro h2 { margin-bottom:.4rem; }
 			.qf-intro p { margin:0; color:#5b6674; }
@@ -327,7 +329,7 @@
 					if (xhr.status !== 0 && xhr.status !== 200) {
 						$('#qfError').show();
 						$btn.prop('disabled', false);
-						$('#qfSubmitText').text(' Enviar pedido | Send request');
+						$('#qfSubmitText').text(' Enviar | Send');
 					}
 				}
 			});
