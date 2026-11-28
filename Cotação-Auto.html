@@ -1,0 +1,325 @@
+<!DOCTYPE HTML>
+<html lang="pt">
+	<head>
+		<title>Emprise Serviços - Seguros | Insurance</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!--[if lte IE 8]><script src="assets/js/ie/html5shiv.js"></script><![endif]-->
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<!--[if lte IE 9]><link rel="stylesheet" href="assets/css/ie9.css" /><![endif]-->
+		<!--[if lte IE 8]><link rel="stylesheet" href="assets/css/ie8.css" /><![endif]-->
+		<link rel="icon" type="image/png" href="images/favicon.png" />
+
+		<!-- Global site tag (gtag.js) - Google Analytics -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-4ZV1L8R3JR"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'G-4ZV1L8R3JR');
+		</script>
+
+		<!-- Quote form styles (scoped to .qf so the rest of the template is untouched) -->
+		<style>
+			.qf { --blue:#042c62; --blue-soft:#eaf0f8; --line:#d3dae4; --error:#b3261e; max-width:760px; }
+			.qf-intro { text-align:center; margin-bottom:2rem; }
+			.qf-intro h2 { margin-bottom:.4rem; }
+			.qf-intro p { margin:0; color:#5b6674; }
+
+			.qf fieldset { border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:6px; padding:1.25rem 1.25rem 1.5rem; margin:0 0 1.5rem; min-width:0; }
+			.qf legend { font-size:1.1rem; font-weight:600; color:var(--blue); padding:0 .5rem; margin-left:-.5rem; }
+			.qf legend small { font-weight:400; color:#5b6674; font-size:.85em; }
+
+			.qf-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem 1.25rem; }
+			.qf-full { grid-column:1 / -1; }
+			@media (max-width:640px) { .qf-grid { grid-template-columns:1fr; } .qf fieldset { padding:1rem 1rem 1.25rem; } }
+
+			.qf label.qf-label { display:block; margin:0 0 .35rem; font-weight:600; font-size:.95rem; color:#2b3440; }
+			.qf label.qf-label small { font-weight:400; color:#6b7684; }
+			.qf input[type=text], .qf input[type=email], .qf input[type=tel], .qf input[type=date], .qf textarea { width:100%; height:auto; min-height:3rem; font-size:16px; /* 16px stops iOS zooming on focus */ }
+			.qf textarea { min-height:5.5rem; }
+			.qf input:focus, .qf textarea:focus { border-color:var(--blue); box-shadow:0 0 0 2px var(--blue-soft); }
+			.qf input:user-invalid, .qf textarea:user-invalid { border-color:var(--error); box-shadow:0 0 0 2px #fbe9e7; }
+			.qf .qf-hint { margin:.35rem 0 0; font-size:.85rem; color:#6b7684; }
+
+			/* Example-image helper */
+			.qf details { margin-top:.5rem; }
+			.qf summary { cursor:pointer; color:var(--blue); font-size:.9rem; font-weight:600; padding:.3rem 0; list-style:none; }
+			.qf summary::-webkit-details-marker { display:none; }
+			.qf summary::before { content:"\f059"; font-family:FontAwesome; margin-right:.4rem; }
+			.qf details[open] summary::before { content:"\f057"; }
+			.qf details img { display:block; max-width:100%; height:auto; margin-top:.5rem; border:1px solid var(--line); border-radius:6px; }
+
+			/* Consent + submit */
+			.qf-consent { margin:0 0 1.25rem; }
+			.qf-submit { width:100%; min-height:3.4rem; background:var(--blue); color:#fff !important; font-size:1.05rem; border-radius:6px; box-shadow:none !important; }
+			.qf-submit:hover { background:#0a4a9e; }
+			.qf-submit[disabled] { opacity:.65; cursor:wait; }
+			.qf-error { display:none; margin:0 0 1rem; padding:.75rem 1rem; border-radius:6px; background:#fbe9e7; color:var(--error); }
+			.qf-legal { font-size:.8rem; color:#6b7684; margin-top:1.5rem; }
+			.qf-legal p { margin:0 0 .5rem; }
+		</style>
+	</head>
+	<body>
+
+		<!-- Wrapper -->
+		<div id="wrapper">
+
+			<!-- Main -->
+			<div id="main">
+				<div class="inner">
+
+					<!-- Header -->
+					<header id="header">
+						<a href="index.html" class="logo"><strong>Emprise</strong> Serviços - <small>Promotor de Serviços</small></a>
+						<ul class="icons">
+							<li><a href="https://www.facebook.com/EmpriseServicos/" class="icon fa-facebook"><span class="label">Facebook</span></a></li>
+						</ul>
+					</header>
+
+					<!-- Quote form -->
+					<section class="qf">
+						<header class="qf-intro">
+							<i class="fa fa-car fa-2x" aria-hidden="true" style="color:#042c62"></i>
+							<h2>Pedido de Cotação | Quote Request</h2>
+							<p><b>Seguro Automóvel | Car Insurance</b></p>
+							<p>Preencha os dados abaixo e entraremos em contacto | Fill in the details below and we will get back to you</p>
+						</header>
+
+						<form id="quoteForm" onsubmit="postContactToGoogle(event)" autocomplete="on">
+
+							<fieldset>
+								<legend>Dados pessoais <small>| Personal details</small></legend>
+								<div class="qf-grid">
+									<div class="qf-full">
+										<label class="qf-label" for="NomeCompleto">Nome Completo <small>| Full Name</small></label>
+										<input type="text" id="NomeCompleto" autocomplete="name" required />
+									</div>
+									<div>
+										<label class="qf-label" for="Email">Email</label>
+										<input type="email" id="Email" autocomplete="email" inputmode="email" required />
+									</div>
+									<div>
+										<label class="qf-label" for="Telefone">Telefone <small>| Phone number</small></label>
+										<input type="tel" id="Telefone" autocomplete="tel" inputmode="tel" required />
+									</div>
+									<div>
+										<label class="qf-label" for="DataNascimento">Data de Nascimento <small>| Date of Birth</small></label>
+										<input type="date" id="DataNascimento" autocomplete="bday" min="1900-01-01" required />
+									</div>
+								</div>
+							</fieldset>
+
+							<fieldset>
+								<legend>Morada <small>| Address</small></legend>
+								<div class="qf-grid">
+									<div class="qf-full">
+										<label class="qf-label" for="Morada">Morada <small>| Address</small></label>
+										<input type="text" id="Morada" autocomplete="street-address" required />
+									</div>
+									<div>
+										<label class="qf-label" for="CodigoPostal">Código Postal <small>| Postal Code</small></label>
+										<input type="text" id="CodigoPostal" autocomplete="postal-code" inputmode="numeric" placeholder="9370-612" pattern="[0-9]{4}-[0-9]{3}" title="Formato: 0000-000 | Format: 0000-000" required />
+									</div>
+								</div>
+							</fieldset>
+
+							<fieldset>
+								<legend>Carta de Condução <small>| Driver's License</small></legend>
+								<div class="qf-grid">
+									<div>
+										<label class="qf-label" for="NumeroCarta">Nº da Carta <small>| License Number</small></label>
+										<input type="text" id="NumeroCarta" autocomplete="off" required />
+										<details>
+											<summary>Onde encontro o Nº da Carta? | Where do I find it?</summary>
+											<img src="images/seguros/drivers-number-sample.jpg" alt="Exemplo da localização do Nº da Carta | Example of where to find the license number" loading="lazy" />
+										</details>
+									</div>
+									<div>
+										<label class="qf-label" for="DataCarta">Data da Carta (B) <small>| (B) License Date</small></label>
+										<input type="date" id="DataCarta" min="1900-01-01" required />
+										<details>
+											<summary>Onde encontro a Data da Carta? | Where do I find it?</summary>
+											<img src="images/seguros/drivers-date-sample.jpg" alt="Exemplo da localização da Data da Carta | Example of where to find the license date" loading="lazy" />
+										</details>
+									</div>
+								</div>
+							</fieldset>
+
+							<fieldset>
+								<legend>Veículo e coberturas <small>| Vehicle and coverage</small></legend>
+								<div class="qf-grid">
+									<div class="qf-full">
+										<label class="qf-label" for="Matricula">Matrícula <small>| License Plate Number</small></label>
+										<input type="text" id="Matricula" autocomplete="off" autocapitalize="characters" placeholder="00-AA-00" required />
+									</div>
+									<div class="qf-full">
+										<label class="qf-label" for="Coberturas">Coberturas <small>| Coverage</small></label>
+										<textarea id="Coberturas" rows="3" required></textarea>
+										<p class="qf-hint">
+											Escolha: Base sem Quebra de Vidros, Base com Quebra de Vidros, ou Top com Danos Próprios.<br />
+											Choose: Base without Glass Breakage, Base with Glass Breakage, or Top Fully Comprehensive.
+										</p>
+									</div>
+								</div>
+							</fieldset>
+
+							<div class="qf-consent">
+								<input type="checkbox" id="Consentimento" required />
+								<label for="Consentimento">Aceito o tratamento dos meus dados pessoais para efeitos de cotação | I agree to the processing of my personal data for the purpose of this quote</label>
+							</div>
+
+							<div class="qf-error" id="qfError" role="alert">
+								Não foi possível enviar o pedido. Tente novamente ou contacte-nos por telefone. | We could not send your request. Please try again or call us.
+							</div>
+							
+							
+							<button type="submit" id="qfSubmit" class="qf-submit"><i class="fa fa-paper-plane" aria-hidden="true"></i><span id="qfSubmitText"> Enviar pedido | Send request</span></button>
+						</form>
+					</section>
+					<section style="max-width:760px; margin-top:1rem; padding:1.25rem 1.5rem; background:#eaf0f8; border-left:4px solid #042c62; border-radius:6px;">
+						<h3 style="margin:0 0 .5rem; color:#042c62;">
+							<i class="fa fa-comments" aria-hidden="true"></i>
+							O seu caso é diferente? | Is your case different?
+						</h3>
+						<p style="margin:0 0 .5rem;">
+							Se o seu pedido de cotação não se enquadra nos padrões deste simulador, contacte-nos diretamente e ajudamos com uma proposta à medida.
+						</p>
+						<p style="margin:0 0 1rem; color:#5b6674;">
+							If your quote request does not fit the standards of this simulator, contact us directly and we will help with a tailored proposal.
+						</p>
+						<p style="margin:0;">
+							<i class="fa fa-phone" aria-hidden="true"></i>
+							<a href="tel:+351968377262">(+351) 968 377 262</a> &nbsp;|&nbsp;
+							<a href="tel:+351291100095">(+351) 291 100 095</a><br />
+							<i class="fa fa-envelope-o" aria-hidden="true"></i>
+							<a href="mailto:empriseservicos@gmail.com">empriseservicos@gmail.com</a>
+						</p>
+					</section>
+					<br>
+					<section>
+						<div class="qf-legal">
+							<p>EN | By submitting any form, you agree that your personal data will be used to process your request in accordance with the General Data Protection Regulation (GDPR). We will not share your data with third parties except where required to fulfill your request.</p>
+							<p>PT | Ao submeter qualquer formulário, concorda que os seus dados pessoais serão utilizados para processar o seu pedido em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD). Não partilharemos os seus dados com terceiros, exceto quando necessário para cumprir o seu pedido.</p>
+						</div>
+					</section>
+
+				</div>
+			</div>
+
+			<!-- Sidebar -->
+			<div id="sidebar">
+				<div class="inner">
+
+					<!-- Menu -->
+					<nav id="menu">
+						<header class="major">
+							<img src="images/logo.png" height="80" width="80" alt="Emprise Serviços" /><br>
+							<h2>Serviços | Services</h2>
+						</header>
+						<ul>
+							<li><a href="index.html"><i class="fa fa-undo fa-2x" aria-hidden="true" style="color:#042c62"></i></a></li>
+							<li><a href="Seguros.html">Seguros | Insurance</a></li>
+							<li><a href="AlojamentoLocal.html">Alojamento Local | Vacation Homes</a></li>
+							<li><a href="AlojamentoGestao.html">Gestão de Alojamentos | Property Management</a></li>
+							<li><a href="Taxi.html">Taxi Service</a></li>
+							<li><a href="RentaCar.html">Rent a Car</a></li>
+							<li><a href="Contactos.html">Contactos</a></li>
+						</ul>
+					</nav>
+
+					<section>
+						<header class="major">
+							<h2>Contactos | Contacts</h2>
+						</header>
+						<ul class="contact">
+							<li class="fa-envelope-o"><a href="mailto:empriseservicos@gmail.com">empriseservicos@gmail.com</a></li>
+							<li class="fa-phone">(+351) 291 100 095 | (+351) 291 606 115</li>
+							<li class="fa-phone">(+351) 968 377 262</li>
+							<li class="fa-home">
+								Caminho do Lombo da Rocha Nº133A<br />
+								9370-612<br />
+								Prazeres<br />
+							</li>
+							<li class="fa-home">
+								Rua Padre José Eduardo Faria Nº30<br />
+								9370-050<br />
+								Arco da Calheta<br />
+							</li>
+						</ul>
+					</section>
+
+					<footer id="footer">
+						<p class="copyright">Design by <a href="https://html5up.net">HTML5 UP</a></p>
+					</footer>
+
+				</div>
+			</div>
+
+		</div>
+
+		<!-- Scripts -->
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/skel.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
+		<script src="assets/js/main.js"></script>
+
+		<!-- Form -->
+		<script>
+		function postContactToGoogle(event) {
+			event.preventDefault();
+
+			var $btn = $('#qfSubmit');
+			if ($btn.prop('disabled')) { return; }   // blocks double submits
+			$('#qfError').hide();
+			$btn.prop('disabled', true).val('A enviar... | Sending...');
+
+			function v(id) { return $.trim($('#' + id).val()); }
+
+			// Date inputs give "YYYY-MM-DD"; Google Forms also wants the parts split
+			var nasc  = v('DataNascimento').split('-');
+			var carta = v('DataCarta').split('-');
+
+			var data = {
+				"entry.2050492562": v('NomeCompleto'),
+				"entry.1698073975": v('Email'),
+				"entry.370527646":  v('Telefone'),
+				"entry.1880792968": v('Morada'),
+				"entry.1042930001": v('CodigoPostal'),
+				"entry.483334064":  v('DataNascimento'),
+				"entry.483334064_year":  nasc[0],
+				"entry.483334064_month": nasc[1],
+				"entry.483334064_day":   nasc[2],
+				"entry.422466547":  v('DataCarta'),
+				"entry.422466547_year":  carta[0],
+				"entry.422466547_month": carta[1],
+				"entry.422466547_day":   carta[2],
+				"entry.1365521270": v('NumeroCarta'),
+				"entry.1333542052": v('Matricula').toUpperCase(),
+				"entry.1200748209": v('Coberturas')
+			};
+
+			function done() { window.location.replace("FormSent.html"); }
+
+			$.ajax({
+				url: "https://docs.google.com/forms/d/e/1FAIpQLSc6s3DIsNeowmTwz95xHSkAztp-6cshdtnvSqkxQizAn6p2Uw/formResponse",
+				data: data,
+				type: "POST",
+				dataType: "xml",
+				timeout: 15000,
+				statusCode: { 0: done, 200: done },
+				error: function (xhr, status) {
+					// Status 0 (blocked cross-origin reply) is handled above and counts as sent.
+					// Anything else, such as a timeout, means we should let the user retry.
+					if (xhr.status !== 0 && xhr.status !== 200) {
+						$('#qfError').show();
+						$btn.prop('disabled', false).val('Enviar pedido | Send request');
+					}
+				}
+			});
+		}
+		</script>
+
+	</body>
+</html>
