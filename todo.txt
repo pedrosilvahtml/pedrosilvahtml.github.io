@@ -1,5 +1,5 @@
-> Finalizar Implementações Página Seguros
-> Finalizar Index
+
+> Adicionar NIF Forms (ok)
 > Adicionar Form Seguro Mota
 > Adicionar Form Seguro Casa
 > Adicionar Form Seguro RC AL
@@ -7,5 +7,7 @@
 > Adicionar Form Seguro Saúde
 > Adicionar Form Seguro Viagem
 > Adicionar Form Seguro Vida Crédito Casa
-> Adicionar NIF Forms (ok)
+
+> Finalizar Implementações Página Seguros
+> Finalizar Index
 > Full Website Restructuring
