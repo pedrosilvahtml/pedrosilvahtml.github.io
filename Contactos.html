@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="pt">
 	<head>
 		<title>Emprise Serviços - Contactos</title>
 		<meta charset="utf-8" />
@@ -7,110 +7,231 @@
 		<!--[if lte IE 8]><script src="assets/js/ie/html5shiv.js"></script><![endif]-->
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<!--[if lte IE 9]><link rel="stylesheet" href="assets/css/ie9.css" /><![endif]-->
-		<!--[if lte IE 8]><link rel="stylesheet" href="assets/css/ie8.css" /><![endif]-->
-        <link rel="icon"  type="images/png" href="images/favicon.png" />
-		<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4ZV1L8R3JR"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+		<!--[if lte IE 8]><link rel="stylesheet" href="assets/js/ie/ie8.css" /><![endif]-->
+		<link rel="icon" type="image/png" href="images/favicon.png" />
 
-  gtag('config', 'G-4ZV1L8R3JR');
-</script>
+		<!-- Google Analytics -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-4ZV1L8R3JR"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'G-4ZV1L8R3JR');
+		</script>
+
+		<!-- Scoped styles (same design language as the homepage; does not affect #sidebar) -->
+		<style>
+			:root {
+				--brand-navy: #042c62;
+				--brand-navy-light: #0a428c;
+				--brand-gold: #c59b27;
+				--brand-gold-bright: #e0b63e;
+				--brand-surface: #f8fafc;
+				--brand-border: #e2e8f0;
+				--text-dark: #1e293b;
+				--text-muted: #64748b;
+				--error: #b3261e;
+			}
+
+			/* Language Switcher */
+			.lang-switcher { display: inline-flex; background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: 20px; padding: 3px; margin-right: 12px; vertical-align: middle; }
+			.lang-btn { border: none !important; background: transparent !important; box-shadow: none !important; padding: 4px 12px !important; height: auto !important; line-height: 1.4 !important; font-size: 0.75em !important; font-weight: 700 !important; border-radius: 16px !important; color: var(--text-muted) !important; cursor: pointer; transition: all 0.2s ease; }
+			.lang-btn:hover { color: var(--brand-gold) !important; }
+			.lang-btn.active { background: var(--brand-navy) !important; color: #ffffff !important; }
+			.lang-btn.active:hover { color: var(--brand-gold-bright) !important; }
+
+			/* Compact Hero */
+			.compact-hero { padding: 1.8em 0 1.2em 0 !important; border-bottom: none !important; }
+			.compact-hero h1 { font-size: 2.1em; color: var(--brand-navy); margin-bottom: 0.25em; line-height: 1.2; }
+			.compact-hero p { color: var(--text-muted); font-size: 1.05em; margin-bottom: 0; max-width: 680px; }
+
+			/* Quick contact cards (same look as the homepage sub-cards) */
+			.sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 1.8em 0; }
+			.sub-item { background: #ffffff; border: 1px solid var(--brand-border); border-radius: 10px; padding: 1.2em; display: flex; flex-direction: column; justify-content: space-between; }
+			.sub-item h4 { color: var(--brand-navy); margin: 0 0 0.45em 0; font-size: 0.98em; display: flex; align-items: center; gap: 8px; }
+			.sub-item h4 .fa { color: var(--brand-gold); }
+			.sub-item p { font-size: 0.86em; color: var(--text-muted); margin: 0 0 0.7em 0; line-height: 1.45; }
+			.sub-link, .sub-link:link, .sub-link:visited { display: block; font-size: 0.9em; font-weight: 700; color: var(--brand-navy) !important; text-decoration: none; border-bottom: none !important; padding: 0.25em 0; transition: color 0.2s ease; }
+			.sub-link:hover, .sub-link:focus { color: var(--brand-gold) !important; text-decoration: underline; }
+
+			/* Panels (form + map) */
+			.showcase-panel { background: var(--brand-surface); border: 1px solid var(--brand-border); border-radius: 14px; padding: 2em; scroll-margin-top: 1rem; }
+			.panel-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1em; border-bottom: 1px solid var(--brand-border); padding-bottom: 1.2em; margin-bottom: 1.5em; }
+			.panel-header h2 { margin: 0 0 0.25em 0; color: var(--brand-navy); font-size: 1.5em; }
+			.panel-header p { margin: 0; color: var(--text-muted); max-width: 600px; }
+			.panel-cta-group { display: flex; gap: 10px; flex-wrap: wrap; }
+			.btn-navy, .btn-navy:link, .btn-navy:visited { background-color: var(--brand-navy) !important; color: #ffffff !important; box-shadow: none !important; border-radius: 8px !important; padding: 0 1.4em !important; height: 2.9em !important; line-height: 2.9em !important; font-size: 0.82em !important; transition: background-color 0.2s ease, color 0.2s ease !important; }
+			.btn-navy:hover, .btn-navy:focus, .btn-navy:active { background-color: var(--brand-navy-light) !important; color: var(--brand-gold-bright) !important; }
+
+			/* Section heading */
+			.block-head { margin: 0.4em 0 0.9em 0; }
+			.block-head h2 { margin: 0 0 0.2em 0; color: var(--brand-navy); font-size: 1.5em; }
+			.block-head p { margin: 0; color: var(--text-muted); }
+
+			/* Office selector (same cards as the homepage selector) */
+			.pillar-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 0 0 1.2em 0; }
+			.pillar-card { background: #ffffff; border: 2px solid var(--brand-border); border-radius: 12px; padding: 1.2em 1em; cursor: pointer; transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation; display: flex; flex-direction: column; text-align: left; }
+			@media (hover: hover) {
+				.pillar-card:hover { border-color: var(--brand-gold); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(4, 44, 98, 0.08); }
+				.pillar-card:hover h3, .pillar-card:hover .pillar-icon { color: var(--brand-gold); }
+				.pillar-card.active:hover { border-color: var(--brand-gold); }
+				.pillar-card.active:hover h3, .pillar-card.active:hover .pillar-icon { color: var(--brand-gold-bright); }
+			}
+			.pillar-card.active { background: var(--brand-navy); border-color: var(--brand-navy); color: #ffffff; box-shadow: 0 10px 25px rgba(4, 44, 98, 0.18); }
+			.pillar-icon { font-size: 1.6em; color: var(--brand-navy); margin-bottom: 0.45em; transition: color 0.2s ease; }
+			.pillar-card.active .pillar-icon { color: #ffffff; }
+			.pillar-card h3 { font-size: 1.05em; margin: 0 0 0.25em 0; color: var(--text-dark); font-weight: 700; transition: color 0.2s ease; }
+			.pillar-card.active h3 { color: #ffffff; }
+			.pillar-card span.subtitle { display: block; margin-top: 0.1em; font-size: 0.82em; color: var(--text-muted); line-height: 1.35; }
+			.pillar-card.active span.subtitle { color: rgba(255, 255, 255, 0.82); }
+			.map-frame { display: block; width: 100%; height: 380px; border: 0; border-radius: 10px; background: #e2e8f0; }
+
+			/* Contact form */
+			.cf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.25rem; }
+			.cf-full { grid-column: 1 / -1; }
+			.cf label.cf-label { display: block; margin: 0 0 0.35rem 0; font-weight: 600; font-size: 0.95rem; color: var(--text-dark); }
+			.cf input[type=text], .cf input[type=email], .cf input[type=tel], .cf textarea { width: 100%; height: auto; min-height: 3rem; font-size: 16px; background: #ffffff; }
+			.cf textarea { min-height: 8rem; }
+			.cf input:focus, .cf textarea:focus { border-color: var(--brand-navy); box-shadow: 0 0 0 2px rgba(4, 44, 98, 0.12); }
+			.cf input:user-invalid, .cf textarea:user-invalid { border-color: var(--error); box-shadow: 0 0 0 2px #fbe9e7; }
+			.cf-error { display: none; margin: 0 0 1rem 0; padding: 0.75rem 1rem; border-radius: 6px; background: #fbe9e7; color: var(--error); }
+			.cf-submit { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-width: 14em; height: 3.2em; padding: 0 2em; background: var(--brand-navy) !important; color: #ffffff !important; font-size: 0.95em; font-weight: 700; letter-spacing: normal; text-transform: none; border-radius: 8px; box-shadow: none !important; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+			.cf-submit:hover { background: var(--brand-navy-light) !important; color: var(--brand-gold-bright) !important; }
+			.cf-submit[disabled] { opacity: 0.65; cursor: wait; }
+
+			@media screen and (max-width: 640px) {
+				.cf-grid { grid-template-columns: 1fr; }
+				.cf-submit { width: 100%; }
+				.map-frame { height: 300px; }
+			}
+			@media screen and (max-width: 540px) {
+				.showcase-panel { padding: 1.3em; }
+			}
+		</style>
 	</head>
 	<body>
 
 		<!-- Wrapper -->
-			<div id="wrapper">
+		<div id="wrapper">
 
-				<!-- Main -->
-					<div id="main">
-						<div class="inner">
+			<!-- Main -->
+			<div id="main">
+				<div class="inner">
 
-							<!-- Header -->
-								<header id="header">
-									<a href="index.html" class="logo"><strong>Emprise</strong> Serviços</small></a>
-									<ul class="icons">
-										<li><a href="https://www.facebook.com/EmpriseServicos/" class="icon fa-facebook"><span class="label">Facebook</span></a></li>
-									</ul>
-								</header>
-                            
-                            
-							<!-- Section -->
-								<section>
-									<header class="major">
-										<h2>Contactos</h2>
-									</header>
-                                
-                               
-                                        
-                                <h3>Email:</h3> <a href=mailto:empriseservicos@gmail.com>empriseservicos@gmail.com</a>
-                                <br />
-                                <br/><h3>Telefone:</h3>
-                                    <p>(+351) 291 606 115 <br />
-                                (+351) 968 377 262 <br />
-                                (+351) 291 100 095</p>
-                            
-								<header class="major">
-									<h2>Os nossos escritórios</h2>
-								</header>
-                                    <h3>Escritório Arco da Calheta</h3>
-                                            <p>
-												9370-050<br />
-												Arco Da Calheta<br />
-												Rua Padre José Eduardo Faria Nº30<br /><br />
-											</p>
-                                    <div class="row">
-                                    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1678.4684914756597!2d-17.148312599201954!3d32.71430219683813!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x93306288b2d0bc2d!2sEmprise+Servi%C3%A7os!5e0!3m2!1spt-PT!2spt!4v1497185881626" class="responsive" frameborder="0" style="float:leg" allowfullscreen></iframe>
-                                    </div>
-									<br>
-									<br>
-                                    <h3>Escritório Prazeres</h3>
-                                            <p>
-												9370-612<br />
-												Prazeres<br />
-												Caminho do Lombo da Rocha Nº133A<br /><br />
-											</p>
-                                    <div class="row">
-                                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3355.471556815448!2d-17.208011685221265!3d32.75321998097912!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzLCsDQ1JzExLjYiTiAxN8KwMTInMjEuMCJX!5e0!3m2!1spt-PT!2spt!4v1540484513669" class="responsive" frameborder="0" style="border:0" allowfullscreen></iframe>              
-                                    </div>
-											
-
-									
-								</section> 
-                                    
-  
-                                <section>
-									<header class="major">
-										<h2>Formulário de Contacto</h2>
-									</header>
-									
-								<form id="formRequest" onSubmit="postContactToGoogle()">
-                                Nome:<br/>
-                                <input type="text" name="Nome" id="Nome" maxlength="100"  placeholder="" required><br/>
-
-                                Email:<br/>
-                                <input type="text" name="Email" id="Email" maxlength="100" placeholder="" required><br/>
-                                    
-                                Telefone:<br/>
-                                <input type="text" name="Telefone" id="Telefone" maxlength="100" placeholder="" required><br/>
-                                
-                                <div class="12u$">
-								<textarea name="Mensagem" id="Mensagem" placeholder="Escreva aqui a sua mensagem." rows="6" required></textarea>
+					<!-- Header -->
+					<header id="header">
+						<a href="index.html" class="logo"><strong>Emprise</strong> Serviços</a>
+						<ul class="icons">
+							<li>
+								<div class="lang-switcher" role="group" aria-label="Language Selector">
+									<button type="button" class="lang-btn active" data-lang="pt" onclick="setLanguage('pt')">PT</button>
+									<button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
 								</div>
-                                 <br/>    
-               
-                                <center>
-                                <input type="Submit" name="Submit" id="Submit" value="Send"/>
-                                <!--<input type="reset" value="Limpar"/>-->
-                                </center>
+							</li>
+							<li><a href="https://www.facebook.com/EmpriseServicos/" class="icon fa-facebook" target="_blank" rel="noopener"><span class="label">Facebook</span></a></li>
+						</ul>
+					</header>
 
-                                </form>
+					<!-- Compact Welcome Banner -->
+					<section class="compact-hero">
+						<h1 data-i18n="hero_title">Fale connosco</h1>
+						<p data-i18n="hero_subtitle">Escolha a forma que lhe for mais conveniente ou deixe-nos uma mensagem.</p>
+					</section>
 
-                                </section>
-								
-								<section>
+					<!-- Offices -->
+					<div class="block-head">
+						<h2 data-i18n="o_title">Os nossos escritórios</h2>
+						<p data-i18n="o_sub">Escolha um escritório para ver a localização.</p>
+					</div>
+
+					<div class="pillar-grid" id="offices" role="tablist">
+						<div class="pillar-card active" role="tab" tabindex="0" aria-selected="true" data-office="calheta" onclick="selectOffice('calheta')">
+							<div>
+								<div class="pillar-icon"><i class="fa fa-map-marker"></i></div>
+								<h3 data-i18n="o_calheta">Escritório Arco da Calheta</h3>
+							</div>
+							<span class="subtitle">Rua Padre José Eduardo Faria Nº30</span>
+						</div>
+						<div class="pillar-card" role="tab" tabindex="0" aria-selected="false" data-office="prazeres" onclick="selectOffice('prazeres')">
+							<div>
+								<div class="pillar-icon"><i class="fa fa-map-marker"></i></div>
+								<h3 data-i18n="o_prazeres">Escritório Prazeres</h3>
+							</div>
+							<span class="subtitle">Caminho do Lombo da Rocha Nº133A</span>
+						</div>
+					</div>
+
+					<div id="office-panel" class="showcase-panel" role="tabpanel" aria-live="polite">
+						<!-- Populated automatically via JS -->
+					</div>
+
+					<!-- Quick contact -->
+					<div class="sub-grid">
+						<div class="sub-item">
+							<div>
+								<h4><i class="fa fa-phone" aria-hidden="true"></i> <span data-i18n="c_phone">Telefone</span></h4>
+								<p data-i18n="c_phone_d">Ligue-nos diretamente.</p>
+								<a class="sub-link" href="tel:+351968377262">(+351) 968 377 262</a>
+								<a class="sub-link" href="tel:+351291100095">(+351) 291 100 095</a>
+								<a class="sub-link" href="tel:+351291606115">(+351) 291 606 115</a>
+							</div>
+						</div>
+						<div class="sub-item">
+							<div>
+								<h4><i class="fa fa-envelope-o" aria-hidden="true"></i> <span data-i18n="c_mail">Email</span></h4>
+								<p data-i18n="c_mail_d">Escreva-nos a qualquer momento.</p>
+								<a class="sub-link" href="mailto:empriseservicos@gmail.com">empriseservicos@gmail.com</a>
+							</div>
+						</div>
+						<div class="sub-item">
+							<div>
+								<h4><i class="fa fa-facebook-official" aria-hidden="true"></i> <span data-i18n="c_fb">Facebook</span></h4>
+								<p data-i18n="c_fb_d">Acompanhe as nossas novidades.</p>
+								<a class="sub-link" href="https://www.facebook.com/EmpriseServicos/" target="_blank" rel="noopener" data-i18n="c_fb_link">Abrir página →</a>
+							</div>
+						</div>
+					</div>
+
+					<!-- Contact form -->
+					<div class="showcase-panel cf">
+						<div class="panel-header">
+							<div>
+								<h2 data-i18n="f_title">Envie-nos uma mensagem</h2>
+								<p data-i18n="f_sub">Preencha o formulário e entraremos em contacto consigo.</p>
+							</div>
+						</div>
+
+						<form id="contactForm" onsubmit="postContactToGoogle(event)" autocomplete="on">
+							<div class="cf-grid">
+								<div class="cf-full">
+									<label class="cf-label" for="Nome" data-i18n="f_name">Nome</label>
+									<input type="text" id="Nome" maxlength="100" autocomplete="name" required />
+								</div>
+								<div>
+									<label class="cf-label" for="Email" data-i18n="f_email">Email</label>
+									<input type="email" id="Email" maxlength="100" autocomplete="email" inputmode="email" required />
+								</div>
+								<div>
+									<label class="cf-label" for="Telefone" data-i18n="f_phone">Telefone</label>
+									<input type="tel" id="Telefone" maxlength="100" autocomplete="tel" inputmode="tel" required />
+								</div>
+								<div class="cf-full">
+									<label class="cf-label" for="Mensagem" data-i18n="f_msg">Mensagem</label>
+									<textarea id="Mensagem" rows="6" required></textarea>
+								</div>
+								<div class="cf-full">
+									<input type="checkbox" id="Consentimento" required />
+									<label for="Consentimento" data-i18n="f_consent">Aceito o tratamento dos meus dados pessoais para efeitos de resposta ao meu pedido</label>
+								</div>
+								<div class="cf-full">
+									<div class="cf-error" id="cfError" role="alert" data-i18n="f_error">Não foi possível enviar a mensagem. Tente novamente ou contacte-nos por telefone.</div>
+									<button type="submit" id="cfSubmit" class="cf-submit"><i class="fa fa-paper-plane" aria-hidden="true"></i><span id="cfSubmitText" data-i18n="f_send">Enviar mensagem</span></button>
+								</div>
+							</div>
+						</form>
+					</div>
+
+					<section>
 								<p style="font-size: 12px;">
 									EN | By submitting any form, you agree that your personal data will be used to process your request in accordance with General Data Protection Regulation (GDPR).
 									We will not share your data with third parties except where required to fulfill your request.
@@ -119,84 +240,238 @@
 									PT | Ao submeter qualquer formulário, concorda que os seus dados pessoais serão utilizados para processar o seu pedido em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD).
 									Não partilharemos os seus dados com terceiros, exceto quando necessário para cumprir o seu pedido.
 								</p>
-							</section>   
-                                    
-						</div>
-					</div>
+							</section>
 
-								<!-- Sidebar -->
-								<div id="sidebar">
-									<div class="inner">
-			
-										<!-- Menu -->
-											<nav id="menu">
-												<header class="major">
-													<img src="images/logo.png" height="80" width="80"/><br>
-													<h2>Serviços | Services</h2>
-												</header>
-												<ul>
-													<li><a href="index.html"><i class="fa fa-chevron-circle-left fa-2x" aria-hidden="true" style="color:#042c62"></i></a></li>
-													<li><a href="Seguros.html">Seguros | Insurance</a></li>
-													<li><a href="AlojamentoLocal.html">Alojamento Local | Vacation Homes</a></li>
-													<li><a href="AlojamentoGestao.html">Gestão de Alojamentos | Property Management</a></li>
-													<li><a href="Taxi.html">Taxi Service</a></li>
-													<li><a href="RentaCar.html">Rent a Car</a></li>
-													<li><a href="Contactos.html">Contactos</a></li>
-												</ul>
-											</nav>
-											<section>
-												<header class="major">
-													<h2>Contactos | Contacts</h2>
-												</header>
-												<ul class="contact">
-													<li class="fa-envelope-o"><a href="mailto:empriseservicos@gmail.com">empriseservicos@gmail.com</a></li>
-													<li class="fa-phone">(+351) 291 100 095 | (+351) 291 606 115</li>
-													<li class="fa-phone">(+351) 968 377 262</li>
-													<li class="fa-home">
-															Caminho do Lombo da Rocha Nº133A<br />
-															9370-612<br />
-															Prazeres<br />		
-			
-													<li class="fa-home">
-															Rua Padre José Eduardo Faria Nº30<br />
-															9370-050<br />
-															Arco da Calheta<br />												
-												</ul>
-											</section>
-											
-											<footer id="footer">
-												<p class="copyright">Design by <a href="https://html5up.net">HTML5 UP</a></p>
-											</footer>
-										
-			
-									</div>
-								</div>
-							<!-- Sidebar -->
+				</div>
 			</div>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/skel.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
-			<script src="assets/js/main.js"></script>
-        
-        <!--  Form -->
-            <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js">
-            </script>
-            <script>
-            function postContactToGoogle() {
-			event.preventDefault();
-            var Nome=$('#Nome').val();
-            var Email=$('#Email').val();
-            var Telefone=$('#Telefone').val();
-            var Mensagem=$('#Mensagem').val();   
+			<!-- Sidebar (Kept Exactly As Provided) -->
+			<div id="sidebar">
+				<div class="inner">
 
-            $.ajax({
-            url:"https://docs.google.com/forms/d/18NGLgn4MWk4JvSdZJBkKNyPR1d69iI6c0fDYooCLe4g/formResponse",data:{"entry.2050492562":Nome,"entry.1698073975":Email,"entry.370527646":Telefone,"entry.483334064":Mensagem},type:"POST",dataType:"xml",statusCode: {0:function() { window.location.replace("FormSent.html");},200:function(){window.location.replace("FormSent.html");}}
-            });
-            }
-            </script>
+					<!-- Menu -->
+					<nav id="menu">
+						<header class="major">
+							<img src="images/logo.png" height="80" width="80" alt="Emprise Serviços Logo" /><br>
+							<h2>Serviços | Services</h2>
+						</header>
+						<ul>
+							<li><a href="index.html"><i class="fa fa-chevron-circle-left fa-2x" aria-hidden="true" style="color:#042c62"></i></a></li>
+							<li><a href="Seguros.html">Seguros | Insurance</a></li>
+							<li><a href="AlojamentoLocal.html">Alojamento Local | Vacation Homes</a></li>
+							<li><a href="AlojamentoGestao.html">Gestão de Alojamentos | Property Management</a></li>
+							<li><a href="Taxi.html">Taxi Service</a></li>
+							<li><a href="RentaCar.html">Rent a Car</a></li>
+							<li><a href="Contactos.html">Contactos</a></li>
+						</ul>
+					</nav>
+					<section>
+						<header class="major">
+							<h2>Contactos | Contacts</h2>
+						</header>
+						<ul class="contact">
+							<li class="fa-envelope-o"><a href="mailto:empriseservicos@gmail.com">empriseservicos@gmail.com</a></li>
+							<li class="fa-phone">(+351) 291 100 095 | (+351) 291 606 115</li>
+							<li class="fa-phone">(+351) 968 377 262</li>
+							<li class="fa-home">
+								Caminho do Lombo da Rocha Nº133A<br />
+								9370-612<br />
+								Prazeres<br />
+							</li>
+							<li class="fa-home">
+								Rua Padre José Eduardo Faria Nº30<br />
+								9370-050<br />
+								Arco da Calheta<br />
+							</li>
+						</ul>
+					</section>
+
+					<footer id="footer">
+						<p class="copyright">Design by <a href="https://html5up.net">HTML5 UP</a></p>
+					</footer>
+
+				</div>
+			</div>
+			<!-- Sidebar -->
+
+		</div>
+
+		<!-- Scripts -->
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/skel.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
+		<script src="assets/js/main.js"></script>
+
+		<!-- Bilingual engine, offices and contact form -->
+		<script>
+			let currentLang = 'pt';
+			let currentOffice = 'calheta';
+
+			const i18nStatic = {
+				pt: {
+					hero_title: 'Fale connosco',
+					hero_subtitle: 'Escolha a forma que lhe for mais conveniente ou deixe-nos uma mensagem.',
+					c_phone: 'Telefone', c_phone_d: 'Ligue-nos diretamente.',
+					c_mail: 'Email', c_mail_d: 'Escreva-nos a qualquer momento.',
+					c_fb: 'Facebook', c_fb_d: 'Acompanhe as nossas novidades.', c_fb_link: 'Abrir página →',
+					f_title: 'Envie-nos uma mensagem',
+					f_sub: 'Preencha o formulário e entraremos em contacto consigo.',
+					f_name: 'Nome', f_email: 'Email', f_phone: 'Telefone', f_msg: 'Mensagem',
+					f_consent: 'Aceito o tratamento dos meus dados pessoais para efeitos de resposta ao meu pedido',
+					f_send: 'Enviar mensagem', f_sending: 'A enviar...',
+					f_error: 'Não foi possível enviar a mensagem. Tente novamente ou contacte-nos por telefone.',
+					o_title: 'Os nossos escritórios',
+					o_sub: 'Escolha um escritório para ver a localização.',
+					o_calheta: 'Escritório Arco da Calheta',
+					o_prazeres: 'Escritório Prazeres',
+					o_directions: 'Como chegar',
+				},
+				en: {
+					hero_title: 'Get in touch',
+					hero_subtitle: 'Choose the way that suits you best or leave us a message.',
+					c_phone: 'Phone', c_phone_d: 'Call us directly.',
+					c_mail: 'Email', c_mail_d: 'Write to us at any time.',
+					c_fb: 'Facebook', c_fb_d: 'Follow our news.', c_fb_link: 'Open page →',
+					f_title: 'Send us a message',
+					f_sub: 'Fill in the form and we will get back to you.',
+					f_name: 'Name', f_email: 'Email', f_phone: 'Phone', f_msg: 'Message',
+					f_consent: 'I agree to the processing of my personal data in order to answer my request',
+					f_send: 'Send message', f_sending: 'Sending...',
+					f_error: 'We could not send your message. Please try again or call us.',
+					o_title: 'Our offices',
+					o_sub: 'Choose an office to see its location.',
+					o_calheta: 'Arco da Calheta Office',
+					o_prazeres: 'Prazeres Office',
+					o_directions: 'Get directions',
+				}
+			};
+
+			const offices = {
+				calheta: {
+					nameKey: 'o_calheta',
+					lines: ['Rua Padre José Eduardo Faria Nº30', '9370-050 Arco da Calheta'],
+					query: 'Rua Padre José Eduardo Faria 30, 9370-050 Arco da Calheta, Madeira',
+					map: 'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1678.4684914756597!2d-17.148312599201954!3d32.71430219683813!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x93306288b2d0bc2d!2sEmprise+Servi%C3%A7os!5e0!3m2!1spt-PT!2spt!4v1497185881626'
+				},
+				prazeres: {
+					nameKey: 'o_prazeres',
+					lines: ['Caminho do Lombo da Rocha Nº133A', '9370-612 Prazeres'],
+					query: 'Caminho do Lombo da Rocha 133A, 9370-612 Prazeres, Madeira',
+					map: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3355.471556815448!2d-17.208011685221265!3d32.75321998097912!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzLCsDQ1JzExLjYiTiAxN8KwMTInMjEuMCJX!5e0!3m2!1spt-PT!2spt!4v1540484513669'
+				}
+			};
+
+			function renderOffice() {
+				const t = i18nStatic[currentLang];
+				const o = offices[currentOffice];
+				const title = t[o.nameKey];
+				const dir = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(o.query);
+
+				document.getElementById('office-panel').innerHTML = `
+					<div class="panel-header">
+						<div>
+							<h2>${title}</h2>
+							<p>${o.lines[0]}<br>${o.lines[1]}</p>
+						</div>
+						<div class="panel-cta-group">
+							<a href="${dir}" class="button btn-navy" target="_blank" rel="noopener">${t.o_directions}</a>
+						</div>
+					</div>
+					<iframe class="map-frame" src="${o.map}" title="${title}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+				`;
+			}
+
+			function selectOffice(key) {
+				currentOffice = key;
+				document.querySelectorAll('#offices .pillar-card').forEach(el => {
+					const on = el.getAttribute('data-office') === key;
+					el.classList.toggle('active', on);
+					el.setAttribute('aria-selected', on);
+				});
+				renderOffice();
+
+				const panel = document.getElementById('office-panel');
+				const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				if (!reduce && panel.animate) {
+					panel.animate(
+						[{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+						{ duration: 280, easing: 'ease' }
+					);
+				}
+			}
+
+			function setLanguage(lang) {
+				currentLang = lang;
+				document.documentElement.lang = lang;
+
+				document.querySelectorAll('.lang-btn').forEach(btn => {
+					btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+				});
+
+				document.querySelectorAll('[data-i18n]').forEach(el => {
+					const key = el.getAttribute('data-i18n');
+					if (i18nStatic[lang][key]) {
+						el.textContent = i18nStatic[lang][key];
+					}
+				});
+
+				renderOffice();
+			}
+
+			// Keyboard accessibility for office cards
+			document.querySelectorAll('#offices .pillar-card').forEach(card => {
+				card.addEventListener('keydown', (e) => {
+					if (e.key === 'Enter' || e.key === ' ') {
+						e.preventDefault();
+						selectOffice(card.getAttribute('data-office'));
+					}
+				});
+			});
+
+			// Contact form -> Google Form
+			function postContactToGoogle(event) {
+				event.preventDefault();
+
+				var $btn = $('#cfSubmit');
+				if ($btn.prop('disabled')) { return; }   // blocks double submits
+				$('#cfError').hide();
+				$btn.prop('disabled', true);
+				$('#cfSubmitText').text(i18nStatic[currentLang].f_sending);
+
+				function v(id) { return $.trim($('#' + id).val()); }
+
+				var data = {
+					"entry.2050492562": v('Nome'),
+					"entry.1698073975": v('Email'),
+					"entry.370527646":  v('Telefone'),
+					"entry.483334064":  v('Mensagem')
+				};
+
+				function done() { window.location.replace("FormSent.html"); }
+
+				$.ajax({
+					url: "https://docs.google.com/forms/d/18NGLgn4MWk4JvSdZJBkKNyPR1d69iI6c0fDYooCLe4g/formResponse",
+					data: data,
+					type: "POST",
+					dataType: "xml",
+					timeout: 15000,
+					statusCode: { 0: done, 200: done },
+					error: function (xhr) {
+						// Status 0 (blocked cross-origin reply) is handled above and counts as sent.
+						// Anything else, such as a timeout, means the user can retry.
+						if (xhr.status !== 0 && xhr.status !== 200) {
+							$('#cfError').show();
+							$btn.prop('disabled', false);
+							$('#cfSubmitText').text(i18nStatic[currentLang].f_send);
+						}
+					}
+				});
+			}
+
+			// Initial render
+			renderOffice();
+		</script>
 
 	</body>
 </html>

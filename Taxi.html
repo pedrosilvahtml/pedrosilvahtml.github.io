@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="pt">
 	<head>
 		<title>Emprise Serviços - Taxi</title>
 		<meta charset="utf-8" />
@@ -7,107 +7,266 @@
 		<!--[if lte IE 8]><script src="assets/js/ie/html5shiv.js"></script><![endif]-->
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<!--[if lte IE 9]><link rel="stylesheet" href="assets/css/ie9.css" /><![endif]-->
-		<!--[if lte IE 8]><link rel="stylesheet" href="assets/css/ie8.css" /><![endif]-->
-        <link rel="icon"  type="images/png" href="images/favicon.png" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-		<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4ZV1L8R3JR"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+		<!--[if lte IE 8]><link rel="stylesheet" href="assets/js/ie/ie8.css" /><![endif]-->
+		<link rel="icon" type="image/png" href="images/favicon.png" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
-  gtag('config', 'G-4ZV1L8R3JR');
-</script>
+		<!-- Language: remembered choice, default Portuguese -->
+		<script>
+			try { document.documentElement.lang = (localStorage.getItem('lang') === 'en') ? 'en' : 'pt'; } catch (e) {}
+		</script>
+
+		<!-- Google Analytics -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-4ZV1L8R3JR"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'G-4ZV1L8R3JR');
+		</script>
+
+		<!-- Scoped styles (same design language as the homepage; does not affect #sidebar) -->
+		<style>
+			:root { --brand-navy:#042c62; --brand-navy-light:#0a428c; --brand-gold:#c59b27; --brand-gold-bright:#e0b63e; --brand-surface:#f8fafc; --brand-border:#e2e8f0; --text-dark:#1e293b; --text-muted:#64748b; --error:#b3261e; }
+			html[lang="pt"] .en, html[lang="en"] .pt { display:none !important; }
+			html { scroll-behavior:smooth; }
+			@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+			/* Language switcher */
+			.lang-switcher { display:inline-flex; background:var(--brand-surface); border:1px solid var(--brand-border); border-radius:20px; padding:3px; margin-right:12px; vertical-align:middle; }
+			.lang-btn { border:none !important; background:transparent !important; box-shadow:none !important; padding:4px 12px !important; height:auto !important; line-height:1.4 !important; font-size:0.75em !important; font-weight:700 !important; border-radius:16px !important; color:var(--text-muted) !important; cursor:pointer; transition:all 0.2s ease; }
+			.lang-btn:hover { color:var(--brand-gold) !important; }
+			.lang-btn.active { background:var(--brand-navy) !important; color:#ffffff !important; }
+			.lang-btn.active:hover { color:var(--brand-gold-bright) !important; }
+
+			/* Hero */
+			.compact-hero { padding:1.8em 0 1.2em 0 !important; border-bottom:none !important; }
+			.compact-hero h1 { font-size:2.1em; color:var(--brand-navy); margin-bottom:0.25em; line-height:1.2; }
+			.compact-hero p { color:var(--text-muted); font-size:1.05em; margin-bottom:0; max-width:680px; }
+
+			/* Buttons */
+			.btn-navy, .btn-navy:link, .btn-navy:visited { background-color:var(--brand-navy) !important; color:#ffffff !important; box-shadow:none !important; border-radius:8px !important; padding:0 1.4em !important; height:2.9em !important; line-height:2.9em !important; font-size:0.82em !important; transition:background-color 0.2s ease, color 0.2s ease !important; }
+			.btn-navy:hover, .btn-navy:focus, .btn-navy:active { background-color:var(--brand-navy-light) !important; color:var(--brand-gold-bright) !important; }
+			.btn-outline, .btn-outline:link, .btn-outline:visited { background-color:#ffffff !important; color:var(--brand-navy) !important; box-shadow:inset 0 0 0 1.5px var(--brand-navy) !important; border-radius:8px !important; padding:0 1.4em !important; height:2.9em !important; line-height:2.9em !important; font-size:0.82em !important; transition:background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important; }
+			.btn-outline:hover, .btn-outline:focus, .btn-outline:active { background-color:var(--brand-navy) !important; color:var(--brand-gold-bright) !important; box-shadow:inset 0 0 0 1.5px var(--brand-gold) !important; }
+			.btn-row { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 1.4em 0; }
+
+			/* Cards */
+			.sub-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; margin:1.2em 0 1.8em 0; }
+			.sub-item { background:#ffffff; border:1px solid var(--brand-border); border-radius:10px; padding:1.2em; }
+			.sub-item h4 { color:var(--brand-navy); margin:0 0 0.45em 0; font-size:0.98em; display:flex; align-items:center; gap:8px; }
+			.sub-item h4 .fa { color:var(--brand-gold); }
+			.sub-item p { font-size:0.86em; color:var(--text-muted); margin:0; line-height:1.5; }
+			.sub-item img { display:block; margin-top:0.8em; max-width:100%; height:auto; }
+
+			/* Tabs + panels */
+			.pillar-grid { display:grid; gap:14px; margin:1.2em 0 1.2em 0; }
+			.pillar-grid.cols-2 { grid-template-columns:repeat(2, 1fr); }
+			.pillar-grid.cols-4 { grid-template-columns:repeat(4, 1fr); }
+			.pillar-card { background:#ffffff; border:2px solid var(--brand-border); border-radius:12px; padding:1.2em 1em; cursor:pointer; transition:background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; -webkit-tap-highlight-color:transparent; touch-action:manipulation; display:flex; flex-direction:column; text-align:left; }
+			@media (hover:hover) {
+				.pillar-card:hover { border-color:var(--brand-gold); transform:translateY(-2px); box-shadow:0 8px 20px rgba(4,44,98,0.08); }
+				.pillar-card:hover h3, .pillar-card:hover .pillar-icon { color:var(--brand-gold); }
+				.pillar-card.active:hover { border-color:var(--brand-gold); }
+				.pillar-card.active:hover h3, .pillar-card.active:hover .pillar-icon { color:var(--brand-gold-bright); }
+			}
+			.pillar-card.active { background:var(--brand-navy); border-color:var(--brand-navy); color:#ffffff; box-shadow:0 10px 25px rgba(4,44,98,0.18); }
+			.pillar-icon { font-size:1.6em; color:var(--brand-navy); margin-bottom:0.45em; transition:color 0.2s ease; }
+			.pillar-card.active .pillar-icon { color:#ffffff; }
+			.pillar-card h3 { font-size:1.05em; margin:0 0 0.25em 0; color:var(--text-dark); font-weight:700; transition:color 0.2s ease; }
+			.pillar-card.active h3 { color:#ffffff; }
+			.pillar-card span.subtitle { display:block; font-size:0.82em; color:var(--text-muted); line-height:1.35; }
+			.pillar-card.active span.subtitle { color:rgba(255,255,255,0.82); }
+			.showcase-panel { background:var(--brand-surface); border:1px solid var(--brand-border); border-radius:14px; padding:2em; scroll-margin-top:1rem; }
+			.tab-panel[hidden] { display:none; }
+			.panel-header { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1em; border-bottom:1px solid var(--brand-border); padding-bottom:1.2em; margin-bottom:1.5em; }
+			.panel-header h2 { margin:0 0 0.25em 0; color:var(--brand-navy); font-size:1.5em; }
+			.panel-header p { margin:0; color:var(--text-muted); max-width:600px; }
+			.panel-cta-group { display:flex; gap:10px; flex-wrap:wrap; }
+			.block-head { margin:2em 0 0.9em 0; }
+			.block-head h2 { margin:0 0 0.2em 0; color:var(--brand-navy); font-size:1.5em; }
+			.block-head p { margin:0; color:var(--text-muted); }
+			.gallery { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; }
+			.gallery img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; display:block; }
+			.single-img { display:block; max-width:420px; width:100%; height:auto; border-radius:10px; }
+
+			/* Info boxes, tables, callouts */
+			.info-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin:1.2em 0; }
+			.info-card { background:#ffffff; border:1px solid var(--brand-border); border-radius:10px; padding:1.1em 1.2em; }
+			.info-card h4 { margin:0 0 0.5em 0; color:var(--brand-navy); font-size:0.98em; }
+			.info-card h4 small { display:block; font-weight:400; color:var(--text-muted); font-size:0.8em; }
+			.info-card ul { list-style:none; margin:0; padding:0; }
+			.info-card li { padding:0.35em 0; font-size:0.88em; border-bottom:1px solid var(--brand-border); }
+			.info-card li:last-child { border-bottom:0; }
+			.info-card li strong { color:var(--brand-navy); }
+			.price-wrap { overflow-x:auto; margin:0 0 1em 0; }
+			.price-table { width:100%; border-collapse:collapse; background:#ffffff; border:1px solid var(--brand-border); font-size:0.88em; margin:0; }
+			.price-table th, .price-table td { padding:0.65em 0.8em; text-align:center; border:0; border-bottom:1px solid var(--brand-border); }
+			.price-table th { background:var(--brand-navy); color:#ffffff; font-weight:700; white-space:nowrap; }
+			.price-table td:nth-child(2) { text-align:left; min-width:190px; }
+			.price-table tbody tr:nth-child(odd) { background:#ffffff; }
+			.price-table tbody tr:nth-child(even) { background:var(--brand-surface); }
+			.price-table tr:last-child td { border-bottom:0; }
+			.note { font-size:0.88em; color:var(--text-muted); margin:0 0 1em 0; }
+			.callout { display:flex; gap:12px; align-items:flex-start; padding:1em 1.2em; border-radius:10px; background:#fff8e6; border:1px solid #f0d98a; margin:1em 0; font-size:0.9em; color:var(--text-dark); }
+			.callout .fa { color:var(--brand-gold); margin-top:3px; font-size:1.2em; }
+			.callout p { margin:0; }
+
+			/* Contact form */
+			.cf-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem 1.25rem; }
+			.cf-full { grid-column:1 / -1; }
+			.cf label.cf-label { display:block; margin:0 0 0.35rem 0; font-weight:600; font-size:0.95rem; color:var(--text-dark); }
+			.cf input[type=text], .cf input[type=email], .cf input[type=tel], .cf input[type=datetime-local], .cf textarea, .cf select { width:100%; height:auto; min-height:3rem; font-size:16px; background:#ffffff; }
+			.cf textarea { min-height:8rem; }
+			.cf input:focus, .cf textarea:focus, .cf select:focus { border-color:var(--brand-navy); box-shadow:0 0 0 2px rgba(4,44,98,0.12); }
+			.cf input:user-invalid, .cf textarea:user-invalid, .cf select:user-invalid { border-color:var(--error); box-shadow:0 0 0 2px #fbe9e7; }
+			.cf-error { display:none; margin:0 0 1rem 0; padding:0.75rem 1rem; border-radius:6px; background:#fbe9e7; color:var(--error); }
+			.cf-submit { display:inline-flex; align-items:center; justify-content:center; gap:0.6em; min-width:14em; height:3.2em; padding:0 2em; background:var(--brand-navy) !important; color:#ffffff !important; font-size:0.95em; font-weight:700; letter-spacing:normal; text-transform:none; border-radius:8px; box-shadow:none !important; cursor:pointer; transition:background-color 0.2s ease, color 0.2s ease; }
+			.cf-submit:hover { background:var(--brand-navy-light) !important; color:var(--brand-gold-bright) !important; }
+			.cf-submit[disabled] { opacity:0.65; cursor:wait; }
+			.cf-submit .snd { display:none; }
+			.cf-submit.sending .snd { display:inline; }
+			.cf-submit.sending .lbl { display:none; }
+
+			@media screen and (max-width:980px) { .pillar-grid.cols-4 { grid-template-columns:repeat(2, 1fr); } }
+			@media screen and (max-width:640px) { .cf-grid { grid-template-columns:1fr; } .cf-submit { width:100%; } }
+			@media screen and (max-width:540px) { .pillar-grid.cols-4 { grid-template-columns:1fr; } .showcase-panel { padding:1.3em; } }
+		</style>
 	</head>
 	<body>
 
 		<!-- Wrapper -->
-			<div id="wrapper">
+		<div id="wrapper">
 
-				<!-- Main -->
-					<div id="main">
-						<div class="inner">
+			<!-- Main -->
+			<div id="main">
+				<div class="inner">
 
-							<!-- Header -->
-								<header id="header">
-									<a href="index.html" class="logo"><strong>Emprise</strong> Serviços</small></a>
-									<ul class="icons">
-										<li><a href="https://www.facebook.com/EmpriseServicos/" class="icon fa-facebook"><span class="label">Facebook</span></a></li>
-                            </ul>
-								</header>
+					<!-- Header -->
+					<header id="header">
+						<a href="index.html" class="logo"><strong>Emprise</strong> Serviços</a>
+						<ul class="icons">
+							<li>
+								<div class="lang-switcher" role="group" aria-label="Language Selector">
+									<button type="button" class="lang-btn active" data-lang="pt" onclick="setLanguage('pt')">PT</button>
+									<button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+								</div>
+							</li>
+							<li><a href="https://www.facebook.com/EmpriseServicos/" class="icon fa-facebook" target="_blank" rel="noopener"><span class="label">Facebook</span></a></li>
+						</ul>
+					</header>
 
-                    
-                                <!-- Section -->
-								<section>
-									<header class="major">
-                                        <h1>Taxi Service<br>
+					<section class="compact-hero">
+						<h1><span class="pt">Serviço de Táxi</span><span class="en">Taxi Service</span></h1>
+						<p><span class="pt">Transferes de aeroporto, tours, caminhadas e serviço regular, em qualquer ponto da ilha.</span><span class="en">Airport transfers, tours, walks and regular service, anywhere on the island.</span></p>
+					</section>
 
-                                            <h1>+351 968 377 262
-											<img src="images/wapp.jpg" width="25%" height="auto"></h1>
-											
-									</header>
-									<div class="posts">
-                                        <article>
-											<h1>Regular Service</h1>
-                                            <a  class="image"><img src="images/taxi24web.png" alt="" /></a>
-											<h1>Airport Transfers</h1>
-											<a  class="image"><img src="images/fb_atr_logo.png" alt="" /></a>
-										</article>
-										<article>
-                                            <h1>Walks</h1>
-                        
-                                            <p>We take you to the start of the walk, and pick you up at the end.</p>
-                                            
-                                            <div class="row">
-                    
-                                                 <img class="image" src="images/taxiwallpapers/2.jpg" height="auto" width="50%" hspace="20">
-                                                 <img class="image" src="images/taxiwallpapers/3.jpg" height="auto" width="50%" hspace="20">
-                                                 <img class="image" src="images/taxiwallpapers/4.jpg" height="auto" width="50%" hspace="20">
-                                                 <img class="image" src="images/taxiwallpapers/5.jpg" height="auto" width="50%" hspace="20">
-											</div>
-                                            <h1>Tours</h1>
-                                            <p>We can take you sightseeing anywhere you like.</p>
-											<div class="row">
-											<img class="image" src="images/taxiwallpapers/1.jpg" height="auto" width="50%" hspace="20">
-                                                 <img class="image" src="images/taxiwallpapers/6.jpg" height="auto" width="50%" hspace="20">
-                                                 <img class="image" src="images/taxiwallpapers/7.jpg" height="auto" width="50%" hspace="20">
-                                                 <img class="image" src="images/taxiwallpapers/8.jpg" height="auto" width="50%" hspace="20">
-                    						</div>  
-										</article>
-                                    </div>
-								</section>
-									<section>
-										<h2>Contact Us</h2>
-										<form id="formRequest" onSubmit="postContactToGoogle()">
-                                            <h3>Email:</h3> <a href=mailto:empriseservicos@gmail.com>empriseservicos@gmail.com</a>
-                                            <br/><br/><h3>Phone Number:</h3>
-                                            <p>+351 968 377 262</p>
-                                            Name:<br/>
-                                            <input type="text" name="Nome" id="Nome" maxlength="100"  placeholder="" required><br/>
+					<div class="btn-row">
+						<a href="tel:+351968377262" class="button btn-navy"><i class="fa fa-phone" aria-hidden="true"></i> +351 968 377 262</a>
+						<a href="https://wa.me/351968377262" class="button btn-outline" target="_blank" rel="noopener"><i class="fa fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+					</div>
 
-                                            Email:<br/>
-                                            <input type="text" name="Email" id="Email" maxlength="100" placeholder="" required><br/>
+					<div class="pillar-grid cols-4" role="tablist">
+						<div class="pillar-card active" role="tab" tabindex="0" aria-selected="true" data-tab="regular" onclick="selectTab('regular')">
+							<div>
+								<div class="pillar-icon"><i class="fa fa-taxi"></i></div>
+								<h3><span class="pt">Serviço Regular</span><span class="en">Regular Service</span></h3>
+							</div>
+							<span class="subtitle"><span class="pt">Deslocações do dia a dia</span><span class="en">Everyday trips</span></span>
+						</div>
+						<div class="pillar-card" role="tab" tabindex="0" aria-selected="false" data-tab="airport" onclick="selectTab('airport')">
+							<div>
+								<div class="pillar-icon"><i class="fa fa-plane"></i></div>
+								<h3><span class="pt">Transferes Aeroporto</span><span class="en">Airport Transfers</span></h3>
+							</div>
+							<span class="subtitle"><span class="pt">Aeroporto da Madeira (FNC)</span><span class="en">Madeira Airport (FNC)</span></span>
+						</div>
+						<div class="pillar-card" role="tab" tabindex="0" aria-selected="false" data-tab="walks" onclick="selectTab('walks')">
+							<div>
+								<div class="pillar-icon"><i class="fa fa-tree"></i></div>
+								<h3><span class="pt">Caminhadas</span><span class="en">Walks</span></h3>
+							</div>
+							<span class="subtitle"><span class="pt">Levadas e trilhos</span><span class="en">Levadas and trails</span></span>
+						</div>
+						<div class="pillar-card" role="tab" tabindex="0" aria-selected="false" data-tab="tours" onclick="selectTab('tours')">
+							<div>
+								<div class="pillar-icon"><i class="fa fa-map-o"></i></div>
+								<h3><span class="pt">Tours</span><span class="en">Tours</span></h3>
+							</div>
+							<span class="subtitle"><span class="pt">Conheça a ilha</span><span class="en">See the island</span></span>
+						</div>
+					</div>
 
-                                            Phone:<br/>
-                                            <input type="text" name="Telefone" id="Telefone" maxlength="100" placeholder="Country Code and Phone Number" required><br/>
+					<div class="showcase-panel tab-panel" data-panel="regular" role="tabpanel">
+						<div class="panel-header">
+							<div>
+								<h2><span class="pt">Serviço Regular</span><span class="en">Regular Service</span></h2>
+								<p><span class="pt">Precisa de um táxi para as suas deslocações do dia a dia? Contacte-nos e levamo-lo a qualquer destino, com conforto e pontualidade.</span><span class="en">Need a taxi for everyday trips? Contact us and we will take you wherever you need to go, comfortably and on time.</span></p>
+							</div>
+							<div class="panel-cta-group"><a href="#request-form" class="button btn-navy"><span class="pt">Pedir táxi</span><span class="en">Request a taxi</span></a></div>
+						</div>
+						<img class="single-img" src="images/taxi24web.png" alt="" loading="lazy" />
+					</div>
+					<div class="showcase-panel tab-panel" data-panel="airport" role="tabpanel" hidden>
+						<div class="panel-header">
+							<div>
+								<h2><span class="pt">Transferes Aeroporto</span><span class="en">Airport Transfers</span></h2>
+								<p><span class="pt">Recolha pontual no Aeroporto da Madeira diretamente para o seu alojamento na Calheta ou qualquer ponto da ilha.</span><span class="en">Punctual pick-up from Madeira Airport straight to your accommodation in Calheta or anywhere on the island.</span></p>
+							</div>
+							<div class="panel-cta-group"><a href="#request-form" class="button btn-navy"><span class="pt">Pedir táxi</span><span class="en">Request a taxi</span></a></div>
+						</div>
+						<img class="single-img" src="images/fb_atr_logo.png" alt="" loading="lazy" />
+					</div>
+					<div class="showcase-panel tab-panel" data-panel="walks" role="tabpanel" hidden>
+						<div class="panel-header">
+							<div>
+								<h2><span class="pt">Caminhadas</span><span class="en">Walks</span></h2>
+								<p><span class="pt">Levamo-lo ao início da caminhada e vamos buscá-lo no final.</span><span class="en">We take you to the start of the walk, and pick you up at the end.</span></p>
+							</div>
+							<div class="panel-cta-group"><a href="#request-form" class="button btn-navy"><span class="pt">Pedir táxi</span><span class="en">Request a taxi</span></a></div>
+						</div>
+						<div class="gallery"><img src="images/taxiwallpapers/2.jpg" alt="" loading="lazy" /><img src="images/taxiwallpapers/3.jpg" alt="" loading="lazy" /><img src="images/taxiwallpapers/4.jpg" alt="" loading="lazy" /><img src="images/taxiwallpapers/5.jpg" alt="" loading="lazy" /></div>
+					</div>
+					<div class="showcase-panel tab-panel" data-panel="tours" role="tabpanel" hidden>
+						<div class="panel-header">
+							<div>
+								<h2><span class="pt">Tours</span><span class="en">Tours</span></h2>
+								<p><span class="pt">Podemos levá-lo a conhecer qualquer lugar que deseje.</span><span class="en">We can take you sightseeing anywhere you like.</span></p>
+							</div>
+							<div class="panel-cta-group"><a href="#request-form" class="button btn-navy"><span class="pt">Pedir táxi</span><span class="en">Request a taxi</span></a></div>
+						</div>
+						<div class="gallery"><img src="images/taxiwallpapers/1.jpg" alt="" loading="lazy" /><img src="images/taxiwallpapers/6.jpg" alt="" loading="lazy" /><img src="images/taxiwallpapers/7.jpg" alt="" loading="lazy" /><img src="images/taxiwallpapers/8.jpg" alt="" loading="lazy" /></div>
+					</div>
 
-                                            <div class="12u$">
-                                            <textarea name="Mensagem" id="Mensagem" placeholder="Write your Message here." rows="6" required></textarea>
-                                            </div>
-                                             <br/>    
+					<div style="height:1.8em"></div>
+					<!-- Request form -->
+					<div class="showcase-panel cf" id="request-form">
+						<div class="panel-header">
+							<div>
+								<h2><span class="pt">Contacte-nos</span><span class="en">Contact us</span></h2>
+								<p><span class="pt">Indique o local, a data e a hora do serviço pretendido.</span><span class="en">Tell us the place, date and time of the service you need.</span></p>
+							</div>
+						</div>
 
-                                            <center>
-                                            <input type="Submit" name="Submit" id="Submit" value="Send"/>
-                                            <!--<input type="reset" value="Limpar"/>-->
-                                            </center>
+						<form id="contactForm" onsubmit="postContactToGoogle(event)" autocomplete="on">
+							<div class="cf-grid">
+								<div class="cf-full"><label class="cf-label" for="Nome"><span class="pt">Nome</span><span class="en">Name</span></label><input type="text" id="Nome" maxlength="100" autocomplete="name" required /></div>
+								<div><label class="cf-label" for="Email"><span class="pt">Email</span><span class="en">Email</span></label><input type="email" id="Email" maxlength="100" autocomplete="email" inputmode="email" required /></div>
+								<div><label class="cf-label" for="Telefone"><span class="pt">Telefone (indicativo do país e número)</span><span class="en">Phone (country code and number)</span></label><input type="tel" id="Telefone" maxlength="100" autocomplete="tel" inputmode="tel" required /></div>
+								<div class="cf-full"><label class="cf-label" for="Mensagem"><span class="pt">Mensagem</span><span class="en">Message</span></label><textarea id="Mensagem" rows="6" required placeholder="Escreva aqui a sua mensagem." data-ph-pt="Escreva aqui a sua mensagem." data-ph-en="Write your message here."></textarea></div>
+								<div class="cf-full">
+									<input type="checkbox" id="Consentimento" required />
+									<label for="Consentimento"><span class="pt">Aceito o tratamento dos meus dados pessoais para efeitos de resposta ao meu pedido</span><span class="en">I agree to the processing of my personal data in order to answer my request</span></label>
+								</div>
+								<div class="cf-full">
+									<div class="cf-error" id="cfError" role="alert"><span class="pt">Não foi possível enviar o pedido. Tente novamente ou contacte-nos por telefone.</span><span class="en">We could not send your request. Please try again or call us.</span></div>
+									<button type="submit" id="cfSubmit" class="cf-submit"><i class="fa fa-paper-plane" aria-hidden="true"></i><span class="lbl"><span class="pt">Enviar pedido</span><span class="en">Send request</span></span><span class="snd"><span class="pt">A enviar...</span><span class="en">Sending...</span></span></button>
+								</div>
+							</div>
+						</form>
+					</div>
 
-                                            </form>
-                                       
-								
-								</section>
-								
-								<section>
+					<section>
 								<p style="font-size: 12px;">
 									EN | By submitting any form, you agree that your personal data will be used to process your request in accordance with General Data Protection Regulation (GDPR).
 									We will not share your data with third parties except where required to fulfill your request.
@@ -116,83 +275,148 @@
 									PT | Ao submeter qualquer formulário, concorda que os seus dados pessoais serão utilizados para processar o seu pedido em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD).
 									Não partilharemos os seus dados com terceiros, exceto quando necessário para cumprir o seu pedido.
 								</p>
-							</section>   
-						</div>
-					</div>
+							</section>
 
-								<!-- Sidebar -->
-								<div id="sidebar">
-									<div class="inner">
-			
-										<!-- Menu -->
-											<nav id="menu">
-												<header class="major">
-													<img src="images/logo.png" height="80" width="80"/><br>
-													<h2>Serviços | Services</h2>
-												</header>
-												<ul>
-													<li><a href="index.html"><i class="fa fa-chevron-circle-left fa-2x" aria-hidden="true" style="color:#042c62"></i></a></li>
-													<li><a href="Seguros.html">Seguros | Insurance</a></li>
-													<li><a href="AlojamentoLocal.html">Alojamento Local | Vacation Homes</a></li>
-													<li><a href="AlojamentoGestao.html">Gestão de Alojamentos | Property Management</a></li>
-													<li><a href="Taxi.html">Taxi Service</a></li>
-													<li><a href="RentaCar.html">Rent a Car</a></li>
-													<li><a href="Contactos.html">Contactos</a></li>
-												</ul>
-											</nav>
-											<section>
-												<header class="major">
-													<h2>Contactos | Contacts</h2>
-												</header>
-												<ul class="contact">
-													<li class="fa-envelope-o"><a href="mailto:empriseservicos@gmail.com">empriseservicos@gmail.com</a></li>
-													<li class="fa-phone">(+351) 291 100 095 | (+351) 291 606 115</li>
-													<li class="fa-phone">(+351) 968 377 262</li>
-													<li class="fa-home">
-															Caminho do Lombo da Rocha Nº133A<br />
-															9370-612<br />
-															Prazeres<br />		
-			
-													<li class="fa-home">
-															Rua Padre José Eduardo Faria Nº30<br />
-															9370-050<br />
-															Arco da Calheta<br />												
-												</ul>
-											</section>
-											
-											<footer id="footer">
-												<p class="copyright">Design by <a href="https://html5up.net">HTML5 UP</a></p>
-											</footer>
-										
-			
-									</div>
-								</div>
-							<!-- Sidebar -->
+				</div>
 			</div>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/skel.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
-			<script src="assets/js/main.js"></script>
-        
-        <!--  Form -->
-            <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js">
-            </script>
-            <script>
-            function postContactToGoogle() {
-			event.preventDefault();
-            var Nome=$('#Nome').val();
-            var Email=$('#Email').val();
-            var Telefone=$('#Telefone').val();
-            var Mensagem=$('#Mensagem').val();   
+			<!-- Sidebar (Kept Exactly As Provided) -->
+			<div id="sidebar">
+				<div class="inner">
 
-            $.ajax({
-            url:"https://docs.google.com/forms/d/1ZZgGrq7Iz9OuHWBJRcFKXBlWiML5mYmRKvAq5jsNVyk/formResponse",data:{"entry.305215271":Nome,"entry.1227303864":Email,"entry.1127100256":Telefone,"entry.1006088769":Mensagem},type:"POST",dataType:"xml",statusCode: {0:function() { window.location.replace("FormSent.html");},200:function(){window.location.replace("FormSent.html");}}
-            });
-            }
-            </script>
+					<!-- Menu -->
+					<nav id="menu">
+						<header class="major">
+							<img src="images/logo.png" height="80" width="80" alt="Emprise Serviços Logo" /><br>
+							<h2>Serviços | Services</h2>
+						</header>
+						<ul>
+							<li><a href="index.html"><i class="fa fa-chevron-circle-left fa-2x" aria-hidden="true" style="color:#042c62"></i></a></li>
+							<li><a href="Seguros.html">Seguros | Insurance</a></li>
+							<li><a href="AlojamentoLocal.html">Alojamento Local | Vacation Homes</a></li>
+							<li><a href="AlojamentoGestao.html">Gestão de Alojamentos | Property Management</a></li>
+							<li><a href="Taxi.html">Taxi Service</a></li>
+							<li><a href="RentaCar.html">Rent a Car</a></li>
+							<li><a href="Contactos.html">Contactos</a></li>
+						</ul>
+					</nav>
+					<section>
+						<header class="major">
+							<h2>Contactos | Contacts</h2>
+						</header>
+						<ul class="contact">
+							<li class="fa-envelope-o"><a href="mailto:empriseservicos@gmail.com">empriseservicos@gmail.com</a></li>
+							<li class="fa-phone">(+351) 291 100 095 | (+351) 291 606 115</li>
+							<li class="fa-phone">(+351) 968 377 262</li>
+							<li class="fa-home">
+								Caminho do Lombo da Rocha Nº133A<br />
+								9370-612<br />
+								Prazeres<br />
+							</li>
+							<li class="fa-home">
+								Rua Padre José Eduardo Faria Nº30<br />
+								9370-050<br />
+								Arco da Calheta<br />
+							</li>
+						</ul>
+					</section>
+
+					<footer id="footer">
+						<p class="copyright">Design by <a href="https://html5up.net">HTML5 UP</a></p>
+					</footer>
+
+				</div>
+			</div>
+			<!-- Sidebar -->
+
+		</div>
+
+		<!-- Scripts -->
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/skel.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
+		<script src="assets/js/main.js"></script>
+
+		<script>
+			// Language switch (PT / EN), remembered between visits
+			function applyLang(l, save) {
+				document.documentElement.lang = l;
+				if (save) { try { localStorage.setItem('lang', l); } catch (e) {} }
+				document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === l); });
+				document.querySelectorAll('[data-pt]').forEach(function (el) { el.textContent = el.getAttribute('data-' + l); });
+				document.querySelectorAll('[data-ph-pt]').forEach(function (el) { el.placeholder = el.getAttribute('data-ph-' + l); });
+			}
+			function setLanguage(l) { applyLang(l, true); }
+			applyLang(document.documentElement.lang === 'en' ? 'en' : 'pt', false);
+
+			// Tabs: show the chosen panel, fade it in, and scroll to it if it is below the fold
+			function selectTab(key) {
+				document.querySelectorAll('.pillar-card').forEach(function (el) {
+					var on = el.getAttribute('data-tab') === key;
+					el.classList.toggle('active', on);
+					el.setAttribute('aria-selected', on);
+				});
+				var shown = null;
+				document.querySelectorAll('.tab-panel').forEach(function (p) {
+					var on = p.getAttribute('data-panel') === key;
+					p.hidden = !on;
+					if (on) { shown = p; }
+				});
+				var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				if (!reduce && shown.animate) {
+					shown.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'ease' });
+				}
+				var top = shown.getBoundingClientRect().top;
+				if (top > window.innerHeight * 0.6 || top < 0) {
+					shown.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+				}
+			}
+			document.querySelectorAll('.pillar-card').forEach(function (card) {
+				card.addEventListener('keydown', function (e) {
+					if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectTab(card.getAttribute('data-tab')); }
+				});
+			});
+
+			// Request form -> Google Form
+			function postContactToGoogle(event) {
+				event.preventDefault();
+
+				var $btn = $('#cfSubmit');
+				if ($btn.prop('disabled')) { return; }   // blocks double submits
+				$('#cfError').hide();
+				$btn.prop('disabled', true).addClass('sending');
+
+				function v(id) { return $.trim($('#' + id).val()); }
+
+				var data = {
+					"entry.305215271": v('Nome'),
+					"entry.1227303864": v('Email'),
+					"entry.1127100256": v('Telefone'),
+					"entry.1006088769": v('Mensagem')
+				};
+
+				function done() { window.location.replace("FormSent.html"); }
+
+				$.ajax({
+					url: "https://docs.google.com/forms/d/1ZZgGrq7Iz9OuHWBJRcFKXBlWiML5mYmRKvAq5jsNVyk/formResponse",
+					data: data,
+					type: "POST",
+					dataType: "xml",
+					timeout: 15000,
+					statusCode: { 0: done, 200: done },
+					error: function (xhr) {
+						// Status 0 (blocked cross-origin reply) is handled above and counts as sent.
+						// Anything else, such as a timeout, means the user can retry.
+						if (xhr.status !== 0 && xhr.status !== 200) {
+							$('#cfError').show();
+							$btn.prop('disabled', false).removeClass('sending');
+						}
+					}
+				});
+			}
+
+		</script>
 
 	</body>
 </html>

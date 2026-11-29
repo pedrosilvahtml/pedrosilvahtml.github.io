@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="pt">
 	<head>
 		<title>Emprise Serviços - AL</title>
 		<meta charset="utf-8" />
@@ -7,503 +7,392 @@
 		<!--[if lte IE 8]><script src="assets/js/ie/html5shiv.js"></script><![endif]-->
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<!--[if lte IE 9]><link rel="stylesheet" href="assets/css/ie9.css" /><![endif]-->
-		<!--[if lte IE 8]><link rel="stylesheet" href="assets/css/ie8.css" /><![endif]-->
-        <link rel="icon"  type="images/png" href="images/favicon.png" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-		<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4ZV1L8R3JR"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+		<!--[if lte IE 8]><link rel="stylesheet" href="assets/js/ie/ie8.css" /><![endif]-->
+		<link rel="icon" type="image/png" href="images/favicon.png" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
-  gtag('config', 'G-4ZV1L8R3JR');
-</script>
+		<!-- Language: remembered choice, default Portuguese -->
+		<script>
+			try { document.documentElement.lang = (localStorage.getItem('lang') === 'en') ? 'en' : 'pt'; } catch (e) {}
+		</script>
+
+		<!-- Google Analytics -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-4ZV1L8R3JR"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'G-4ZV1L8R3JR');
+		</script>
+
+		<!-- Scoped styles (same design language as the homepage; does not affect #sidebar) -->
+		<style>
+			:root { --brand-navy:#042c62; --brand-navy-light:#0a428c; --brand-gold:#c59b27; --brand-gold-bright:#e0b63e; --brand-surface:#f8fafc; --brand-border:#e2e8f0; --text-dark:#1e293b; --text-muted:#64748b; --error:#b3261e; }
+			html[lang="pt"] .en, html[lang="en"] .pt { display:none !important; }
+			html { scroll-behavior:smooth; }
+			@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+			/* Language switcher */
+			.lang-switcher { display:inline-flex; background:var(--brand-surface); border:1px solid var(--brand-border); border-radius:20px; padding:3px; margin-right:12px; vertical-align:middle; }
+			.lang-btn { border:none !important; background:transparent !important; box-shadow:none !important; padding:4px 12px !important; height:auto !important; line-height:1.4 !important; font-size:0.75em !important; font-weight:700 !important; border-radius:16px !important; color:var(--text-muted) !important; cursor:pointer; transition:all 0.2s ease; }
+			.lang-btn:hover { color:var(--brand-gold) !important; }
+			.lang-btn.active { background:var(--brand-navy) !important; color:#ffffff !important; }
+			.lang-btn.active:hover { color:var(--brand-gold-bright) !important; }
+
+			/* Hero */
+			.compact-hero { padding:1.8em 0 1.2em 0 !important; border-bottom:none !important; }
+			.compact-hero h1 { font-size:2.1em; color:var(--brand-navy); margin-bottom:0.25em; line-height:1.2; }
+			.compact-hero p { color:var(--text-muted); font-size:1.05em; margin-bottom:0; max-width:680px; }
+
+			/* Buttons */
+			.btn-navy, .btn-navy:link, .btn-navy:visited { background-color:var(--brand-navy) !important; color:#ffffff !important; box-shadow:none !important; border-radius:8px !important; padding:0 1.4em !important; height:2.9em !important; line-height:2.9em !important; font-size:0.82em !important; transition:background-color 0.2s ease, color 0.2s ease !important; }
+			.btn-navy:hover, .btn-navy:focus, .btn-navy:active { background-color:var(--brand-navy-light) !important; color:var(--brand-gold-bright) !important; }
+			.btn-outline, .btn-outline:link, .btn-outline:visited { background-color:#ffffff !important; color:var(--brand-navy) !important; box-shadow:inset 0 0 0 1.5px var(--brand-navy) !important; border-radius:8px !important; padding:0 1.4em !important; height:2.9em !important; line-height:2.9em !important; font-size:0.82em !important; transition:background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important; }
+			.btn-outline:hover, .btn-outline:focus, .btn-outline:active { background-color:var(--brand-navy) !important; color:var(--brand-gold-bright) !important; box-shadow:inset 0 0 0 1.5px var(--brand-gold) !important; }
+			.btn-row { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 1.4em 0; }
+
+			/* Cards */
+			.sub-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; margin:1.2em 0 1.8em 0; }
+			.sub-item { background:#ffffff; border:1px solid var(--brand-border); border-radius:10px; padding:1.2em; }
+			.sub-item h4 { color:var(--brand-navy); margin:0 0 0.45em 0; font-size:0.98em; display:flex; align-items:center; gap:8px; }
+			.sub-item h4 .fa { color:var(--brand-gold); }
+			.sub-item p { font-size:0.86em; color:var(--text-muted); margin:0; line-height:1.5; }
+			.sub-item img { display:block; margin-top:0.8em; max-width:100%; height:auto; }
+
+			/* Tabs + panels */
+			.pillar-grid { display:grid; gap:14px; margin:1.2em 0 1.2em 0; }
+			.pillar-grid.cols-2 { grid-template-columns:repeat(2, 1fr); }
+			.pillar-grid.cols-4 { grid-template-columns:repeat(4, 1fr); }
+			.pillar-card { background:#ffffff; border:2px solid var(--brand-border); border-radius:12px; padding:1.2em 1em; cursor:pointer; transition:background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; -webkit-tap-highlight-color:transparent; touch-action:manipulation; display:flex; flex-direction:column; text-align:left; }
+			@media (hover:hover) {
+				.pillar-card:hover { border-color:var(--brand-gold); transform:translateY(-2px); box-shadow:0 8px 20px rgba(4,44,98,0.08); }
+				.pillar-card:hover h3, .pillar-card:hover .pillar-icon { color:var(--brand-gold); }
+				.pillar-card.active:hover { border-color:var(--brand-gold); }
+				.pillar-card.active:hover h3, .pillar-card.active:hover .pillar-icon { color:var(--brand-gold-bright); }
+			}
+			.pillar-card.active { background:var(--brand-navy); border-color:var(--brand-navy); color:#ffffff; box-shadow:0 10px 25px rgba(4,44,98,0.18); }
+			.pillar-icon { font-size:1.6em; color:var(--brand-navy); margin-bottom:0.45em; transition:color 0.2s ease; }
+			.pillar-card.active .pillar-icon { color:#ffffff; }
+			.pillar-card h3 { font-size:1.05em; margin:0 0 0.25em 0; color:var(--text-dark); font-weight:700; transition:color 0.2s ease; }
+			.pillar-card.active h3 { color:#ffffff; }
+			.pillar-card span.subtitle { display:block; font-size:0.82em; color:var(--text-muted); line-height:1.35; }
+			.pillar-card.active span.subtitle { color:rgba(255,255,255,0.82); }
+			.showcase-panel { background:var(--brand-surface); border:1px solid var(--brand-border); border-radius:14px; padding:2em; scroll-margin-top:1rem; }
+			.tab-panel[hidden] { display:none; }
+			.panel-header { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1em; border-bottom:1px solid var(--brand-border); padding-bottom:1.2em; margin-bottom:1.5em; }
+			.panel-header h2 { margin:0 0 0.25em 0; color:var(--brand-navy); font-size:1.5em; }
+			.panel-header p { margin:0; color:var(--text-muted); max-width:600px; }
+			.panel-cta-group { display:flex; gap:10px; flex-wrap:wrap; }
+			.block-head { margin:2em 0 0.9em 0; }
+			.block-head h2 { margin:0 0 0.2em 0; color:var(--brand-navy); font-size:1.5em; }
+			.block-head p { margin:0; color:var(--text-muted); }
+			.gallery { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; }
+			.gallery img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; display:block; }
+			.single-img { display:block; max-width:420px; width:100%; height:auto; border-radius:10px; }
+
+			/* Info boxes, tables, callouts */
+			.info-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin:1.2em 0; }
+			.info-card { background:#ffffff; border:1px solid var(--brand-border); border-radius:10px; padding:1.1em 1.2em; }
+			.info-card h4 { margin:0 0 0.5em 0; color:var(--brand-navy); font-size:0.98em; }
+			.info-card h4 small { display:block; font-weight:400; color:var(--text-muted); font-size:0.8em; }
+			.info-card ul { list-style:none; margin:0; padding:0; }
+			.info-card li { padding:0.35em 0; font-size:0.88em; border-bottom:1px solid var(--brand-border); }
+			.info-card li:last-child { border-bottom:0; }
+			.info-card li strong { color:var(--brand-navy); }
+			.price-wrap { overflow-x:auto; margin:0 0 1em 0; }
+			.price-table { width:100%; border-collapse:collapse; background:#ffffff; border:1px solid var(--brand-border); font-size:0.88em; margin:0; }
+			.price-table th, .price-table td { padding:0.65em 0.8em; text-align:center; border:0; border-bottom:1px solid var(--brand-border); }
+			.price-table th { background:var(--brand-navy); color:#ffffff; font-weight:700; white-space:nowrap; }
+			.price-table td:nth-child(2) { text-align:left; min-width:190px; }
+			.price-table tbody tr:nth-child(odd) { background:#ffffff; }
+			.price-table tbody tr:nth-child(even) { background:var(--brand-surface); }
+			.price-table tr:last-child td { border-bottom:0; }
+			.note { font-size:0.88em; color:var(--text-muted); margin:0 0 1em 0; }
+			.callout { display:flex; gap:12px; align-items:flex-start; padding:1em 1.2em; border-radius:10px; background:#fff8e6; border:1px solid #f0d98a; margin:1em 0; font-size:0.9em; color:var(--text-dark); }
+			.callout .fa { color:var(--brand-gold); margin-top:3px; font-size:1.2em; }
+			.callout p { margin:0; }
+
+			/* Contact form */
+			.cf-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem 1.25rem; }
+			.cf-full { grid-column:1 / -1; }
+			.cf label.cf-label { display:block; margin:0 0 0.35rem 0; font-weight:600; font-size:0.95rem; color:var(--text-dark); }
+			.cf input[type=text], .cf input[type=email], .cf input[type=tel], .cf input[type=datetime-local], .cf textarea, .cf select { width:100%; height:auto; min-height:3rem; font-size:16px; background:#ffffff; }
+			.cf textarea { min-height:8rem; }
+			.cf input:focus, .cf textarea:focus, .cf select:focus { border-color:var(--brand-navy); box-shadow:0 0 0 2px rgba(4,44,98,0.12); }
+			.cf input:user-invalid, .cf textarea:user-invalid, .cf select:user-invalid { border-color:var(--error); box-shadow:0 0 0 2px #fbe9e7; }
+			.cf-error { display:none; margin:0 0 1rem 0; padding:0.75rem 1rem; border-radius:6px; background:#fbe9e7; color:var(--error); }
+			.cf-submit { display:inline-flex; align-items:center; justify-content:center; gap:0.6em; min-width:14em; height:3.2em; padding:0 2em; background:var(--brand-navy) !important; color:#ffffff !important; font-size:0.95em; font-weight:700; letter-spacing:normal; text-transform:none; border-radius:8px; box-shadow:none !important; cursor:pointer; transition:background-color 0.2s ease, color 0.2s ease; }
+			.cf-submit:hover { background:var(--brand-navy-light) !important; color:var(--brand-gold-bright) !important; }
+			.cf-submit[disabled] { opacity:0.65; cursor:wait; }
+			.cf-submit .snd { display:none; }
+			.cf-submit.sending .snd { display:inline; }
+			.cf-submit.sending .lbl { display:none; }
+
+			@media screen and (max-width:980px) { .pillar-grid.cols-4 { grid-template-columns:repeat(2, 1fr); } }
+			@media screen and (max-width:640px) { .cf-grid { grid-template-columns:1fr; } .cf-submit { width:100%; } }
+			@media screen and (max-width:540px) { .pillar-grid.cols-4 { grid-template-columns:1fr; } .showcase-panel { padding:1.3em; } }
+
+			/* Houses */
+			.partners { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:1em 1.2em; background:var(--brand-surface); border:1px solid var(--brand-border); border-radius:12px; margin:0 0 1.2em 0; font-size:0.88em; color:var(--text-muted); }
+			.partners p { margin:0; flex:1 1 280px; }
+			.partners img { height:25px; width:auto; margin-right:6px; }
+			.filters { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 1.2em 0; }
+			.filter-btn { border:1px solid var(--brand-border) !important; background:#ffffff !important; box-shadow:none !important; border-radius:999px !important; padding:0.35em 1em !important; height:auto !important; line-height:1.4 !important; font-size:0.8em !important; font-weight:700 !important; color:var(--text-muted) !important; text-transform:none !important; letter-spacing:normal !important; cursor:pointer; }
+			.filter-btn:hover { color:var(--brand-gold) !important; }
+			.filter-btn.active { background:var(--brand-navy) !important; color:#ffffff !important; border-color:var(--brand-navy) !important; }
+			.filter-btn.active:hover { color:var(--brand-gold-bright) !important; }
+			.house-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:18px; margin:0 0 2em 0; }
+			.house { background:#ffffff; border:1px solid var(--brand-border); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; scroll-margin-top:1rem; }
+			.house[hidden] { display:none; }
+			.house img.cover { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+			.house-body { padding:1.1em 1.2em 1.2em 1.2em; display:flex; flex-direction:column; gap:0.7em; flex:1; }
+			.house h3 { margin:0; color:var(--brand-navy); font-size:1.1em; }
+			.house .loc { margin:0; font-size:0.85em; color:var(--text-muted); }
+			.facts, .chips { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; }
+			.facts { gap:0.4em 1em; font-size:0.85em; font-weight:600; color:var(--text-dark); }
+			.facts li, .chips li { padding:0; }
+			.facts .fa, .chips .fa { color:var(--brand-gold); margin-right:0.35em; }
+			.chips { gap:6px; }
+			.chips li { padding:0.2em 0.6em; border-radius:999px; background:var(--brand-surface); border:1px solid var(--brand-border); font-size:0.74em; color:var(--text-muted); }
+			.house details summary { cursor:pointer; font-size:0.85em; font-weight:700; color:var(--brand-navy); }
+			.house details p { margin:0.5em 0 0 0; font-size:0.85em; color:var(--text-muted); line-height:1.5; }
+			.house-actions { margin-top:auto; display:flex; gap:8px; flex-wrap:wrap; padding-top:0.4em; }
+		</style>
 	</head>
-	
 	<body>
 
 		<!-- Wrapper -->
-			<div id="wrapper">
+		<div id="wrapper">
 
-				<!-- Main -->
-					<div id="main">
-						<div class="inner">
+			<!-- Main -->
+			<div id="main">
+				<div class="inner">
 
-							<!-- Header -->
-								<header id="header">
-									<a href="index.html" class="logo"><strong>Emprise</strong> Serviços</small></a>
-									<ul class="icons">
-										<li><a href="https://www.facebook.com/EmpriseServicos/" class="icon fa-facebook"><span class="label">Facebook</span></a></li>
-									</ul>
-								</header>
-                            
-                            
-							<!-- Section -->
-								<section>
-									                           
-                                <h1>Alojamento Local - Vacation Homes</h1>
-                                <p>Contact us to make a reservation with <strong>no additional website fees!</strong></p>
+					<!-- Header -->
+					<header id="header">
+						<a href="index.html" class="logo"><strong>Emprise</strong> Serviços</a>
+						<ul class="icons">
+							<li>
+								<div class="lang-switcher" role="group" aria-label="Language Selector">
+									<button type="button" class="lang-btn active" data-lang="pt" onclick="setLanguage('pt')">PT</button>
+									<button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+								</div>
+							</li>
+							<li><a href="https://www.facebook.com/EmpriseServicos/" class="icon fa-facebook" target="_blank" rel="noopener"><span class="label">Facebook</span></a></li>
+						</ul>
+					</header>
 
-                                <!-- Section -->
-									<header class="major">
-									</header>
-									<div class="posts">
+					<section class="compact-hero">
+						<h1><span class="pt">Alojamento Local</span><span class="en">Vacation Homes</span></h1>
+						<p><span class="pt">Contacte-nos para reservar sem taxas adicionais de plataformas!</span><span class="en">Contact us to make a reservation with no additional website fees!</span></p>
+					</section>
 
-                                        <article>
-                                            <a class="image" id="bettyshouse"><img src="images/bettyshouse/cover.jpg" alt="" /></a>
-											<h3>Betty's House</h3>
-                                            <p>Beautifully restored and thoughtfully updated, Betty’s House is a fresh and contemporary take on a traditional Madeiran building. The original rustic character blends naturally with bright, modern interiors, creating a welcoming and comfortable space to enjoy your time on the island.
-                                            </p>
-                                                <i class="fa fa-map-marker" aria-hidden="true"></i> Fajã da Ovelha | Calheta | Madeira Island
-                                                <br>
-                                                <i class="fa fa-bed" aria-hidden="true"></i> Bedrooms: 2
-                                                <br>
-                                                <i class="fa fa-users" aria-hidden="true"></i> Hosts: 4
-                                                <br>
-                                                <i class="fa fa-bath" aria-hidden="true"></i> Bathrooms: 2
-                                                <br>
-                                                <i class="fa fa-wifi" aria-hidden="true"></i> Free Wifi
-												<br>
-                                                <i class="fa fa-product-hunt" aria-hidden="true"></i> Free Parking
-                                                <br>
-                                                <i class="fa fa-sun-o" aria-hidden="true"></i> Ocean | Views
+					<div class="partners">
+						<p><span class="pt">Veja mais fotografias e informações nas plataformas parceiras, mas volte para reservar diretamente connosco com desconto!</span><span class="en">View more photos and information on our partner platforms, but be sure to come back and book directly with us for a discounted price!</span></p>
+						<span><img src="images/airbnb.png" alt="Airbnb" /><img src="images/booking.png" alt="Booking.com" /><img src="images/vrbo.png" alt="Vrbo" /></span>
+					</div>
 
-                                                <br>
-                                                <br>
-                                        		<div class="box">
-                                                <a href="https://www.airbnb.com/rooms/1747036153184490843">						
-                                                <p><i>View more photos and information on our partner platforms, but be sure to come back and book directly with us for a discounted price!</i></p>
-                                                <img src="images/airbnb.png" height="25" width="80" style="margin-right: 10px;">        
-                                                <img src="images/booking.png" height="25" width="100" style="margin-right: 10px;">
-                                                <img src="images/vrbo.png" height="25" width="70">
-                                                </a>
-                                                </div>
-                                        </article>
+					<div class="filters" role="group" aria-label="Filter"><button type="button" class="filter-btn active" data-area="all"><span class="pt">Todas</span><span class="en">All</span></button><button type="button" class="filter-btn" data-area="Fajã da Ovelha">Fajã da Ovelha</button><button type="button" class="filter-btn" data-area="Estreito da Calheta">Estreito da Calheta</button><button type="button" class="filter-btn" data-area="Prazeres">Prazeres</button><button type="button" class="filter-btn" data-area="Arco da Calheta">Arco da Calheta</button></div>
 
-                                        <article>
-                                            <a class="image" id="casasandine"><img src="images/casasandine/20260226_151545.jpg" alt="" /></a>
-											<h3>Casa Sandine</h3>
-                                            <p>Located in the heart of Calheta, one of Madeira’s fastest-growing and most vibrant municipalities, our home provides easy access to everything you need. From beautiful beaches and scenic hiking trails to local restaurants, shops, and cultural attractions, you’ll be perfectly situated to experience the very best of island life. Outdoor enthusiasts will find plenty of activities nearby, while those seeking relaxation can enjoy the calm and charm of the surrounding area.</p>
-                                                <i class="fa fa-map-marker" aria-hidden="true"></i> Estreito da Calheta | Calheta | Madeira Island
-                                                <br>
-                                                <i class="fa fa-bed" aria-hidden="true"></i> Bedrooms: 1
-                                                <br>
-                                                <i class="fa fa-users" aria-hidden="true"></i> Hosts: 2
-                                                <br>
-                                                <i class="fa fa-bath" aria-hidden="true"></i> Bathrooms: 1
-                                                <br>
-                                                <i class="fa fa-wifi" aria-hidden="true"></i> Free Wifi
-												<br>
-                                                <i class="fa fa-product-hunt" aria-hidden="true"></i> Free Parking
-                                                <br>
-                                                <i class="fa fa-sun-o" aria-hidden="true"></i> Ocean | Views
+					<div class="house-grid">
+						<div class="house" id="bettyshouse" data-area="Fajã da Ovelha">
+							<img class="cover" src="images/bettyshouse/cover.jpg" alt="Betty&#x27;s House" loading="lazy" />
+							<div class="house-body">
+								<h3>Betty's House</h3>
+								<p class="loc"><i class="fa fa-map-marker" aria-hidden="true"></i> Fajã da Ovelha · Calheta</p>
+								<ul class="facts"><li><i class="fa fa-bed" aria-hidden="true"></i>2 <span class="pt">quartos</span><span class="en">bedrooms</span></li><li><i class="fa fa-users" aria-hidden="true"></i>4 <span class="pt">hóspedes</span><span class="en">guests</span></li><li><i class="fa fa-bath" aria-hidden="true"></i>2 <span class="pt">casas de banho</span><span class="en">bathrooms</span></li></ul>
+								<ul class="chips"><li><i class="fa fa-wifi" aria-hidden="true"></i><span class="pt">Wifi grátis</span><span class="en">Free Wifi</span></li><li><i class="fa fa-product-hunt" aria-hidden="true"></i><span class="pt">Estacionamento grátis</span><span class="en">Free Parking</span></li><li><i class="fa fa-sun-o" aria-hidden="true"></i><span class="pt">Vista mar</span><span class="en">Ocean Views</span></li></ul>
+								<details><summary><span class="pt">Ver descrição</span><span class="en">View description</span></summary><p><span class="pt">Cuidadosamente restaurada e atualizada, a Betty’s House é uma visão fresca e contemporânea de uma casa tradicional madeirense. O carácter rústico original combina naturalmente com interiores luminosos e modernos, criando um espaço acolhedor e confortável para desfrutar da ilha.</span><span class="en">Beautifully restored and thoughtfully updated, Betty’s House is a fresh and contemporary take on a traditional Madeiran building. The original rustic character blends naturally with bright, modern interiors, creating a welcoming and comfortable space to enjoy your time on the island.</span></p></details>
+								<div class="house-actions">
+									<button type="button" class="button btn-navy" data-book="Betty&#x27;s House"><span class="pt">Reservar diretamente</span><span class="en">Book directly</span></button>
+									<a href="https://www.airbnb.com/rooms/1747036153184490843" class="button btn-outline" target="_blank" rel="noopener"><span class="pt">Ver nas plataformas</span><span class="en">View on platforms</span></a>
+								</div>
+							</div>
+						</div>
+						<div class="house" id="casasandine" data-area="Estreito da Calheta">
+							<img class="cover" src="images/casasandine/20260226_151545.jpg" alt="Casa Sandine" loading="lazy" />
+							<div class="house-body">
+								<h3>Casa Sandine</h3>
+								<p class="loc"><i class="fa fa-map-marker" aria-hidden="true"></i> Estreito da Calheta · Calheta</p>
+								<ul class="facts"><li><i class="fa fa-bed" aria-hidden="true"></i>1 <span class="pt">quartos</span><span class="en">bedrooms</span></li><li><i class="fa fa-users" aria-hidden="true"></i>2 <span class="pt">hóspedes</span><span class="en">guests</span></li><li><i class="fa fa-bath" aria-hidden="true"></i>1 <span class="pt">casas de banho</span><span class="en">bathrooms</span></li></ul>
+								<ul class="chips"><li><i class="fa fa-wifi" aria-hidden="true"></i><span class="pt">Wifi grátis</span><span class="en">Free Wifi</span></li><li><i class="fa fa-product-hunt" aria-hidden="true"></i><span class="pt">Estacionamento grátis</span><span class="en">Free Parking</span></li><li><i class="fa fa-sun-o" aria-hidden="true"></i><span class="pt">Vista mar</span><span class="en">Ocean Views</span></li></ul>
+								<details><summary><span class="pt">Ver descrição</span><span class="en">View description</span></summary><p><span class="pt">Situada no coração da Calheta, um dos concelhos mais dinâmicos e em maior crescimento da Madeira, a nossa casa oferece fácil acesso a tudo o que precisa. De belas praias e trilhos panorâmicos a restaurantes, lojas e atrações culturais locais, estará perfeitamente localizado para viver o melhor da ilha. Os amantes de atividades ao ar livre encontrarão muito para fazer nas proximidades, enquanto quem procura descanso poderá desfrutar da calma e do encanto da zona envolvente.</span><span class="en">Located in the heart of Calheta, one of Madeira’s fastest-growing and most vibrant municipalities, our home provides easy access to everything you need. From beautiful beaches and scenic hiking trails to local restaurants, shops, and cultural attractions, you’ll be perfectly situated to experience the very best of island life. Outdoor enthusiasts will find plenty of activities nearby, while those seeking relaxation can enjoy the calm and charm of the surrounding area.</span></p></details>
+								<div class="house-actions">
+									<button type="button" class="button btn-navy" data-book="Casa Sandine"><span class="pt">Reservar diretamente</span><span class="en">Book directly</span></button>
+									<a href="https://www.airbnb.com/rooms/1629791802985703296" class="button btn-outline" target="_blank" rel="noopener"><span class="pt">Ver nas plataformas</span><span class="en">View on platforms</span></a>
+								</div>
+							</div>
+						</div>
+						<div class="house" id="carombasunset" data-area="Prazeres">
+							<img class="cover" src="images/casacaromba/carombasunsetcard.jpg" alt="Casa Caromba | Sunset" loading="lazy" />
+							<div class="house-body">
+								<h3>Casa Caromba | Sunset</h3>
+								<p class="loc"><i class="fa fa-map-marker" aria-hidden="true"></i> Prazeres · Calheta</p>
+								<ul class="facts"><li><i class="fa fa-bed" aria-hidden="true"></i>2 <span class="pt">quartos</span><span class="en">bedrooms</span></li><li><i class="fa fa-users" aria-hidden="true"></i>4 <span class="pt">hóspedes</span><span class="en">guests</span></li><li><i class="fa fa-bath" aria-hidden="true"></i>1 <span class="pt">casas de banho</span><span class="en">bathrooms</span></li></ul>
+								<ul class="chips"><li><i class="fa fa-wifi" aria-hidden="true"></i><span class="pt">Wifi grátis</span><span class="en">Free Wifi</span></li><li><i class="fa fa-fire" aria-hidden="true"></i><span class="pt">Jacuzzi</span><span class="en">Jacuzzi</span></li><li><i class="fa fa-product-hunt" aria-hidden="true"></i><span class="pt">Estacionamento grátis</span><span class="en">Free Parking</span></li><li><i class="fa fa-bars" aria-hidden="true"></i><span class="pt">Churrasqueira</span><span class="en">BBQ</span></li><li><i class="fa fa-sun-o" aria-hidden="true"></i><span class="pt">Vista pôr do sol</span><span class="en">Sunset View</span></li></ul>
+								<details><summary><span class="pt">Ver descrição</span><span class="en">View description</span></summary><p><span class="pt">Bem-vindo ao lado nascente da nossa propriedade. Revitalizámos esta casa com comodidades cuidadosamente escolhidas para garantir uma experiência excecional, com cada detalhe planeado para as necessidades dos viajantes modernos. Cada quarto tem ar condicionado quente e frio. Aproveite uma cozinha moderna totalmente equipada para preparar as suas refeições. No exterior, encontrará o seu próprio jacuzzi privado, um terraço com vistas deslumbrantes sobre o pôr do sol e o oceano, uma zona de churrasco e estacionamento privado na propriedade.</span><span class="en">Welcome to the east side of our property. We've revitalized this home with carefully chosen amenities to ensure an exceptional experience and detail was carefully planned to meet the needs of modern travelers. Each bedroom is equipped with hot and cold air conditioning. Take advantage of a fully equipped modern kitchen for preparing your meals. While outside, you'll find your own private jacuzzi, a terrace offering stunning sunset and ocean views, a BBQ area, and private parking on the property.</span></p></details>
+								<div class="house-actions">
+									<button type="button" class="button btn-navy" data-book="Casa Caromba | Sunset"><span class="pt">Reservar diretamente</span><span class="en">Book directly</span></button>
+									<a href="https://www.airbnb.com/rooms/1303506855593190949" class="button btn-outline" target="_blank" rel="noopener"><span class="pt">Ver nas plataformas</span><span class="en">View on platforms</span></a>
+								</div>
+							</div>
+						</div>
+						<div class="house" id="carombasunrise" data-area="Prazeres">
+							<img class="cover" src="images/casacaromba/carombasunrisecard.jpg" alt="Casa Caromba | Sunrise" loading="lazy" />
+							<div class="house-body">
+								<h3>Casa Caromba | Sunrise</h3>
+								<p class="loc"><i class="fa fa-map-marker" aria-hidden="true"></i> Prazeres · Calheta</p>
+								<ul class="facts"><li><i class="fa fa-bed" aria-hidden="true"></i>2 <span class="pt">quartos</span><span class="en">bedrooms</span></li><li><i class="fa fa-users" aria-hidden="true"></i>4 <span class="pt">hóspedes</span><span class="en">guests</span></li><li><i class="fa fa-bath" aria-hidden="true"></i>1 <span class="pt">casas de banho</span><span class="en">bathrooms</span></li></ul>
+								<ul class="chips"><li><i class="fa fa-wifi" aria-hidden="true"></i><span class="pt">Wifi grátis</span><span class="en">Free Wifi</span></li><li><i class="fa fa-fire" aria-hidden="true"></i><span class="pt">Jacuzzi</span><span class="en">Jacuzzi</span></li><li><i class="fa fa-product-hunt" aria-hidden="true"></i><span class="pt">Estacionamento grátis</span><span class="en">Free Parking</span></li><li><i class="fa fa-bars" aria-hidden="true"></i><span class="pt">Churrasqueira</span><span class="en">BBQ</span></li><li><i class="fa fa-sun-o" aria-hidden="true"></i><span class="pt">Vista parcial pôr do sol</span><span class="en">Partial Sunset View</span></li></ul>
+								<details><summary><span class="pt">Ver descrição</span><span class="en">View description</span></summary><p><span class="pt">Bem-vindo ao lado poente da nossa propriedade. Revitalizámos esta casa com comodidades cuidadosamente escolhidas para garantir uma experiência excecional, com cada detalhe planeado para as necessidades dos viajantes modernos. Cada quarto tem ar condicionado quente e frio. Aproveite uma cozinha moderna totalmente equipada para preparar as suas refeições. No exterior, encontrará o seu próprio jacuzzi privado, um terraço com vistas deslumbrantes sobre o pôr do sol e o oceano, uma zona de churrasco e estacionamento privado na propriedade.</span><span class="en">Welcome to the west side of our property. We've revitalized this home with carefully chosen amenities to ensure an exceptional experience and detail was carefully planned to meet the needs of modern travelers. Each bedroom is equipped with hot and cold air conditioning. Take advantage of a fully equipped modern kitchen for preparing your meals. While outside, you'll find your own private jacuzzi, a terrace offering stunning sunset and ocean views, a BBQ area, and private parking on the property.</span></p></details>
+								<div class="house-actions">
+									<button type="button" class="button btn-navy" data-book="Casa Caromba | Sunrise"><span class="pt">Reservar diretamente</span><span class="en">Book directly</span></button>
+									<a href="https://www.airbnb.com/rooms/1303425111499640817" class="button btn-outline" target="_blank" rel="noopener"><span class="pt">Ver nas plataformas</span><span class="en">View on platforms</span></a>
+								</div>
+							</div>
+						</div>
+						<div class="house" id="casamendes" data-area="Arco da Calheta">
+							<img class="cover" src="images/casamendes/1.JPG" alt="Loreto Rose" loading="lazy" />
+							<div class="house-body">
+								<h3>Loreto Rose</h3>
+								<p class="loc"><i class="fa fa-map-marker" aria-hidden="true"></i> Arco da Calheta · Calheta</p>
+								<ul class="facts"><li><i class="fa fa-bed" aria-hidden="true"></i>3 <span class="pt">quartos</span><span class="en">bedrooms</span></li><li><i class="fa fa-users" aria-hidden="true"></i>6 <span class="pt">hóspedes</span><span class="en">guests</span></li><li><i class="fa fa-bath" aria-hidden="true"></i>2 <span class="pt">casas de banho</span><span class="en">bathrooms</span></li></ul>
+								<ul class="chips"><li><i class="fa fa-wifi" aria-hidden="true"></i><span class="pt">Wifi grátis</span><span class="en">Free Wifi</span></li><li><i class="fa fa-product-hunt" aria-hidden="true"></i><span class="pt">Estacionamento grátis</span><span class="en">Free Parking</span></li><li><i class="fa fa-life-ring" aria-hidden="true"></i><span class="pt">Piscina</span><span class="en">Swimming Pool</span></li><li><i class="fa fa-bars" aria-hidden="true"></i><span class="pt">Churrasqueira</span><span class="en">BBQ</span></li><li><i class="fa fa-sun-o" aria-hidden="true"></i><span class="pt">Pôr do sol, mar e montanha</span><span class="en">Sunset, Ocean & Mountain Views</span></li></ul>
+								<details><summary><span class="pt">Ver descrição</span><span class="en">View description</span></summary><p><span class="pt">A Loreto Rose oferece vistas deslumbrantes sobre o Oceano Atlântico e as montanhas da Madeira, como em nenhum outro lugar. Do conforto da sala ou do quarto, pode admirar as colinas da Calheta e desfrutar de pores do sol inesquecíveis. No exterior, tem a sua própria piscina privada, zona de descanso e área de churrasco para refeições relaxantes ao ar livre. A casa ocupa todo o piso, sendo ideal para famílias e de fácil acesso. Com espaço para até seis hóspedes, é ideal tanto para famílias como para grupos de amigos.</span><span class="en">Loreto Rose offers breathtaking views of the Atlantic Ocean and Madeira’s mountain ranges, unlike anywhere else. From the comfort of your living room or bedroom, you can admire the rolling hillsides of Calheta and enjoy unforgettable sunsets. Step outside to your own private pool, lounging area, and barbecue area for relaxing meals outdoors. The house spans the entire floor level, making it family-friendly and easily accessible. With space to accommodate up to six guests, it’s ideal for both families and groups of friends.</span></p></details>
+								<div class="house-actions">
+									<button type="button" class="button btn-navy" data-book="Loreto Rose"><span class="pt">Reservar diretamente</span><span class="en">Book directly</span></button>
+									<a href="https://www.airbnb.com/rooms/1536193979038426800" class="button btn-outline" target="_blank" rel="noopener"><span class="pt">Ver nas plataformas</span><span class="en">View on platforms</span></a>
+								</div>
+							</div>
+						</div>
+						<div class="house" id="apartmassapez" data-area="Fajã da Ovelha">
+							<img class="cover" src="images/casamassapez/apartment.JPG" alt="Apartment | Massapez" loading="lazy" />
+							<div class="house-body">
+								<h3>Apartment | Massapez</h3>
+								<p class="loc"><i class="fa fa-map-marker" aria-hidden="true"></i> Fajã da Ovelha · Calheta</p>
+								<ul class="facts"><li><i class="fa fa-bed" aria-hidden="true"></i>2 <span class="pt">quartos</span><span class="en">bedrooms</span></li><li><i class="fa fa-users" aria-hidden="true"></i>4 <span class="pt">hóspedes</span><span class="en">guests</span></li><li><i class="fa fa-bath" aria-hidden="true"></i>2 <span class="pt">casas de banho</span><span class="en">bathrooms</span></li></ul>
+								<ul class="chips"><li><i class="fa fa-wifi" aria-hidden="true"></i><span class="pt">Wifi grátis</span><span class="en">Free Wifi</span></li><li><i class="fa fa-product-hunt" aria-hidden="true"></i><span class="pt">Estacionamento grátis</span><span class="en">Free Parking</span></li><li><i class="fa fa-bars" aria-hidden="true"></i><span class="pt">Churrasqueira</span><span class="en">BBQ</span></li><li><i class="fa fa-sun-o" aria-hidden="true"></i><span class="pt">Pôr do sol e mar</span><span class="en">Sunset & Ocean Views</span></li></ul>
+								<details><summary><span class="pt">Ver descrição</span><span class="en">View description</span></summary><p><span class="pt">Pensado para o seu conforto, este apartamento completo na Fajã da Ovelha oferece vistas amplas sobre o Oceano Atlântico e pores do sol inesquecíveis. Um refúgio perfeito para uma escapadinha em família, afastado das zonas movimentadas da cidade, com paz, sossego e o encanto da Madeira rural. Rodeado de natureza, tem fácil acesso a trilhos e caminhadas panorâmicas, sendo ideal para relaxar e para aventuras ao ar livre.</span><span class="en">Designed for your comfort, this full apartment in Fajã da Ovelha offers sweeping views of the Atlantic Ocean and unforgettable sunsets. A perfect retreat for a family getaway, it’s tucked away from the busy city areas, giving you peace, quiet, and the charm of Madeira’s rural side. Surrounded by nature, you’ll have easy access to nearby trails and scenic walks, making it an ideal spot for both relaxation and outdoor adventures.</span></p></details>
+								<div class="house-actions">
+									<button type="button" class="button btn-navy" data-book="Apartment | Massapez"><span class="pt">Reservar diretamente</span><span class="en">Book directly</span></button>
+									<a href="https://www.airbnb.com/rooms/21759742" class="button btn-outline" target="_blank" rel="noopener"><span class="pt">Ver nas plataformas</span><span class="en">View on platforms</span></a>
+								</div>
+							</div>
+						</div>
+						<div class="house" id="studio2" data-area="Fajã da Ovelha">
+							<img class="cover" src="images/casamassapez/studio2.JPG" alt="Studio Two | Massapez" loading="lazy" />
+							<div class="house-body">
+								<h3>Studio Two | Massapez</h3>
+								<p class="loc"><i class="fa fa-map-marker" aria-hidden="true"></i> Fajã da Ovelha · Calheta</p>
+								<ul class="facts"><li><i class="fa fa-bed" aria-hidden="true"></i>1 <span class="pt">quartos</span><span class="en">bedrooms</span></li><li><i class="fa fa-users" aria-hidden="true"></i>2 <span class="pt">hóspedes</span><span class="en">guests</span></li><li><i class="fa fa-bath" aria-hidden="true"></i>1 <span class="pt">casas de banho</span><span class="en">bathrooms</span></li></ul>
+								<ul class="chips"><li><i class="fa fa-wifi" aria-hidden="true"></i><span class="pt">Wifi grátis</span><span class="en">Free Wifi</span></li><li><i class="fa fa-product-hunt" aria-hidden="true"></i><span class="pt">Estacionamento grátis</span><span class="en">Free Parking</span></li><li><i class="fa fa-sun-o" aria-hidden="true"></i><span class="pt">Pôr do sol e mar</span><span class="en">Sunset & Ocean Views</span></li></ul>
+								<details><summary><span class="pt">Ver descrição</span><span class="en">View description</span></summary><p><span class="pt">O Estúdio na Fajã da Ovelha oferece vistas desimpedidas sobre o Oceano Atlântico e pores do sol deslumbrantes todas as noites, a partir do seu próprio pátio. Perfeito para uma escapadinha a dois ou entre amigos, está afastado da agitação da cidade, com paz, privacidade e o encanto autêntico do campo madeirense. Rodeado de natureza intocada, tem trilhos panorâmicos e caminhadas à beira-mar mesmo à porta.</span><span class="en">Studio Apartment in Fajã da Ovelha boasts uninterrupted views of the Atlantic Ocean and breathtaking sunsets every evening from your own patio. Perfect for a couple’s escape or a friends’ retreat, it’s nestled away from the bustle of the city, offering peace, privacy, and the authentic charm of Madeira’s countryside. Surrounded by unspoiled nature, you’ll find scenic trails and coastal walks right at your doorstep.</span></p></details>
+								<div class="house-actions">
+									<button type="button" class="button btn-navy" data-book="Studio Two | Massapez"><span class="pt">Reservar diretamente</span><span class="en">Book directly</span></button>
+									<a href="https://www.airbnb.com/rooms/21760299" class="button btn-outline" target="_blank" rel="noopener"><span class="pt">Ver nas plataformas</span><span class="en">View on platforms</span></a>
+								</div>
+							</div>
+						</div>
+						<div class="house" id="studio1" data-area="Fajã da Ovelha">
+							<img class="cover" src="images/casamassapez/studio1.JPG" alt="Studio One | Massapez" loading="lazy" />
+							<div class="house-body">
+								<h3>Studio One | Massapez</h3>
+								<p class="loc"><i class="fa fa-map-marker" aria-hidden="true"></i> Fajã da Ovelha · Calheta</p>
+								<ul class="facts"><li><i class="fa fa-bed" aria-hidden="true"></i>1 <span class="pt">quartos</span><span class="en">bedrooms</span></li><li><i class="fa fa-users" aria-hidden="true"></i>2 <span class="pt">hóspedes</span><span class="en">guests</span></li><li><i class="fa fa-bath" aria-hidden="true"></i>1 <span class="pt">casas de banho</span><span class="en">bathrooms</span></li></ul>
+								<ul class="chips"><li><i class="fa fa-wifi" aria-hidden="true"></i><span class="pt">Wifi grátis</span><span class="en">Free Wifi</span></li><li><i class="fa fa-product-hunt" aria-hidden="true"></i><span class="pt">Estacionamento grátis</span><span class="en">Free Parking</span></li><li><i class="fa fa-sun-o" aria-hidden="true"></i><span class="pt">Pôr do sol e mar</span><span class="en">Sunset & Ocean Views</span></li></ul>
+								<details><summary><span class="pt">Ver descrição</span><span class="en">View description</span></summary><p><span class="pt">O acolhedor Estúdio na Fajã da Ovelha oferece vistas desimpedidas sobre o Oceano Atlântico e pores do sol deslumbrantes que pode apreciar da própria cama. Perfeito para uma escapadinha a dois ou entre amigos, está afastado da agitação da cidade, com paz, privacidade e o encanto autêntico do campo madeirense. Rodeado de natureza intocada, com trilhos panorâmicos e caminhadas à beira-mar a poucos passos, é o local ideal para descansar e explorar.</span><span class="en">Cozy Studio apartment in Fajã da Ovelha offers uninterrupted views of the Atlantic Ocean and stunning sunsets you can enjoy right from your bed. Perfect for a couple’s escape or a friends’ retreat, it’s set away from the bustle of the city, giving you peace, privacy, and the authentic charm of Madeira’s countryside. Surrounded by untouched nature, with scenic trails and coastal walks just steps away, it’s the ideal spot to unwind and explore.</span></p></details>
+								<div class="house-actions">
+									<button type="button" class="button btn-navy" data-book="Studio One | Massapez"><span class="pt">Reservar diretamente</span><span class="en">Book directly</span></button>
+									<a href="https://www.airbnb.com/rooms/21759169" class="button btn-outline" target="_blank" rel="noopener"><span class="pt">Ver nas plataformas</span><span class="en">View on platforms</span></a>
+								</div>
+							</div>
+						</div>
+						<div class="house" id="casaladeira" data-area="Fajã da Ovelha">
+							<img class="cover" src="images/casaladeira/01cut.jpg" alt="Casa da Ladeira" loading="lazy" />
+							<div class="house-body">
+								<h3>Casa da Ladeira</h3>
+								<p class="loc"><i class="fa fa-map-marker" aria-hidden="true"></i> Fajã da Ovelha · Calheta</p>
+								<ul class="facts"><li><i class="fa fa-bed" aria-hidden="true"></i>2 <span class="pt">quartos</span><span class="en">bedrooms</span></li><li><i class="fa fa-users" aria-hidden="true"></i>4 <span class="pt">hóspedes</span><span class="en">guests</span></li><li><i class="fa fa-bath" aria-hidden="true"></i>3 <span class="pt">casas de banho</span><span class="en">bathrooms</span></li></ul>
+								<ul class="chips"><li><i class="fa fa-wifi" aria-hidden="true"></i><span class="pt">Wifi grátis</span><span class="en">Free Wifi</span></li><li><i class="fa fa-product-hunt" aria-hidden="true"></i><span class="pt">Estacionamento grátis</span><span class="en">Free Parking</span></li><li><i class="fa fa-life-ring" aria-hidden="true"></i><span class="pt">Piscina</span><span class="en">Swimming Pool</span></li><li><i class="fa fa-bars" aria-hidden="true"></i><span class="pt">Churrasqueira</span><span class="en">BBQ</span></li><li><i class="fa fa-sun-o" aria-hidden="true"></i><span class="pt">Pôr do sol, mar e montanha</span><span class="en">Sunset, Ocean & Mountain Views</span></li></ul>
+								<details><summary><span class="pt">Ver descrição</span><span class="en">View description</span></summary><p><span class="pt">Casa encantadora que oferece conforto, privacidade e uma experiência verdadeiramente única. De todos os cantos da propriedade pode desfrutar de vistas panorâmicas sobre o Atlântico e a paisagem envolvente. O interior está decorado com um toque distinto, criando um espaço ao mesmo tempo acolhedor e especial. No exterior, descubra uma piscina privada e jardins bem cuidados, repletos de plantas variadas e detalhes escondidos para explorar. Um refúgio perfeito para quem procura descanso, natureza e uma estadia única no campo madeirense.</span><span class="en">Charming house offers comfort, privacy, and a truly unique experience. From every corner of the property, you can enjoy sweeping panoramic views of the Atlantic and the surrounding landscape. The interior is thoughtfully decorated with a distinctive touch, creating a space that feels both welcoming and special. Step outside to discover a private swimming pool and beautifully kept gardens, filled with a wide variety of plants and hidden details waiting to be explored. A perfect retreat for those seeking relaxation, nature, and a one-of-a-kind stay in Madeira’s countryside.</span></p></details>
+								<div class="house-actions">
+									<button type="button" class="button btn-navy" data-book="Casa da Ladeira"><span class="pt">Reservar diretamente</span><span class="en">Book directly</span></button>
+									<a href="https://www.airbnb.com/rooms/20598699" class="button btn-outline" target="_blank" rel="noopener"><span class="pt">Ver nas plataformas</span><span class="en">View on platforms</span></a>
+								</div>
+							</div>
+						</div>
+						<div class="house" id="houseofachada" data-area="Arco da Calheta">
+							<img class="cover" src="images/houseofachada/1.jpg" alt="Casa da Achada" loading="lazy" />
+							<div class="house-body">
+								<h3>Casa da Achada</h3>
+								<p class="loc"><i class="fa fa-map-marker" aria-hidden="true"></i> Arco da Calheta · Calheta</p>
+								<ul class="facts"><li><i class="fa fa-bed" aria-hidden="true"></i>2 <span class="pt">quartos</span><span class="en">bedrooms</span></li><li><i class="fa fa-users" aria-hidden="true"></i>4 <span class="pt">hóspedes</span><span class="en">guests</span></li><li><i class="fa fa-bath" aria-hidden="true"></i>2 <span class="pt">casas de banho</span><span class="en">bathrooms</span></li></ul>
+								<ul class="chips"><li><i class="fa fa-wifi" aria-hidden="true"></i><span class="pt">Wifi grátis</span><span class="en">Free Wifi</span></li><li><i class="fa fa-product-hunt" aria-hidden="true"></i><span class="pt">Estacionamento grátis</span><span class="en">Free Parking</span></li></ul>
+								<details><summary><span class="pt">Ver descrição</span><span class="en">View description</span></summary><p><span class="pt">Situada nas colinas tranquilas do Arco da Calheta, esta casa oferece um refúgio sossegado com vistas panorâmicas a curta distância da porta. É uma estadia confortável e simples, ideal para quem quer uma base prática para desfrutar da beleza natural da Madeira. Com as colinas e o oceano tão perto, encontre o ponto de partida para explorar a Madeira e regresse a um cantinho que lhe sabe a casa.</span><span class="en">Set in the quiet hills of Arco da Calheta, this home offers a peaceful retreat with panoramic views just a short walk from your doorstep. It’s a comfortable and straightforward stay, ideal for those who want a simple base to enjoy Madeira’s natural beauty. With the hills and ocean so close by, find your gateway to explore Madeira and come back to a taste of home.</span></p></details>
+								<div class="house-actions">
+									<button type="button" class="button btn-navy" data-book="Casa da Achada"><span class="pt">Reservar diretamente</span><span class="en">Book directly</span></button>
+									<a href="https://www.airbnb.com/rooms/21615502" class="button btn-outline" target="_blank" rel="noopener"><span class="pt">Ver nas plataformas</span><span class="en">View on platforms</span></a>
+								</div>
+							</div>
+						</div>
+						<div class="house" id="casatorbit" data-area="Arco da Calheta">
+							<img class="cover" src="images/casatorbit/main.jpg" alt="Casa Torbit | Apt. Torbit One" loading="lazy" />
+							<div class="house-body">
+								<h3>Casa Torbit | Apt. Torbit One</h3>
+								<p class="loc"><i class="fa fa-map-marker" aria-hidden="true"></i> Arco da Calheta · Calheta</p>
+								<ul class="facts"><li><i class="fa fa-bed" aria-hidden="true"></i>1 <span class="pt">quartos</span><span class="en">bedrooms</span></li><li><i class="fa fa-users" aria-hidden="true"></i>2 <span class="pt">hóspedes</span><span class="en">guests</span></li><li><i class="fa fa-bath" aria-hidden="true"></i>1 <span class="pt">casas de banho</span><span class="en">bathrooms</span></li></ul>
+								<ul class="chips"><li><i class="fa fa-wifi" aria-hidden="true"></i><span class="pt">Wifi grátis</span><span class="en">Free Wifi</span></li><li><i class="fa fa-sun-o" aria-hidden="true"></i><span class="pt">Vista parcial pôr do sol</span><span class="en">Partial Sunset View</span></li></ul>
+								<details><summary><span class="pt">Ver descrição</span><span class="en">View description</span></summary><p><span class="pt">Este apartamento acolhedor é uma ótima opção para uma escapadinha a dois ou para quem viaja sozinho. Aqui encontra tudo o que desejaria ter num apartamento de férias, com toalhas e lençóis incluídos. Tem uma excelente localização central na Calheta, a partir da qual pode seguir para o oceano ou para a montanha. Terá também um ótimo miradouro sobre o Oceano Atlântico para apreciar as maravilhosas cores do pôr do sol.</span><span class="en">This cozy apartment is a fantastic option for a couple's retreat or if you are solo travelling. Here you will find everything that you would want to have in an apartment while on vacation, towels and bed sheets included. Has a great central location in Calheta, so you can make your way to the ocean or the mountains from here. You will also have a great viewpoint to the atlantic ocean and enjoy our wonderful sunset colors.</span></p></details>
+								<div class="house-actions">
+									<button type="button" class="button btn-navy" data-book="Casa Torbit | Apt. Torbit One"><span class="pt">Reservar diretamente</span><span class="en">Book directly</span></button>
+									<a href="https://www.airbnb.com/rooms/659131511342918679" class="button btn-outline" target="_blank" rel="noopener"><span class="pt">Ver nas plataformas</span><span class="en">View on platforms</span></a>
+								</div>
+							</div>
+						</div>
+						<div class="house" id="casaachada" data-area="Arco da Calheta">
+							<img class="cover" src="images/casaachadas.jpg" alt="Apartamento Achada" loading="lazy" />
+							<div class="house-body">
+								<h3>Apartamento Achada</h3>
+								<p class="loc"><i class="fa fa-map-marker" aria-hidden="true"></i> Arco da Calheta · Calheta</p>
+								<ul class="facts"><li><i class="fa fa-bed" aria-hidden="true"></i>2 <span class="pt">quartos</span><span class="en">bedrooms</span></li><li><i class="fa fa-users" aria-hidden="true"></i>4 <span class="pt">hóspedes</span><span class="en">guests</span></li><li><i class="fa fa-bath" aria-hidden="true"></i>2 <span class="pt">casas de banho</span><span class="en">bathrooms</span></li></ul>
+								<ul class="chips"><li><i class="fa fa-wifi" aria-hidden="true"></i><span class="pt">Wifi grátis</span><span class="en">Free Wifi</span></li><li><i class="fa fa-product-hunt" aria-hidden="true"></i><span class="pt">Estacionamento grátis</span><span class="en">Free Parking</span></li><li><i class="fa fa-sun-o" aria-hidden="true"></i><span class="pt">Pôr do sol, mar e montanha</span><span class="en">Sunset, Ocean & Mountain Views</span></li></ul>
+								<details><summary><span class="pt">Ver descrição</span><span class="en">View description</span></summary><p><span class="pt">Desfrute de vistas panorâmicas deslumbrantes sobre o oceano e as colinas a partir de todos os cantos, fazendo da beleza natural da ilha parte do seu dia a dia. Com uma localização privilegiada no lado oeste da Madeira, o apartamento é o ponto de partida ideal para explorar aldeias encantadoras, percursos panorâmicos e recantos escondidos da região. Confortável, acolhedor e rodeado de paisagens deslumbrantes.</span><span class="en">Enjoy breathtaking panoramic ocean and hillside views from every corner, making the island’s natural beauty part of your everyday experience. With its prime location on the west side of Madeira, the apartment is an ideal starting point to explore charming villages, scenic drives, and hidden gems across the region. Comfortable, welcoming, and surrounded by stunning landscapes.</span></p></details>
+								<div class="house-actions">
+									<button type="button" class="button btn-navy" data-book="Apartamento Achada"><span class="pt">Reservar diretamente</span><span class="en">Book directly</span></button>
+									<a href="https://www.airbnb.com/rooms/21144415" class="button btn-outline" target="_blank" rel="noopener"><span class="pt">Ver nas plataformas</span><span class="en">View on platforms</span></a>
+								</div>
+							</div>
+						</div>
+					</div>
 
-                                                <br>
-                                                <br>
-                                        		<div class="box">
-                                                <a href="https://www.airbnb.com/rooms/1629791802985703296">						
-                                                <p><i>View more photos and information on our partner platforms, but be sure to come back and book directly with us for a discounted price!</i></p>
-                                                <img src="images/airbnb.png" height="25" width="80" style="margin-right: 10px;">        
-                                                <img src="images/booking.png" height="25" width="100" style="margin-right: 10px;">
-                                                <img src="images/vrbo.png" height="25" width="70">
-                                                </a>
-                                                </div>
-                                        </article>
-										
-										<article>
-                                            <a id="carombasunset" class="image"><img src="images/casacaromba/carombasunsetcard.jpg" alt="" /></a>
-											<h3>Casa Caromba | Sunset</h3>
-                                            <p>
-                                                Welcome to the east side of our property. We've revitalized this home with carefully chosen amenities to ensure an exceptional experience and
-												detail was carefully planned to meet the needs of modern travelers. Each bedroom is equipped
-												with hot and cold air conditioning.
-												Take advantage of a fully equipped modern kitchen for preparing your meals. While outside, you'll find
-												your own private jacuzzi, a terrace offering stunning sunset and ocean views, a BBQ area, and private
-												parking on the property. 
-                                            </p>
+					<!-- Request form -->
+					<div class="showcase-panel cf" id="request-form">
+						<div class="panel-header">
+							<div>
+								<h2><span class="pt">Reserve sem taxas adicionais</span><span class="en">Book with no additional fees</span></h2>
+								<p><span class="pt">Diga-nos a casa, as datas e o número de pessoas.</span><span class="en">Tell us the house, the dates and how many people.</span></p>
+							</div>
+						</div>
 
-                                                <i class="fa fa-map-marker" aria-hidden="true"></i> Prazeres | Calheta | Madeira Island
-                                                <br>
-                                                <i class="fa fa-bed" aria-hidden="true"></i> Bedrooms: 2
-                                                <br>
-                                                <i class="fa fa-users" aria-hidden="true"></i> Hosts: 4
-                                                <br>
-                                                <i class="fa fa-bath" aria-hidden="true"></i> Bathrooms: 1
-                                                <br>
-                                                <i class="fa fa-wifi" aria-hidden="true"></i> Free Wifi
-												<br>
-                                                <i class="fa fa-fire" aria-hidden="true"></i> Jacuzzi
-                                                <br>
-                                                <i class="fa fa-product-hunt" aria-hidden="true"></i> Free Parking
-                                                <br>
-                                                <i class="fa fa-bars" aria-hidden="true"></i> BBQ
-                                                <br>
-                                                <i class="fa fa-sun-o" aria-hidden="true"></i> Sunset View
-                                                
-                                                
-                                                <br>
-                                                <br>
-                                                <div class="box">
-                                                <a href="https://www.airbnb.com/rooms/1303506855593190949">						
-                                                <p><i>View more photos and information on our partner platforms, but be sure to come back and book directly with us for a discounted price!</i></p>
-                                                <img src="images/airbnb.png" height="25" width="80" style="margin-right: 10px;">        
-                                                <img src="images/booking.png" height="25" width="100" style="margin-right: 10px;">
-                                                <img src="images/vrbo.png" height="25" width="70">
-                                                </a>
-                                                </div>
-                                        </article>
-										
-										<article>
-                                            <a id="carombasunrise" class="image"><img src="images/casacaromba/carombasunrisecard.jpg" alt="" /></a>
-											<h3>Casa Caromba | Sunrise</h3>
-                                                <p>
-                                                Welcome to the west side of our property. We've revitalized this home with carefully chosen amenities to ensure an exceptional experience and
-												detail was carefully planned to meet the needs of modern travelers. Each bedroom is equipped
-												with hot and cold air conditioning.
-												Take advantage of a fully equipped modern kitchen for preparing your meals. While outside, you'll find
-												your own private jacuzzi, a terrace offering stunning sunset and ocean views, a BBQ area, and private
-												parking on the property. 
-                                                </p>
-                                            
-                                                <i class="fa fa-map-marker" aria-hidden="true"></i> Prazeres | Calheta | Madeira Island
-                                                <br>
-                                                <i class="fa fa-bed" aria-hidden="true"></i> Bedrooms: 2
-                                                <br>
-                                                <i class="fa fa-users" aria-hidden="true"></i> Hosts: 4
-                                                <br>
-                                                <i class="fa fa-bath" aria-hidden="true"></i> Bathrooms: 1
-                                                <br>
-                                                <i class="fa fa-wifi" aria-hidden="true"></i> Free Wifi
-												<br>
-                                                <i class="fa fa-fire" aria-hidden="true"></i> Jacuzzi
-                                                <br>
-                                                <i class="fa fa-product-hunt" aria-hidden="true"></i> Free Parking
-                                                <br>
-                                                <i class="fa fa-bars" aria-hidden="true"></i> BBQ
-                                                <br>
-                                                <i class="fa fa-sun-o" aria-hidden="true"></i> Partial Sunset View
+						<form id="contactForm" onsubmit="postContactToGoogle(event)" autocomplete="on">
+							<div class="cf-grid">
+								<div class="cf-full"><label class="cf-label" for="Nome"><span class="pt">Nome</span><span class="en">Name</span></label><input type="text" id="Nome" maxlength="100" autocomplete="name" required /></div>
+								<div><label class="cf-label" for="Email"><span class="pt">Email</span><span class="en">Email</span></label><input type="email" id="Email" maxlength="100" autocomplete="email" inputmode="email" required /></div>
+								<div><label class="cf-label" for="Telefone"><span class="pt">Telefone</span><span class="en">Phone</span></label><input type="tel" id="Telefone" maxlength="100" autocomplete="tel" inputmode="tel" required /></div>
+								<div class="cf-full"><label class="cf-label" for="Mensagem"><span class="pt">Mensagem</span><span class="en">Message</span></label><textarea id="Mensagem" rows="6" required placeholder="Indique a casa que gostaria de reservar, quando e para quantas pessoas." data-ph-pt="Indique a casa que gostaria de reservar, quando e para quantas pessoas." data-ph-en="Tell us the house you would like to book, when and how many people."></textarea></div>
+								<div class="cf-full">
+									<input type="checkbox" id="Consentimento" required />
+									<label for="Consentimento"><span class="pt">Aceito o tratamento dos meus dados pessoais para efeitos de resposta ao meu pedido</span><span class="en">I agree to the processing of my personal data in order to answer my request</span></label>
+								</div>
+								<div class="cf-full">
+									<div class="cf-error" id="cfError" role="alert"><span class="pt">Não foi possível enviar o pedido. Tente novamente ou contacte-nos por telefone.</span><span class="en">We could not send your request. Please try again or call us.</span></div>
+									<button type="submit" id="cfSubmit" class="cf-submit"><i class="fa fa-paper-plane" aria-hidden="true"></i><span class="lbl"><span class="pt">Enviar pedido</span><span class="en">Send request</span></span><span class="snd"><span class="pt">A enviar...</span><span class="en">Sending...</span></span></button>
+								</div>
+							</div>
+						</form>
+					</div>
 
-                                                <br>
-                                                <br>
-                                        		<div class="box">
-                                                <a href="https://www.airbnb.com/rooms/1303425111499640817">						
-                                                <p><i>View more photos and information on our partner platforms, but be sure to come back and book directly with us for a discounted price!</i></p>
-                                                <img src="images/airbnb.png" height="25" width="80" style="margin-right: 10px;">        
-                                                <img src="images/booking.png" height="25" width="100" style="margin-right: 10px;">
-                                                <img src="images/vrbo.png" height="25" width="70">
-                                                </a>
-                                                </div>
-                                        </article>
-
-                                        <article>
-                                            <a id="casamendes" class="image"><img src="images/casamendes/1.JPG" alt="" /></a>
-											<h3>Loreto Rose</h3>
-                                            <p>
-Loreto Rose offers breathtaking views of the Atlantic Ocean and Madeira’s mountain ranges, unlike anywhere else. From the comfort of your living room or bedroom, you can admire the rolling hillsides of Calheta and enjoy unforgettable sunsets.
-
-Step outside to your own private pool, lounging area, and barbecue area for relaxing meals outdoors.
-
-The house spans the entire floor level, making it family-friendly and easily accessible. With space to accommodate up to six guests, it’s ideal for both families and groups of friends.
-                    
-</p>
-                                                <i class="fa fa-map-marker" aria-hidden="true"></i> Arco da Calheta | Calheta | Madeira Island
-                                                <br>
-                                                <i class="fa fa-bed" aria-hidden="true"></i> Bedrooms: 3
-                                                <br>
-                                                <i class="fa fa-users" aria-hidden="true"></i> Hosts: 6
-                                                <br>
-                                                <i class="fa fa-bath" aria-hidden="true"></i> Bathrooms: 2
-                                                <br>
-                                                <i class="fa fa-wifi" aria-hidden="true"></i> Free Wifi
-												<br>
-                                                <i class="fa fa-product-hunt" aria-hidden="true"></i> Free Parking
-                                                <br>
-                                                <i class="fa fa-life-ring" aria-hidden="true"></i> Swimming Pool
-                                                <br>
-                                                <i class="fa fa-bars" aria-hidden="true"></i> BBQ
-                                                <br>
-                                                <i class="fa fa-sun-o" aria-hidden="true"></i> Sunset | Ocean | Mountain | Views
-
-                                                <br>
-                                                <br>
-                                        		<div class="box">
-                                                <a href="https://www.airbnb.com/rooms/1536193979038426800">						
-                                                <p><i>View more photos and information on our partner platforms, but be sure to come back and book directly with us for a discounted price!</i></p>
-                                                <img src="images/airbnb.png" height="25" width="80" style="margin-right: 10px;">        
-                                                <img src="images/booking.png" height="25" width="100" style="margin-right: 10px;">
-                                                <img src="images/vrbo.png" height="25" width="70">
-                                                </a>
-                                                </div>
-                                        </article>
-												
-										<article>
-                                            <a id="apartmassapez" class="image"><img src="images/casamassapez/apartment.JPG" alt="" /></a>
-											<h3>Apartment | Massapez</h3>
-                                            <p>
-Designed for your comfort, this full apartment in Fajã da Ovelha offers sweeping views of the Atlantic Ocean and unforgettable sunsets.
-
-A perfect retreat for a family getaway, it’s tucked away from the busy city areas, giving you peace, quiet, and the charm of Madeira’s rural side. Surrounded by nature, you’ll have easy access to nearby trails and scenic walks, making it an ideal spot for both relaxation and outdoor adventures.
-</p>
-                                                <i class="fa fa-map-marker" aria-hidden="true"></i> Fajã da Ovelha | Calheta | Madeira Island
-                                                <br>
-                                                <i class="fa fa-bed" aria-hidden="true"></i> Bedrooms: 2
-                                                <br>
-                                                <i class="fa fa-users" aria-hidden="true"></i> Hosts: 4
-                                                <br>
-                                                <i class="fa fa-bath" aria-hidden="true"></i> Bathrooms: 2
-                                                <br>
-                                                <i class="fa fa-wifi" aria-hidden="true"></i> Free Wifi
-												<br>
-                                                <i class="fa fa-product-hunt" aria-hidden="true"></i> Free Parking
-                                                <br>
-                                                <i class="fa fa-bars" aria-hidden="true"></i> BBQ
-                                                <br>
-                                                <i class="fa fa-sun-o" aria-hidden="true"></i> Sunset | Ocean | Views
-
-                                                <br>
-                                                <br>
-                                        		<div class="box">
-                                                <a href="https://www.airbnb.com/rooms/21759742">						
-                                                <p><i>View more photos and information on our partner platforms, but be sure to come back and book directly with us for a discounted price!</i></p>
-                                                <img src="images/airbnb.png" height="25" width="80" style="margin-right: 10px;">        
-                                                <img src="images/booking.png" height="25" width="100" style="margin-right: 10px;">
-                                                <img src="images/vrbo.png" height="25" width="70">
-                                                </a>
-                                                </div>
-                                        </article>
-            
-                                        <article>
-                                            <a id="studio2" class="image"><img src="images/casamassapez/studio2.JPG" alt="" /></a>
-											<h3>Studio Two | Massapez</h3>
-                                            <p>
-Studio Apartment in Fajã da Ovelha boasts uninterrupted views of the Atlantic Ocean and breathtaking sunsets every evening from your own patio.
-Perfect for a couple’s escape or a friends’ retreat, it’s nestled away from the bustle of the city, offering peace, privacy, and the authentic charm of Madeira’s countryside. Surrounded by unspoiled nature, you’ll find scenic trails and coastal walks right at your doorstep.
-</p>
-                                                <i class="fa fa-map-marker" aria-hidden="true"></i> Fajã da Ovelha | Calheta | Madeira Island
-                                                <br>
-                                                <i class="fa fa-bed" aria-hidden="true"></i> Bedrooms: 1
-                                                <br>
-                                                <i class="fa fa-users" aria-hidden="true"></i> Hosts: 2
-                                                <br>
-                                                <i class="fa fa-bath" aria-hidden="true"></i> Bathrooms: 1
-                                                <br>
-                                                <i class="fa fa-wifi" aria-hidden="true"></i> Free Wifi
-												<br>
-                                                <i class="fa fa-product-hunt" aria-hidden="true"></i> Free Parking
-                                                <br>
-                                                <i class="fa fa-sun-o" aria-hidden="true"></i> Sunset | Ocean | Views
-
-                                                <br>
-                                                <br>
-                                        		<div class="box">
-                                                <a href="https://www.airbnb.com/rooms/21760299">						
-                                                <p><i>View more photos and information on our partner platforms, but be sure to come back and book directly with us for a discounted price!</i></p>
-                                                <img src="images/airbnb.png" height="25" width="80" style="margin-right: 10px;">        
-                                                <img src="images/booking.png" height="25" width="100" style="margin-right: 10px;">
-                                                <img src="images/vrbo.png" height="25" width="70">
-                                                </a>
-                                                </div>
-                                        </article>
-                                        <article>
-                                            <a id="studio1" class="image"><img src="images/casamassapez/studio1.JPG" alt="" /></a>
-											<h3>Studio One | Massapez</h3>
-                                            <p>Cozy Studio apartment in Fajã da Ovelha offers uninterrupted views of the Atlantic Ocean and stunning sunsets you can enjoy right from your bed.
-Perfect for a couple’s escape or a friends’ retreat, it’s set away from the bustle of the city, giving you peace, privacy, and the authentic charm of Madeira’s countryside. Surrounded by untouched nature, with scenic trails and coastal walks just steps away, it’s the ideal spot to unwind and explore.</p>
-                                                <i class="fa fa-map-marker" aria-hidden="true"></i> Fajã da Ovelha | Calheta | Madeira Island
-                                                <br>
-                                                <i class="fa fa-bed" aria-hidden="true"></i> Bedrooms: 1
-                                                <br>
-                                                <i class="fa fa-users" aria-hidden="true"></i> Hosts: 2
-                                                <br>
-                                                <i class="fa fa-bath" aria-hidden="true"></i> Bathrooms: 1
-                                                <br>
-                                                <i class="fa fa-wifi" aria-hidden="true"></i> Free Wifi
-												<br>
-                                                <i class="fa fa-product-hunt" aria-hidden="true"></i> Free Parking
-                                                <br>
-                                                <i class="fa fa-sun-o" aria-hidden="true"></i> Sunset | Ocean | Views
-
-                                                <br>
-                                                <br>
-                                        		<div class="box">
-                                                <a href="https://www.airbnb.com/rooms/21759169">						
-                                                <p><i>View more photos and information on our partner platforms, but be sure to come back and book directly with us for a discounted price!</i></p>
-                                                <img src="images/airbnb.png" height="25" width="80" style="margin-right: 10px;">        
-                                                <img src="images/booking.png" height="25" width="100" style="margin-right: 10px;">
-                                                <img src="images/vrbo.png" height="25" width="70">
-                                                </a>
-                                                </div>
-                                        </article>
-
-                                        <article>
-											<a class="image" id="casaladeira"><img src="images/casaladeira/01cut.jpg" alt="" /></a>
-											<h3>Casa da Ladeira</h3>
-                                            <p>Charming house offers comfort, privacy, and a truly unique experience.
-From every corner of the property, you can enjoy sweeping panoramic views of the Atlantic and the surrounding landscape. The interior is thoughtfully decorated with a distinctive touch, creating a space that feels both welcoming and special.
-Step outside to discover a private swimming pool and beautifully kept gardens, filled with a wide variety of plants and hidden details waiting to be explored. A perfect retreat for those seeking relaxation, nature, and a one-of-a-kind stay in Madeira’s countryside.
-                                            </p>
-                                            
-                                                <i class="fa fa-map-marker" aria-hidden="true"></i> Fajã da Ovelha | Calheta | Madeira Island
-                                                <br>
-                                                <i class="fa fa-bed" aria-hidden="true"></i> Bedrooms: 2
-                                                <br>
-                                                <i class="fa fa-users" aria-hidden="true"></i> Hosts: 4
-                                                <br>
-                                                <i class="fa fa-bath" aria-hidden="true"></i> Bathrooms: 3
-                                                <br>
-                                                <i class="fa fa-wifi" aria-hidden="true"></i> Free Wifi
-												<br>
-                                                <i class="fa fa-product-hunt" aria-hidden="true"></i> Free Parking
-                                                <br>
-                                                <i class="fa fa-life-ring" aria-hidden="true"></i> Swimming Pool
-                                                <br>
-                                                <i class="fa fa-bars" aria-hidden="true"></i> BBQ
-                                                <br>
-                                                <i class="fa fa-sun-o" aria-hidden="true"></i> Sunset | Ocean | Mountain | Views
-
-                                                <br>
-                                                <br>
-                                        		<div class="box">
-                                                <a href="https://www.airbnb.com/rooms/20598699">						
-                                                <p><i>View more photos and information on our partner platforms, but be sure to come back and book directly with us for a discounted price!</i></p>
-                                                <img src="images/airbnb.png" height="25" width="80" style="margin-right: 10px;">        
-                                                <img src="images/booking.png" height="25" width="100" style="margin-right: 10px;">
-                                                <img src="images/vrbo.png" height="25" width="70">
-                                                </a>
-                                                </div>
-										</article>
-
-
-                                        <article>
-                                            <a id="houseofachada" class="image"><img src="images/houseofachada/1.jpg" alt="" /></a>
-											<h3>Casa da Achada</h3>
-                                            <p>
-Set in the quiet hills of Arco da Calheta, this home offers a peaceful retreat with panoramic views just a short walk from your doorstep.
-It’s a comfortable and straightforward stay, ideal for those who want a simple base to enjoy Madeira’s natural beauty. With the hills and ocean so close by, find your gateway to explore Madeira and come back to a taste of home.</p>
-                                                <i class="fa fa-map-marker" aria-hidden="true"></i> Arco da Calheta | Calheta | Madeira Island
-                                                <br>
-                                                <i class="fa fa-bed" aria-hidden="true"></i> Bedrooms: 2
-                                                <br>
-                                                <i class="fa fa-users" aria-hidden="true"></i> Hosts: 4
-                                                <br>
-                                                <i class="fa fa-bath" aria-hidden="true"></i> Bathrooms: 2
-                                                <br>
-                                                <i class="fa fa-wifi" aria-hidden="true"></i> Free Wifi
-												<br>
-                                                <i class="fa fa-product-hunt" aria-hidden="true"></i> Free Parking
-                                                <br>
-                                                <br>
-                                        		<div class="box">
-                                                <a href="https://www.airbnb.com/rooms/21615502">						
-                                                <p><i>View more photos and information on our partner platforms, but be sure to come back and book directly with us for a discounted price!</i></p>
-                                                <img src="images/airbnb.png" height="25" width="80" style="margin-right: 10px;">        
-                                                <img src="images/booking.png" height="25" width="100" style="margin-right: 10px;">
-                                                <img src="images/vrbo.png" height="25" width="70">
-                                                </a>
-                                                </div>
-                                        </article>
-                                     
-                                        <article>
-                                            <a id="casatorbit" class="image"><img src="images/casatorbit/main.jpg" alt="" /></a>
-											<h3>Casa Torbit | Apt. Torbit One</h3>
-                                            <p>
-                                                This cozy apartment is a fantastic option for a couple's retreat or if you are solo travelling.
-                                                Here you will find everything that you would want to have in an apartment while on vacation, towels and bed sheets included. 
-                                                Has a great central location in Calheta, so you can make your way to the ocean or the mountains from here.
-                                                You will also have a great viewpoint to the atlantic ocean and enjoy our wonderful sunset colors. 
-                    
-                                            </p>
-
-                                                <i class="fa fa-map-marker" aria-hidden="true"></i> Arco da Calheta | Calheta | Madeira Island
-                                                <br>
-                                                <i class="fa fa-bed" aria-hidden="true"></i> Bedrooms: 1
-                                                <br>
-                                                <i class="fa fa-users" aria-hidden="true"></i> Hosts: 2
-                                                <br>
-                                                <i class="fa fa-bath" aria-hidden="true"></i> Bathrooms: 1
-                                                <br>
-                                                <i class="fa fa-wifi" aria-hidden="true"></i> Free Wifi
-												<br>
-                                                <i class="fa fa-sun-o" aria-hidden="true"></i> Partial Sunset View
-                                                
-                                                
-                                                <br>
-                                                <br>
-                                                <div class="box">
-                                                <a href="https://www.airbnb.com/rooms/659131511342918679">						
-                                                <p><i>View more photos and information on our partner platforms, but be sure to come back and book directly with us for a discounted price!</i></p>
-                                                <img src="images/airbnb.png" height="25" width="80" style="margin-right: 10px;">        
-                                                <img src="images/booking.png" height="25" width="100" style="margin-right: 10px;">
-                                                <img src="images/vrbo.png" height="25" width="70">
-                                                </a>
-                                                </div>
-                                        </article>
-
-
-                                        <article>
-                                            <a class="image" id="casaachada"><img src="images/casaachadas.jpg" alt="" /></a>
-											<h3>Apartamento Achada</h3>
-                                            <p>Enjoy breathtaking panoramic ocean and hillside views from every corner, making the island’s natural beauty part of your everyday experience. With its prime location on the west side of Madeira, the apartment is an ideal starting point to explore charming villages, scenic drives, and hidden gems across the region. Comfortable, welcoming, and surrounded by stunning landscapes.
- </p>
-                                                <i class="fa fa-map-marker" aria-hidden="true"></i> Arco da Calheta | Calheta | Madeira Island
-                                                <br>
-                                                <i class="fa fa-bed" aria-hidden="true"></i> Bedrooms: 2
-                                                <br>
-                                                <i class="fa fa-users" aria-hidden="true"></i> Hosts: 4
-                                                <br>
-                                                <i class="fa fa-bath" aria-hidden="true"></i> Bathrooms: 2
-                                                <br>
-                                                <i class="fa fa-wifi" aria-hidden="true"></i> Free Wifi
-												<br>
-                                                <i class="fa fa-product-hunt" aria-hidden="true"></i> Free Parking
-                                                <br>
-                                                <i class="fa fa-sun-o" aria-hidden="true"></i> Sunset | Ocean | Mountain | Views
-
-                                                <br>
-                                                <br>
-                                        		<div class="box">
-                                                <a href="https://www.airbnb.com/rooms/21144415">						
-                                                <p><i>View more photos and information on our partner platforms, but be sure to come back and book directly with us for a discounted price!</i></p>
-                                                <img src="images/airbnb.png" height="25" width="80" style="margin-right: 10px;">        
-                                                <img src="images/booking.png" height="25" width="100" style="margin-right: 10px;">
-                                                <img src="images/vrbo.png" height="25" width="70">
-                                                </a>
-                                                </div>
-                                        </article>
-					
-
-
-                                    </div>
-                                </section>        
-                                <section>       
-                                            <form id="formRequest" onSubmit="postContactToGoogle()">
-                                            <h3>Contact us to make a reservation with no additional fees!</h3><br/>      
-                                            Name:<br/>
-                                            <input type="text" name="Nome" id="Nome" maxlength="100"  placeholder="" required><br/>
-
-                                            Email:<br/>
-                                            <input type="text" name="Email" id="Email" maxlength="100" placeholder="" required><br/>
-
-                                            Phone:<br/>
-                                            <input type="text" name="Telefone" id="Telefone" maxlength="100" placeholder="" required><br/>
-                                            
-                                            
-
-                                            <div class="12u$">
-                                            <textarea name="Mensagem" id="Mensagem" placeholder="Tell us the house you would like to book, when and how many people." rows="6" required></textarea>
-                                            </div>
-                                             <br/>    
-
-                                            <center>
-                                            <input type="Submit" name="Submit" id="Submit" value="Send"/>
-                                            <!--<input type="reset" value="Limpar"/>-->
-                                            </center>
-
-                                            </form>
-                                </section>  
-
-                                <section>
+					<section>
 								<p style="font-size: 12px;">
 									EN | By submitting any form, you agree that your personal data will be used to process your request in accordance with General Data Protection Regulation (GDPR).
 									We will not share your data with third parties except where required to fulfill your request.
@@ -512,90 +401,139 @@ It’s a comfortable and straightforward stay, ideal for those who want a simple
 									PT | Ao submeter qualquer formulário, concorda que os seus dados pessoais serão utilizados para processar o seu pedido em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD).
 									Não partilharemos os seus dados com terceiros, exceto quando necessário para cumprir o seu pedido.
 								</p>
-							</section>   
-									
-								
-						</div>
-					</div>
+							</section>
 
-								<!-- Sidebar -->
-								<div id="sidebar">
-									<div class="inner">
-			
-										<!-- Menu -->
-											<nav id="menu">
-												<header class="major">
-													<img src="images/logo.png" height="80" width="80"/><br>
-													<h2>Serviços | Services</h2>
-												</header>
-												<ul>
-													<li><a href="index.html"><i class="fa fa-chevron-circle-left fa-2x" aria-hidden="true" style="color:#042c62"></i></a></li>
-													<li><a href="Seguros.html">Seguros | Insurance</a></li>
-													<li><a href="AlojamentoLocal.html">Alojamento Local | Vacation Homes</a></li>
-													<li><a href="AlojamentoGestao.html">Gestão de Alojamentos | Property Management</a></li>
-													<li><a href="Taxi.html">Taxi Service</a></li>
-													<li><a href="RentaCar.html">Rent a Car</a></li>
-													<li><a href="Contactos.html">Contactos</a></li>
-												</ul>
-											</nav>
-											<section>
-												<header class="major">
-													<h2>Contactos | Contacts</h2>
-												</header>
-												<ul class="contact">
-													<li class="fa-envelope-o"><a href="mailto:empriseservicos@gmail.com">empriseservicos@gmail.com</a></li>
-													<li class="fa-phone">(+351) 291 100 095 | (+351) 291 606 115</li>
-													<li class="fa-phone">(+351) 968 377 262</li>
-													<li class="fa-home">
-															Caminho do Lombo da Rocha Nº133A<br />
-															9370-612<br />
-															Prazeres<br />		
-			
-													<li class="fa-home">
-															Rua Padre José Eduardo Faria Nº30<br />
-															9370-050<br />
-															Arco da Calheta<br />												
-												</ul>
-											</section>
-											
-											<footer id="footer">
-												<p class="copyright">Design by <a href="https://html5up.net">HTML5 UP</a></p>
-											</footer>
-										
-			
-									</div>
-								</div>
-							<!-- Sidebar -->
-
+				</div>
 			</div>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/skel.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
-			<script src="assets/js/main.js"></script>
-        
-        <!--  Form -->
-            <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js">
-            </script>
-            <script>
-            function postContactToGoogle() {
-			event.preventDefault();
-            var Nome=$('#Nome').val();
-            var Email=$('#Email').val();
-            var Telefone=$('#Telefone').val();
-            var Mensagem=$('#Mensagem').val();   
+			<!-- Sidebar (Kept Exactly As Provided) -->
+			<div id="sidebar">
+				<div class="inner">
 
-            $.ajax({
-            url:"https://docs.google.com/forms/d/1BSwyzIa1ynRRZQIaaDKW0A_JvrQKOmFB6lvJ80rXi-s/formResponse",data:{"entry.82935241":Nome,"entry.1322850402":Email,"entry.86207474":Telefone,"entry.761940204":Mensagem},type:"POST",dataType:"xml",statusCode: {0:function() { window.location.replace("FormSent.html");},200:function(){window.location.replace("FormSent.html");}}
-            });
-            }
-            </script>
-    
-    <!--
-    
-    -->
+					<!-- Menu -->
+					<nav id="menu">
+						<header class="major">
+							<img src="images/logo.png" height="80" width="80" alt="Emprise Serviços Logo" /><br>
+							<h2>Serviços | Services</h2>
+						</header>
+						<ul>
+							<li><a href="index.html"><i class="fa fa-chevron-circle-left fa-2x" aria-hidden="true" style="color:#042c62"></i></a></li>
+							<li><a href="Seguros.html">Seguros | Insurance</a></li>
+							<li><a href="AlojamentoLocal.html">Alojamento Local | Vacation Homes</a></li>
+							<li><a href="AlojamentoGestao.html">Gestão de Alojamentos | Property Management</a></li>
+							<li><a href="Taxi.html">Taxi Service</a></li>
+							<li><a href="RentaCar.html">Rent a Car</a></li>
+							<li><a href="Contactos.html">Contactos</a></li>
+						</ul>
+					</nav>
+					<section>
+						<header class="major">
+							<h2>Contactos | Contacts</h2>
+						</header>
+						<ul class="contact">
+							<li class="fa-envelope-o"><a href="mailto:empriseservicos@gmail.com">empriseservicos@gmail.com</a></li>
+							<li class="fa-phone">(+351) 291 100 095 | (+351) 291 606 115</li>
+							<li class="fa-phone">(+351) 968 377 262</li>
+							<li class="fa-home">
+								Caminho do Lombo da Rocha Nº133A<br />
+								9370-612<br />
+								Prazeres<br />
+							</li>
+							<li class="fa-home">
+								Rua Padre José Eduardo Faria Nº30<br />
+								9370-050<br />
+								Arco da Calheta<br />
+							</li>
+						</ul>
+					</section>
+
+					<footer id="footer">
+						<p class="copyright">Design by <a href="https://html5up.net">HTML5 UP</a></p>
+					</footer>
+
+				</div>
+			</div>
+			<!-- Sidebar -->
+
+		</div>
+
+		<!-- Scripts -->
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/skel.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
+		<script src="assets/js/main.js"></script>
+
+		<script>
+			// Language switch (PT / EN), remembered between visits
+			function applyLang(l, save) {
+				document.documentElement.lang = l;
+				if (save) { try { localStorage.setItem('lang', l); } catch (e) {} }
+				document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === l); });
+				document.querySelectorAll('[data-pt]').forEach(function (el) { el.textContent = el.getAttribute('data-' + l); });
+				document.querySelectorAll('[data-ph-pt]').forEach(function (el) { el.placeholder = el.getAttribute('data-ph-' + l); });
+			}
+			function setLanguage(l) { applyLang(l, true); }
+			applyLang(document.documentElement.lang === 'en' ? 'en' : 'pt', false);
+
+			// Area filter
+			document.querySelectorAll('.filter-btn').forEach(function (b) {
+				b.addEventListener('click', function () {
+					var a = b.getAttribute('data-area');
+					document.querySelectorAll('.filter-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+					document.querySelectorAll('.house').forEach(function (h) { h.hidden = (a !== 'all' && h.getAttribute('data-area') !== a); });
+				});
+			});
+			// "Book directly": prefill the message with the house name and jump to the form
+			document.addEventListener('click', function (e) {
+				var b = e.target.closest('[data-book]');
+				if (!b) { return; }
+				var ta = document.getElementById('Mensagem');
+				var prefix = (document.documentElement.lang === 'en' ? 'House: ' : 'Casa: ') + b.getAttribute('data-book') + '\n';
+				ta.value = prefix + ta.value.replace(/^(Casa|House): .*\n/, '');
+				document.getElementById('request-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+				setTimeout(function () { ta.focus({ preventScroll: true }); }, 500);
+			});
+
+			// Request form -> Google Form
+			function postContactToGoogle(event) {
+				event.preventDefault();
+
+				var $btn = $('#cfSubmit');
+				if ($btn.prop('disabled')) { return; }   // blocks double submits
+				$('#cfError').hide();
+				$btn.prop('disabled', true).addClass('sending');
+
+				function v(id) { return $.trim($('#' + id).val()); }
+
+				var data = {
+					"entry.82935241": v('Nome'),
+					"entry.1322850402": v('Email'),
+					"entry.86207474": v('Telefone'),
+					"entry.761940204": v('Mensagem')
+				};
+
+				function done() { window.location.replace("FormSent.html"); }
+
+				$.ajax({
+					url: "https://docs.google.com/forms/d/1BSwyzIa1ynRRZQIaaDKW0A_JvrQKOmFB6lvJ80rXi-s/formResponse",
+					data: data,
+					type: "POST",
+					dataType: "xml",
+					timeout: 15000,
+					statusCode: { 0: done, 200: done },
+					error: function (xhr) {
+						// Status 0 (blocked cross-origin reply) is handled above and counts as sent.
+						// Anything else, such as a timeout, means the user can retry.
+						if (xhr.status !== 0 && xhr.status !== 200) {
+							$('#cfError').show();
+							$btn.prop('disabled', false).removeClass('sending');
+						}
+					}
+				});
+			}
+
+		</script>
 
 	</body>
 </html>
