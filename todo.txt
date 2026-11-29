@@ -1,9 +1,7 @@
-
-> Adicionar NIF Forms (ok)
 > Adicionar Form Seguro Mota
-> Adicionar Form Seguro Casa
+> Adicionar Form Seguro Multirriscos
 > Adicionar Form Seguro RC AL
-> Adicionar Form Seguro AL Casa
+> Adicionar Form Seguro Multirriscos Alojamento Local
 > Adicionar Form Seguro Saúde
 > Adicionar Form Seguro Viagem
 > Adicionar Form Seguro Vida Crédito Casa
@@ -13,3 +11,5 @@
 > Full Website Restructuring
 
 > SEO improvements
+
+> Social Media
