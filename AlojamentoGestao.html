@@ -1,7 +1,7 @@
 <!DOCTYPE HTML>
 <html lang="pt">
 	<head>
-		<title>Emprise Serviços - Gestão AL</title>
+		<title>Emprise Serviços - Gestão de Propriedades</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<!--[if lte IE 8]><script src="assets/js/ie/html5shiv.js"></script><![endif]-->
@@ -32,6 +32,9 @@
 			html { scroll-behavior:smooth; }
 			@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 
+			/* Prevent mobile scroll font/layer repaints */
+			#main, #main * { -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent; }
+
 			/* Language switcher */
 			.lang-switcher { display:inline-flex; background:var(--brand-surface); border:1px solid var(--brand-border); border-radius:20px; padding:3px; margin-right:12px; vertical-align:middle; }
 			.lang-btn { border:none !important; background:transparent !important; box-shadow:none !important; padding:4px 12px !important; height:auto !important; line-height:1.4 !important; font-size:0.75em !important; font-weight:700 !important; border-radius:16px !important; color:var(--text-muted) !important; cursor:pointer; transition:all 0.2s ease; }
@@ -49,68 +52,102 @@
 			.btn-navy:hover, .btn-navy:focus, .btn-navy:active { background-color:var(--brand-navy-light) !important; color:var(--brand-gold-bright) !important; }
 			.btn-outline, .btn-outline:link, .btn-outline:visited { background-color:#ffffff !important; color:var(--brand-navy) !important; box-shadow:inset 0 0 0 1.5px var(--brand-navy) !important; border-radius:8px !important; padding:0 1.4em !important; height:2.9em !important; line-height:2.9em !important; font-size:0.82em !important; transition:background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important; }
 			.btn-outline:hover, .btn-outline:focus, .btn-outline:active { background-color:var(--brand-navy) !important; color:var(--brand-gold-bright) !important; box-shadow:inset 0 0 0 1.5px var(--brand-gold) !important; }
-			.btn-row { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 1.4em 0; }
 
 			/* Cards */
-			.sub-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; margin:1.2em 0 1.8em 0; }
+			.sub-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; margin:0; }
 			.sub-item { background:#ffffff; border:1px solid var(--brand-border); border-radius:10px; padding:1.2em; }
 			.sub-item h4 { color:var(--brand-navy); margin:0 0 0.45em 0; font-size:0.98em; display:flex; align-items:center; gap:8px; }
 			.sub-item h4 .fa { color:var(--brand-gold); }
 			.sub-item p { font-size:0.86em; color:var(--text-muted); margin:0; line-height:1.5; }
-			.sub-item img { display:block; margin-top:0.8em; max-width:100%; height:auto; }
 
-			/* Tabs + panels */
-			.pillar-grid { display:grid; gap:14px; margin:1.2em 0 1.2em 0; }
+			/* Structured Partners Strip */
+			.partners-card {
+				grid-column: 1 / -1;
+				background: #ffffff;
+				border: 1px solid var(--brand-border);
+				border-radius: 10px;
+				padding: 1.25em 1.5em;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				flex-wrap: wrap;
+				gap: 1.2em;
+			}
+			.partners-info h4 {
+				color: var(--brand-navy);
+				margin: 0 0 0.25em 0;
+				font-size: 0.98em;
+				display: flex;
+				align-items: center;
+				gap: 8px;
+			}
+			.partners-info h4 .fa { color: var(--brand-gold); }
+			.partners-info p {
+				font-size: 0.84em;
+				color: var(--text-muted);
+				margin: 0;
+			}
+			.partners-logos {
+				display: flex;
+				align-items: center;
+				justify-content: flex-end;
+				flex-wrap: wrap;
+				gap: 12px;
+				flex: 1 1 auto;
+			}
+			.partner-badge {
+				background: var(--brand-surface);
+				border: 1px solid var(--brand-border);
+				border-radius: 8px;
+				padding: 0.55em 1.2em;
+				height: 54px;
+				min-width: 135px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				transition: border-color 0.2s ease, transform 0.2s ease;
+			}
+			@media (hover: hover) {
+				.partner-badge:hover {
+					border-color: var(--brand-gold);
+					transform: translateY(-1px);
+				}
+			}
+			.partner-badge img {
+				max-height: 30px;
+				max-width: 115px;
+				width: auto;
+				height: auto;
+				object-fit: contain;
+				display: block;
+				margin: 0;
+			}
+
+			/* Side-by-side Service Selector (Tabs + Panels) */
+			.pillar-grid { display:grid; gap:14px; margin:1.2em 0 1.5em 0; }
 			.pillar-grid.cols-2 { grid-template-columns:repeat(2, 1fr); }
-			.pillar-grid.cols-4 { grid-template-columns:repeat(4, 1fr); }
-			.pillar-card { background:#ffffff; border:2px solid var(--brand-border); border-radius:12px; padding:1.2em 1em; cursor:pointer; transition:background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; -webkit-tap-highlight-color:transparent; touch-action:manipulation; display:flex; flex-direction:column; text-align:left; }
-			@media (hover:hover) {
+			.pillar-card { background:#ffffff; border:2px solid var(--brand-border); border-radius:12px; padding:1.3em 1.2em; cursor:pointer; transition:background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; touch-action:manipulation; display:flex; flex-direction:column; justify-content:space-between; text-align:left; }
+			@media (hover: hover) {
 				.pillar-card:hover { border-color:var(--brand-gold); transform:translateY(-2px); box-shadow:0 8px 20px rgba(4,44,98,0.08); }
 				.pillar-card:hover h3, .pillar-card:hover .pillar-icon { color:var(--brand-gold); }
 				.pillar-card.active:hover { border-color:var(--brand-gold); }
 				.pillar-card.active:hover h3, .pillar-card.active:hover .pillar-icon { color:var(--brand-gold-bright); }
 			}
 			.pillar-card.active { background:var(--brand-navy); border-color:var(--brand-navy); color:#ffffff; box-shadow:0 10px 25px rgba(4,44,98,0.18); }
-			.pillar-icon { font-size:1.6em; color:var(--brand-navy); margin-bottom:0.45em; transition:color 0.2s ease; }
+			.pillar-icon { font-size:1.65em; color:var(--brand-navy); margin-bottom:0.45em; transition:color 0.2s ease; }
 			.pillar-card.active .pillar-icon { color:#ffffff; }
-			.pillar-card h3 { font-size:1.05em; margin:0 0 0.25em 0; color:var(--text-dark); font-weight:700; transition:color 0.2s ease; }
+			.pillar-card h3 { font-size:1.1em; margin:0 0 0.25em 0; color:var(--text-dark); font-weight:700; transition:color 0.2s ease; }
 			.pillar-card.active h3 { color:#ffffff; }
-			.pillar-card span.subtitle { display:block; font-size:0.82em; color:var(--text-muted); line-height:1.35; }
-			.pillar-card.active span.subtitle { color:rgba(255,255,255,0.82); }
-			.showcase-panel { background:var(--brand-surface); border:1px solid var(--brand-border); border-radius:14px; padding:2em; scroll-margin-top:1rem; }
+			.pillar-card span.subtitle { display:block; font-size:0.84em; color:var(--text-muted); line-height:1.35; }
+			.pillar-card.active span.subtitle { color:rgba(255,255,255,0.84); }
+
+			.showcase-panel { background:var(--brand-surface); border:1px solid var(--brand-border); border-radius:14px; padding:2em; margin-bottom:2em; scroll-margin-top:24px; transition:opacity 0.2s ease; }
+			.showcase-panel.switching { opacity:0.45; }
 			.tab-panel[hidden] { display:none; }
 			.panel-header { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1em; border-bottom:1px solid var(--brand-border); padding-bottom:1.2em; margin-bottom:1.5em; }
-			.panel-header h2 { margin:0 0 0.25em 0; color:var(--brand-navy); font-size:1.5em; }
-			.panel-header p { margin:0; color:var(--text-muted); max-width:600px; }
+			.panel-header h2 { margin:0 0 0.25em 0; color:var(--brand-navy); font-size:1.45em; }
+			.panel-header p { margin:0; color:var(--text-muted); max-width:640px; }
 			.panel-cta-group { display:flex; gap:10px; flex-wrap:wrap; }
-			.block-head { margin:2em 0 0.9em 0; }
-			.block-head h2 { margin:0 0 0.2em 0; color:var(--brand-navy); font-size:1.5em; }
-			.block-head p { margin:0; color:var(--text-muted); }
-			.gallery { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; }
-			.gallery img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; display:block; }
-			.single-img { display:block; max-width:420px; width:100%; height:auto; border-radius:10px; }
-
-			/* Info boxes, tables, callouts */
-			.info-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin:1.2em 0; }
-			.info-card { background:#ffffff; border:1px solid var(--brand-border); border-radius:10px; padding:1.1em 1.2em; }
-			.info-card h4 { margin:0 0 0.5em 0; color:var(--brand-navy); font-size:0.98em; }
-			.info-card h4 small { display:block; font-weight:400; color:var(--text-muted); font-size:0.8em; }
-			.info-card ul { list-style:none; margin:0; padding:0; }
-			.info-card li { padding:0.35em 0; font-size:0.88em; border-bottom:1px solid var(--brand-border); }
-			.info-card li:last-child { border-bottom:0; }
-			.info-card li strong { color:var(--brand-navy); }
-			.price-wrap { overflow-x:auto; margin:0 0 1em 0; }
-			.price-table { width:100%; border-collapse:collapse; background:#ffffff; border:1px solid var(--brand-border); font-size:0.88em; margin:0; }
-			.price-table th, .price-table td { padding:0.65em 0.8em; text-align:center; border:0; border-bottom:1px solid var(--brand-border); }
-			.price-table th { background:var(--brand-navy); color:#ffffff; font-weight:700; white-space:nowrap; }
-			.price-table td:nth-child(2) { text-align:left; min-width:190px; }
-			.price-table tbody tr:nth-child(odd) { background:#ffffff; }
-			.price-table tbody tr:nth-child(even) { background:var(--brand-surface); }
-			.price-table tr:last-child td { border-bottom:0; }
-			.note { font-size:0.88em; color:var(--text-muted); margin:0 0 1em 0; }
-			.callout { display:flex; gap:12px; align-items:flex-start; padding:1em 1.2em; border-radius:10px; background:#fff8e6; border:1px solid #f0d98a; margin:1em 0; font-size:0.9em; color:var(--text-dark); }
-			.callout .fa { color:var(--brand-gold); margin-top:3px; font-size:1.2em; }
-			.callout p { margin:0; }
 
 			/* Contact form */
 			.cf-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem 1.25rem; }
@@ -128,9 +165,18 @@
 			.cf-submit.sending .snd { display:inline; }
 			.cf-submit.sending .lbl { display:none; }
 
-			@media screen and (max-width:980px) { .pillar-grid.cols-4 { grid-template-columns:repeat(2, 1fr); } }
-			@media screen and (max-width:640px) { .cf-grid { grid-template-columns:1fr; } .cf-submit { width:100%; } }
-			@media screen and (max-width:540px) { .pillar-grid.cols-4 { grid-template-columns:1fr; } .showcase-panel { padding:1.3em; } }
+			@media screen and (max-width:768px) {
+				.partners-card { flex-direction:column; align-items:stretch; }
+				.partners-logos { justify-content:stretch; display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+				.partner-badge { min-width:0; padding:0.5em 0.6em; height:48px; }
+				.partner-badge img { max-height:24px; max-width:100%; }
+			}
+			@media screen and (max-width:640px) {
+				.pillar-grid.cols-2 { grid-template-columns:1fr; }
+				.cf-grid { grid-template-columns:1fr; }
+				.cf-submit { width:100%; }
+				.showcase-panel { padding:1.3em; }
+			}
 		</style>
 	</head>
 	<body>
@@ -157,41 +203,128 @@
 					</header>
 
 					<section class="compact-hero">
-						<h1><span class="pt">Gestão de Alojamento Local</span><span class="en">Vacation Rental Management</span></h1>
-						<p><span class="pt">Os nossos serviços</span><span class="en">Our services</span></p>
+						<h1><span class="pt">Gestão de Propriedades</span><span class="en">Property Management</span></h1>
+						<p><span class="pt">Selecione abaixo o tipo de gestão que pretende para o seu imóvel habitacional, comercial ou turístico.</span><span class="en">Select the management service below that best fits your residential, commercial, or vacation rental property.</span></p>
 					</section>
 
-					<div class="sub-grid">
-						<div class="sub-item">
-							<h4><i class="fa fa-globe" aria-hidden="true"></i> <span class="pt">Promoção e Globalização</span><span class="en">Promotion and Global Reach</span></h4>
-							<p><span class="pt">Gerimos a sua propriedade e encontramos os clientes por si. Tratamos de todo o processo de registo e gestão da sua propriedade nas principais plataformas de alojamento a nível mundial, garantindo máxima exposição e reservas eficientes.</span><span class="en">We manage your property and find the guests for you. We handle the whole process of registering and managing your property on the world’s main accommodation platforms, ensuring maximum exposure and efficient bookings.</span></p>
+					<!-- Side-by-side Service Selector -->
+					<div class="pillar-grid cols-2" role="tablist">
+						<!-- Option 1: Vacation Rental Management -->
+						<div class="pillar-card active" role="tab" tabindex="0" aria-selected="true" data-tab="al" onclick="selectManagementTab('al')">
+							<div>
+								<div class="pillar-icon"><i class="fa fa-sun-o" aria-hidden="true"></i></div>
+								<h3><span class="pt">Gestão de Alojamento Local</span><span class="en">Vacation Rental Management</span></h3>
+							</div>
+							<span class="subtitle"><span class="pt">Rentabilização turística, plataformas, check-in/out, limpeza e acompanhamento total</span><span class="en">Holiday rental optimization, booking platforms, check-in/out, cleaning &amp; full care</span></span>
 						</div>
-						<div class="sub-item">
-							<h4><i class="fa fa-address-card-o" aria-hidden="true"></i> <span class="pt">Gestão Total</span><span class="en">Full Management</span></h4>
-							<p><span class="pt">Respondemos a todos os pedidos, contactos e reservas, tratamos da documentação, requisitos de segurança e pagamentos. Além disso, asseguramos o acompanhamento legal e burocrático da sua atividade, para que tudo esteja sempre em conformidade.</span><span class="en">We respond to all requests, contacts and bookings, and take care of paperwork, safety requirements and payments. We also provide legal and administrative follow-up of your activity, so everything is always compliant.</span></p>
+
+						<!-- Option 2: Long-Term Residential & Commercial Lease Management -->
+						<div class="pillar-card" role="tab" tabindex="0" aria-selected="false" data-tab="arrendamento" onclick="selectManagementTab('arrendamento')">
+							<div>
+								<div class="pillar-icon"><i class="fa fa-building-o" aria-hidden="true"></i></div>
+								<h3><span class="pt">Gestão de Arrendamento (Longa Duração)</span><span class="en">Long-Term Lease Management</span></h3>
+							</div>
+							<span class="subtitle"><span class="pt">Habitacional ou comercial: contratos, recibos, inventário, inspeções e gestão de inquilinos</span><span class="en">Residential or commercial: contracts, receipts, inventory, inspections &amp; tenant management</span></span>
 						</div>
-						<div class="sub-item">
-							<h4><i class="fa fa-key" aria-hidden="true"></i> <span class="pt">Check-In & Check-Out</span><span class="en">Check-In & Check-Out</span></h4>
-							<p><span class="pt">Organizamos a entrega e recolha das chaves, além de desenvolver sistemas de check-in autónomo através da nossa plataforma personalizada, garantindo um acompanhamento personalizado durante toda a estadia.</span><span class="en">We organise key handover and collection, and develop self check-in systems through our personalised platform, ensuring personal support throughout the whole stay.</span></p>
+					</div>
+
+					<!-- Dynamic Service Viewport -->
+					<div id="management-showcase" class="showcase-panel">
+
+						<!-- PANEL 1: Alojamento Local -->
+						<div id="panel-al" class="tab-panel" role="tabpanel">
+							<div class="panel-header">
+								<div>
+									<h2><span class="pt">Gestão de Alojamento Local</span><span class="en">Vacation Rental Management</span></h2>
+									<p><span class="pt">Rentabilize o seu AL sem preocupações: tratamos da promoção, reservas, hóspedes, limpeza e obrigações legais.</span><span class="en">Maximise your vacation rental hassle-free: we handle marketing, bookings, guests, cleaning and legal compliance.</span></p>
+								</div>
+								<div class="panel-cta-group">
+									<a href="#request-form" class="button btn-navy"><span class="pt">Pedir Proposta AL</span><span class="en">Request VR Quote</span></a>
+								</div>
+							</div>
+
+							<div class="sub-grid">
+								<div class="sub-item">
+									<h4><i class="fa fa-globe" aria-hidden="true"></i> <span class="pt">Promoção e Globalização</span><span class="en">Promotion and Global Reach</span></h4>
+									<p><span class="pt">Gerimos a sua propriedade e encontramos os clientes por si. Tratamos de todo o processo de registo e gestão da sua propriedade nas principais plataformas de alojamento a nível mundial, garantindo máxima exposição e reservas eficientes.</span><span class="en">We manage your property and find the guests for you. We handle the whole process of registering and managing your property on the world’s main accommodation platforms, ensuring maximum exposure and efficient bookings.</span></p>
+								</div>
+								<div class="sub-item">
+									<h4><i class="fa fa-address-card-o" aria-hidden="true"></i> <span class="pt">Gestão Total</span><span class="en">Full Management</span></h4>
+									<p><span class="pt">Respondemos a todos os pedidos, contactos e reservas, tratamos da documentação, requisitos de segurança e pagamentos. Além disso, asseguramos o acompanhamento legal e burocrático da sua atividade, para que tudo esteja sempre em conformidade.</span><span class="en">We respond to all requests, contacts and bookings, and take care of paperwork, safety requirements and payments. We also provide legal and administrative follow-up of your activity, so everything is always compliant.</span></p>
+								</div>
+								<div class="sub-item">
+									<h4><i class="fa fa-key" aria-hidden="true"></i> <span class="pt">Check-In &amp; Check-Out</span><span class="en">Check-In &amp; Check-Out</span></h4>
+									<p><span class="pt">Organizamos a entrega e recolha das chaves, além de desenvolver sistemas de check-in autónomo através da nossa plataforma personalizada, garantindo um acompanhamento personalizado durante toda a estadia.</span><span class="en">We organise key handover and collection, and develop self check-in systems through our personalised platform, ensuring personal support throughout the whole stay.</span></p>
+								</div>
+								<div class="sub-item">
+									<h4><i class="fa fa-taxi" aria-hidden="true"></i> <span class="pt">Transferes e Rent a Car</span><span class="en">Transfers and Car Rental</span></h4>
+									<p><span class="pt">Agilizamos o processo de organização de transporte de e para a sua propriedade ou ajudamos a organizar o aluguer de um carro para os seus clientes, a garantir uma experiência cómoda e sem preocupações.</span><span class="en">We streamline arranging transport to and from your property, or help organise a rental car for your guests, ensuring a comfortable, worry-free experience.</span></p>
+								</div>
+								<div class="sub-item">
+									<h4><i class="fa fa-camera-retro" aria-hidden="true"></i> <span class="pt">Fotos do Espaço</span><span class="en">Property Photos</span></h4>
+									<p><span class="pt">Oferecemos sessões fotográficas especializadas, que captam a essência e os melhores ângulos da sua propriedade. Com imagens de alta qualidade, ajudamos a valorizar o seu espaço e a criar uma presença mais apelativa nas plataformas de alojamento.</span><span class="en">We offer specialised photo sessions that capture the essence and best angles of your property. With high-quality images, we help showcase your space and create a more appealing presence on accommodation platforms.</span></p>
+								</div>
+								<div class="sub-item">
+									<h4><i class="fa fa-magic" aria-hidden="true"></i> <span class="pt">Limpeza após Check-out</span><span class="en">Cleaning after Check-out</span></h4>
+									<p><span class="pt">Garantimos a limpeza e lavandaria do seu AL após a saída dos hóspedes, preparando o espaço para receber os próximos visitantes com todo o conforto e higiene necessários.</span><span class="en">We ensure cleaning and laundry of your property after guests leave, preparing the space to welcome the next visitors with all the comfort and hygiene they need.</span></p>
+								</div>
+
+								<!-- Structured Horizontal Partners Bar -->
+								<div class="partners-card">
+									<div class="partners-info">
+										<h4><i class="fa fa-handshake-o" aria-hidden="true"></i> <span class="pt">Os Nossos Parceiros</span><span class="en">Our Partners</span></h4>
+										<p><span class="pt">Sincronização direta e presença otimizada nas principais plataformas internacionais.</span><span class="en">Direct synchronization and optimized listings across leading international platforms.</span></p>
+									</div>
+									<div class="partners-logos">
+										<div class="partner-badge"><img src="images/airbnb.png" alt="Airbnb" /></div>
+										<div class="partner-badge"><img src="images/booking.png" alt="Booking.com" /></div>
+										<div class="partner-badge"><img src="images/vrbo.png" alt="Vrbo" /></div>
+									</div>
+								</div>
+							</div>
 						</div>
-						<div class="sub-item">
-							<h4><i class="fa fa-taxi" aria-hidden="true"></i> <span class="pt">Transferes e Rent a Car</span><span class="en">Transfers and Car Rental</span></h4>
-							<p><span class="pt">Agilizamos o processo de organização de transporte de e para a sua propriedade ou ajudamos a organizar o aluguer de um carro para os seus clientes, a garantir uma experiência cómoda e sem preocupações.</span><span class="en">We streamline arranging transport to and from your property, or help organise a rental car for your guests, ensuring a comfortable, worry-free experience.</span></p>
+
+						<!-- PANEL 2: Arrendamento Longa Duração (Habitacional ou Comércio) -->
+						<div id="panel-arrendamento" class="tab-panel" role="tabpanel" hidden>
+							<div class="panel-header">
+								<div>
+									<h2><span class="pt">Gestão de Arrendamento — Habitacional ou Comércio</span><span class="en">Long-Term Lease Management — Residential &amp; Commercial</span></h2>
+									<p><span class="pt">Acompanhamento completo e seguro do seu imóvel arrendado a longo prazo, desde a angariação do inquilino até à gestão diária e fiscal.</span><span class="en">Complete, reliable management for your long-term leased property, from tenant sourcing to day-to-day administration and compliance.</span></p>
+								</div>
+								<div class="panel-cta-group">
+									<a href="#request-form" class="button btn-navy"><span class="pt">Pedir Proposta de Gestão</span><span class="en">Request Management Quote</span></a>
+									<a href="CONDICOESARRENDAMENTO.pdf" target="_blank" rel="noopener" class="button btn-outline"><span class="pt">Condições (PDF)</span><span class="en">Lease Terms (PDF)</span></a>
+								</div>
+							</div>
+
+							<div class="sub-grid">
+								<div class="sub-item">
+									<h4><i class="fa fa-file-text-o" aria-hidden="true"></i> <span class="pt">Contratos e Registo Legal</span><span class="en">Contracts &amp; Legal Registration</span></h4>
+									<p><span class="pt">Elaboração e revisão de contratos de arrendamento habitacional ou comercial, adendas, renovações, comunicações oficiais e cumprimento de todas as obrigações legais em vigor.</span><span class="en">Drafting and reviewing residential or commercial lease agreements, addenda, renewals, official filings and full compliance with current tenancy laws.</span></p>
+								</div>
+								<div class="sub-item">
+									<h4><i class="fa fa-folder-open-o" aria-hidden="true"></i> <span class="pt">Gestão Burocrática e Fiscal</span><span class="en">Administrative &amp; Tax Handling</span></h4>
+									<p><span class="pt">Tratamos da burocracia associada ao arrendamento, incluindo registo nas Finanças, atualização anual de rendas segundo os coeficientes legais e apoio documental contínuo ao senhorio.</span><span class="en">We handle all lease paperwork, including tax authority registration, annual rent updates under statutory coefficients, and ongoing landlord documentation support.</span></p>
+								</div>
+								<div class="sub-item">
+									<h4><i class="fa fa-euro" aria-hidden="true"></i> <span class="pt">Recibos e Controlo de Rendas</span><span class="en">Receipts &amp; Rent Monitoring</span></h4>
+									<p><span class="pt">Emissão regular de recibos eletrónicos de renda, acompanhamento pontual dos pagamentos mensais, gestão de cauções e alertas preventivos em caso de atraso.</span><span class="en">Regular issuance of electronic rent receipts, punctual monthly payment tracking, security deposit management and proactive alerts for overdue payments.</span></p>
+								</div>
+								<div class="sub-item">
+									<h4><i class="fa fa-list-alt" aria-hidden="true"></i> <span class="pt">Inventário Detalhado</span><span class="en">Detailed Property Inventory</span></h4>
+									<p><span class="pt">Levantamento escrito e fotográfico rigoroso do estado do imóvel, equipamentos e mobília no início e no termo do contrato, protegendo o património do proprietário.</span><span class="en">Thorough written and photographic record of the property’s condition, appliances and furnishings at move-in and move-out, safeguarding the owner’s asset.</span></p>
+								</div>
+								<div class="sub-item">
+									<h4><i class="fa fa-search" aria-hidden="true"></i> <span class="pt">Inspeções e Manutenção</span><span class="en">Inspections &amp; Maintenance</span></h4>
+									<p><span class="pt">Vistorias periódicas ao espaço habitacional ou comercial para verificar a conservação do imóvel e coordenação rápida de reparações ou assistência técnica quando necessário.</span><span class="en">Periodic inspections of residential or commercial premises to monitor property upkeep and coordinate prompt repairs or technical assistance whenever needed.</span></p>
+								</div>
+								<div class="sub-item">
+									<h4><i class="fa fa-users" aria-hidden="true"></i> <span class="pt">Gestão de Clientes e Follow-ups</span><span class="en">Tenant Management &amp; Follow-ups</span></h4>
+									<p><span class="pt">Divulgação do imóvel, triagem de candidatos, visitas acompanhadas e intermediação direta com os inquilinos durante todo o contrato, com follow-ups regulares para sua tranquilidade.</span><span class="en">Property marketing, applicant screening, accompanied viewings and direct tenant liaison throughout the lease, with regular follow-ups for complete peace of mind.</span></p>
+								</div>
+							</div>
 						</div>
-						<div class="sub-item">
-							<h4><i class="fa fa-camera-retro" aria-hidden="true"></i> <span class="pt">Fotos do Espaço</span><span class="en">Property Photos</span></h4>
-							<p><span class="pt">Oferecemos sessões fotográficas especializadas, que captam a essência e os melhores ângulos da sua propriedade. Com imagens de alta qualidade, ajudamos a valorizar o seu espaço e a criar uma presença mais apelativa nas plataformas de alojamento.</span><span class="en">We offer specialised photo sessions that capture the essence and best angles of your property. With high-quality images, we help showcase your space and create a more appealing presence on accommodation platforms.</span></p>
-						</div>
-						<div class="sub-item">
-							<h4><i class="fa fa-magic" aria-hidden="true"></i> <span class="pt">Limpeza após Check-out</span><span class="en">Cleaning after Check-out</span></h4>
-							<p><span class="pt">Garantimos a limpeza e lavandaria do seu AL após a saída dos hóspedes, preparando o espaço para receber os próximos visitantes com todo o conforto e higiene necessários.</span><span class="en">We ensure cleaning and laundry of your property after guests leave, preparing the space to welcome the next visitors with all the comfort and hygiene they need.</span></p>
-						</div>
-						<div class="sub-item">
-							<h4><i class="fa fa-handshake-o" aria-hidden="true"></i> <span class="pt">Os Nossos Parceiros</span><span class="en">Our Partners</span></h4>
-							<img src="images/airbnb.png" height="50" width="150" alt="Airbnb" />
-							<img src="images/booking.png" height="50" width="180" alt="Booking.com" />
-							<img src="images/vrbo.png" height="50" width="150" alt="Vrbo" />
-						</div>
+
 					</div>
 
 					<!-- Request form -->
@@ -223,15 +356,15 @@
 					</div>
 
 					<section>
-								<p style="font-size: 12px;">
-									EN | By submitting any form, you agree that your personal data will be used to process your request in accordance with General Data Protection Regulation (GDPR).
-									We will not share your data with third parties except where required to fulfill your request.
-								</p>
-								<p style="font-size: 12px;">
-									PT | Ao submeter qualquer formulário, concorda que os seus dados pessoais serão utilizados para processar o seu pedido em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD).
-									Não partilharemos os seus dados com terceiros, exceto quando necessário para cumprir o seu pedido.
-								</p>
-							</section>
+						<p style="font-size: 12px;">
+							EN | By submitting any form, you agree that your personal data will be used to process your request in accordance with General Data Protection Regulation (GDPR).
+							We will not share your data with third parties except where required to fulfill your request.
+						</p>
+						<p style="font-size: 12px;">
+							PT | Ao submeter qualquer formulário, concorda que os seus dados pessoais serão utilizados para processar o seu pedido em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD).
+							Não partilharemos os seus dados com terceiros, exceto quando necessário para cumprir o seu pedido.
+						</p>
+					</section>
 
 				</div>
 			</div>
@@ -306,6 +439,49 @@
 			function setLanguage(l) { applyLang(l, true); }
 			applyLang(document.documentElement.lang === 'en' ? 'en' : 'pt', false);
 
+			// Side-by-side Management Tab Switcher
+			var activeMgmtTab = 'al';
+			function selectManagementTab(tabKey) {
+				var container = document.getElementById('management-showcase');
+				var isSwitch = activeMgmtTab !== tabKey;
+				activeMgmtTab = tabKey;
+
+				document.querySelectorAll('.pillar-card').forEach(function (card) {
+					var isSelected = card.getAttribute('data-tab') === tabKey;
+					card.classList.toggle('active', isSelected);
+					card.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+				});
+
+				function showPanel() {
+					document.getElementById('panel-al').hidden = (tabKey !== 'al');
+					document.getElementById('panel-arrendamento').hidden = (tabKey !== 'arrendamento');
+				}
+
+				if (isSwitch && container) {
+					container.classList.add('switching');
+					setTimeout(function () {
+						showPanel();
+						container.classList.remove('switching');
+					}, 120);
+				} else {
+					showPanel();
+				}
+
+				if (container) {
+					container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+				}
+			}
+
+			// Keyboard support for selector cards
+			document.querySelectorAll('.pillar-card').forEach(function (card) {
+				card.addEventListener('keydown', function (e) {
+					if (e.key === 'Enter' || e.key === ' ') {
+						e.preventDefault();
+						selectManagementTab(card.getAttribute('data-tab'));
+					}
+				});
+			});
+
 			// Request form -> Google Form
 			function postContactToGoogle(event) {
 				event.preventDefault();
@@ -343,7 +519,6 @@
 					}
 				});
 			}
-
 		</script>
 
 	</body>
