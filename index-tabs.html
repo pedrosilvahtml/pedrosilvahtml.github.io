@@ -102,13 +102,16 @@
 				border-radius: 12px;
 				padding: 1.2em 1em;
 				cursor: pointer;
-				transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+				transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+				-webkit-tap-highlight-color: transparent;
+				touch-action: manipulation;
 				position: relative;
 				display: flex;
 				flex-direction: column;
-				justify-content: space-between;
+				justify-content: flex-start;
 				text-align: left;
 			}
+			@media (hover: hover) {
 			.pillar-card:hover {
 				border-color: var(--brand-gold);
 				transform: translateY(-2px);
@@ -118,18 +121,21 @@
 			.pillar-card:hover .pillar-icon {
 				color: var(--brand-gold);
 			}
+			}
 			.pillar-card.active {
 				background: var(--brand-navy);
 				border-color: var(--brand-navy);
 				color: #ffffff;
 				box-shadow: 0 10px 25px rgba(4, 44, 98, 0.18);
 			}
+			@media (hover: hover) {
 			.pillar-card.active:hover {
 				border-color: var(--brand-gold);
 			}
 			.pillar-card.active:hover h3,
 			.pillar-card.active:hover .pillar-icon {
 				color: var(--brand-gold-bright);
+			}
 			}
 			.pillar-badge {
 				display: inline-block;
@@ -168,6 +174,8 @@
 				color: #ffffff;
 			}
 			.pillar-card span.subtitle {
+				display: block;
+				margin-top: 0.1em;
 				font-size: 0.82em;
 				color: var(--text-muted);
 				line-height: 1.35;
@@ -182,7 +190,7 @@
 				border: 1px solid var(--brand-border);
 				border-radius: 14px;
 				padding: 2em;
-				animation: fadeIn 0.28s ease;
+				scroll-margin-top: 1rem;
 			}
 			@keyframes fadeIn {
 				from { opacity: 0; transform: translateY(6px); }
@@ -312,6 +320,33 @@
 					padding: 1.3em;
 				}
 			}
+
+			/* Why us (desktop) */
+			.trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 1.8em 0 0 0; }
+			.trust-item { display: flex; gap: 12px; align-items: flex-start; padding: 1em 1.1em; border: 1px solid var(--brand-border); border-radius: 10px; background: #ffffff; }
+			.trust-item .fa { font-size: 1.4em; color: var(--brand-gold); margin-top: 2px; }
+			.trust-item h4 { margin: 0 0 0.2em 0; font-size: 0.95em; color: var(--brand-navy); }
+			.trust-item p { margin: 0; font-size: 0.82em; color: var(--text-muted); line-height: 1.45; }
+
+			/* Contact banner */
+			.cta-banner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1em; margin: 1.2em 0 0 0; padding: 1.5em 2em; border-radius: 14px; background: linear-gradient(135deg, var(--brand-navy), var(--brand-navy-light)); color: #ffffff; }
+			.cta-banner h3 { margin: 0 0 0.2em 0; color: #ffffff; font-size: 1.25em; }
+			.cta-banner p { margin: 0; color: rgba(255, 255, 255, 0.85); }
+			.cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+			.cta-btn, .cta-btn:link, .cta-btn:visited { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.7em 1.2em; border-radius: 8px; font-weight: 700; font-size: 0.9em; text-decoration: none; border-bottom: 0 !important; }
+			.cta-main, .cta-main:link, .cta-main:visited { background: var(--brand-gold-bright); color: #1e293b !important; }
+			.cta-main:hover { background: #f0c64f; color: #1e293b !important; }
+			.cta-ghost, .cta-ghost:link, .cta-ghost:visited { border: 2px solid rgba(255, 255, 255, 0.6) !important; color: #ffffff !important; }
+			.cta-ghost:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff !important; }
+
+			/* Back to services (mobile) */
+			.back-top, .back-top:link, .back-top:visited { display: none; margin-top: 1.2em; font-size: 0.85em; font-weight: 700; color: var(--brand-navy) !important; border-bottom: 0 !important; }
+			.back-top:hover { color: var(--brand-gold) !important; }
+			@media screen and (max-width: 980px) {
+				.trust-grid { display: none; }
+				.back-top { display: inline-block; }
+				.cta-banner { padding: 1.3em; }
+			}
 		</style>
 	</head>
 	<body>
@@ -344,9 +379,9 @@
 					</section>
 
 					<!-- 4-Pillar Interactive Selector (Priority Order) -->
-					<div class="pillar-grid" role="tablist">
+					<div class="pillar-grid" id="pillars" role="tablist">
 						<!-- 1. Insurance -->
-						<div class="pillar-card active" role="tab" tabindex="0" data-tab="insurance" onclick="selectTab('insurance')">
+						<div class="pillar-card active" role="tab" tabindex="0" aria-selected="true" data-tab="insurance" onclick="selectTab('insurance')">
 							<div>
 								<div class="pillar-icon"><i class="fa fa-shield"></i></div>
 								<h3 data-i18n="tab_1_title">Seguros</h3>
@@ -355,7 +390,7 @@
 						</div>
 
 						<!-- 2. Housing Services -->
-						<div class="pillar-card" role="tab" tabindex="0" data-tab="housing" onclick="selectTab('housing')">
+						<div class="pillar-card" role="tab" tabindex="0" aria-selected="false" data-tab="housing" onclick="selectTab('housing')">
 							<div>
 								<div class="pillar-icon"><i class="fa fa-home"></i></div>
 								<h3 data-i18n="tab_2_title">Habitação &amp; AL</h3>
@@ -364,7 +399,7 @@
 						</div>
 
 						<!-- 3. Taxi -->
-						<div class="pillar-card" role="tab" tabindex="0" data-tab="taxi" onclick="selectTab('taxi')">
+						<div class="pillar-card" role="tab" tabindex="0" aria-selected="false" data-tab="taxi" onclick="selectTab('taxi')">
 							<div>
 								<div class="pillar-icon"><i class="fa fa-taxi"></i></div>
 								<h3 data-i18n="tab_3_title">Serviço de Táxi</h3>
@@ -373,7 +408,7 @@
 						</div>
 
 						<!-- 4. Car Rentals -->
-						<div class="pillar-card" role="tab" tabindex="0" data-tab="rentacar" onclick="selectTab('rentacar')">
+						<div class="pillar-card" role="tab" tabindex="0" aria-selected="false" data-tab="rentacar" onclick="selectTab('rentacar')">
 							<div>
 								<div class="pillar-icon"><i class="fa fa-car"></i></div>
 								<h3 data-i18n="tab_4_title">Rent a Car</h3>
@@ -383,8 +418,28 @@
 					</div>
 
 					<!-- Dynamic Content Viewport -->
-					<div id="showcase-container" class="showcase-panel">
+					<div id="showcase-container" class="showcase-panel" role="tabpanel" aria-live="polite">
 						<!-- Populated automatically via JS -->
+					</div>
+
+					<!-- Why us (desktop only: fills the space below the panel) -->
+					<div class="trust-grid">
+						<div class="trust-item"><i class="fa fa-map-marker" aria-hidden="true"></i><div><h4 data-i18n="why_1_t">Apoio local</h4><p data-i18n="why_1_d">Estamos nos Prazeres e no Arco da Calheta, perto de si.</p></div></div>
+						<div class="trust-item"><i class="fa fa-comments-o" aria-hidden="true"></i><div><h4 data-i18n="why_2_t">Acompanhamento personalizado</h4><p data-i18n="why_2_d">Falamos consigo e encontramos a solução certa para cada caso.</p></div></div>
+						<div class="trust-item"><i class="fa fa-check-circle-o" aria-hidden="true"></i><div><h4 data-i18n="why_3_t">Condições transparentes</h4><p data-i18n="why_3_d">Reserva direta sem taxas extra de plataformas e Rent a Car sem cartão de crédito.</p></div></div>
+						<div class="trust-item"><i class="fa fa-th-large" aria-hidden="true"></i><div><h4 data-i18n="why_4_t">Tudo num só contacto</h4><p data-i18n="why_4_d">Seguros, imóveis, táxi e rent a car com a mesma equipa.</p></div></div>
+					</div>
+
+					<!-- Contact banner -->
+					<div class="cta-banner">
+						<div>
+							<h3 data-i18n="cta_title">Precisa de ajuda a escolher?</h3>
+							<p data-i18n="cta_text">Fale connosco e indicamos a melhor solução para si.</p>
+						</div>
+						<div class="cta-actions">
+							<a href="tel:+351968377262" class="cta-btn cta-main"><i class="fa fa-phone" aria-hidden="true"></i><span>(+351) 968 377 262</span></a>
+							<a href="Contactos.html" class="cta-btn cta-ghost"><i class="fa fa-envelope-o" aria-hidden="true"></i><span data-i18n="cta_contacts">Todos os contactos</span></a>
+						</div>
 					</div>
 
 				</div>
@@ -457,6 +512,12 @@
 					hero_title: 'Soluções integradas na Madeira, num só lugar.',
 					hero_subtitle: 'Selecione um dos nossos serviços abaixo para explorar as nossas soluções.',
 					badge_1: '01 · Destaque',
+					back_top: 'Ver outros serviços ↑',
+					why_1_t: 'Apoio local', why_1_d: 'Estamos nos Prazeres e no Arco da Calheta, perto de si.',
+					why_2_t: 'Acompanhamento personalizado', why_2_d: 'Falamos consigo e encontramos a solução certa para cada caso.',
+					why_3_t: 'Condições transparentes', why_3_d: 'Reserva direta sem taxas extra de plataformas e Rent a Car sem cartão de crédito.',
+					why_4_t: 'Tudo num só contacto', why_4_d: 'Seguros, imóveis, táxi e rent a car com a mesma equipa.',
+					cta_title: 'Precisa de ajuda a escolher?', cta_text: 'Fale connosco e indicamos a melhor solução para si.', cta_contacts: 'Todos os contactos',
 					tab_1_title: 'Seguros',
 					tab_1_sub: 'Auto, Habitação, Vida, Saúde e AL',
 					tab_2_title: 'Habitação & AL',
@@ -470,6 +531,12 @@
 					hero_title: 'Integrated services in Madeira, all in one place.',
 					hero_subtitle: 'Select one of our services below to explore more options.',
 					badge_1: '01 · Featured',
+					back_top: 'See other services ↑',
+					why_1_t: 'Local support', why_1_d: 'We are in Prazeres and Arco da Calheta, close to you.',
+					why_2_t: 'Personal follow-up', why_2_d: 'We talk with you and find the right solution for each case.',
+					why_3_t: 'Transparent terms', why_3_d: 'Direct booking with no extra platform fees, and Rent a Car with no credit card.',
+					why_4_t: 'One point of contact', why_4_d: 'Insurance, property, taxi and car rental with the same team.',
+					cta_title: 'Need help choosing?', cta_text: 'Talk to us and we will recommend the best solution for you.', cta_contacts: 'All contacts',
 					tab_1_title: 'Insurance',
 					tab_1_sub: 'Auto, Home, Life, Health & Vacation Rental',
 					tab_2_title: 'Housing & Stays',
@@ -612,15 +679,35 @@
 					<div class="sub-grid">
 						${cardsHtml}
 					</div>
+					<a href="#pillars" class="back-top" onclick="document.getElementById('pillars').scrollIntoView({behavior:'smooth',block:'start'});return false;">${i18nStatic[currentLang].back_top}</a>
 				`;
 			}
 
 			function selectTab(tabKey) {
 				currentTab = tabKey;
 				document.querySelectorAll('.pillar-card').forEach(el => {
-					el.classList.toggle('active', el.getAttribute('data-tab') === tabKey);
+					const on = el.getAttribute('data-tab') === tabKey;
+					el.classList.toggle('active', on);
+					el.setAttribute('aria-selected', on);
 				});
 				renderPanel();
+
+				const panel = document.getElementById('showcase-container');
+				const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+				// Soft fade on tab change only (Web Animations API, so page resize/scroll can never replay it)
+				if (!reduce && panel.animate) {
+					panel.animate(
+						[{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+						{ duration: 280, easing: 'ease' }
+					);
+				}
+
+				// On mobile the panel is below the cards: bring it into view so the change is noticed
+				const top = panel.getBoundingClientRect().top;
+				if (top > window.innerHeight * 0.6 || top < 0) {
+					panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+				}
 			}
 
 			function setLanguage(lang) {
