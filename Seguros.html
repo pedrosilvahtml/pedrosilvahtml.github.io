@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="pt">
 	<head>
 		<title>Emprise Serviços - Seguros | Insurance</title>
 		<meta charset="utf-8" />
@@ -7,176 +7,481 @@
 		<!--[if lte IE 8]><script src="assets/js/ie/html5shiv.js"></script><![endif]-->
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<!--[if lte IE 9]><link rel="stylesheet" href="assets/css/ie9.css" /><![endif]-->
-		<!--[if lte IE 8]><link rel="stylesheet" href="assets/css/ie8.css" /><![endif]-->
-        <link rel="icon"  type="images/png" href="images/favicon.png" /><!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4ZV1L8R3JR"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+		<!--[if lte IE 8]><link rel="stylesheet" href="assets/js/ie/ie8.css" /><![endif]-->
+		<link rel="icon" type="image/png" href="images/favicon.png" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
-  gtag('config', 'G-4ZV1L8R3JR');
-</script>
+		<!-- Language: remembered choice, default Portuguese -->
+		<script>
+			try { document.documentElement.lang = (localStorage.getItem('lang') === 'en') ? 'en' : 'pt'; } catch (e) {}
+		</script>
+
+		<!-- Google Analytics -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-4ZV1L8R3JR"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'G-4ZV1L8R3JR');
+		</script>
+
+		<!-- Scoped styles (same design language as the homepage; does not affect #sidebar) -->
+		<style>
+			:root { --brand-navy:#042c62; --brand-navy-light:#0a428c; --brand-gold:#c59b27; --brand-gold-bright:#e0b63e; --brand-surface:#f8fafc; --brand-border:#e2e8f0; --text-dark:#1e293b; --text-muted:#64748b; --error:#b3261e; }
+			html[lang="pt"] .en, html[lang="en"] .pt { display:none !important; }
+			html { scroll-behavior:smooth; }
+			@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+			/* Language switcher */
+			.lang-switcher { display:inline-flex; background:var(--brand-surface); border:1px solid var(--brand-border); border-radius:20px; padding:3px; margin-right:12px; vertical-align:middle; }
+			.lang-btn { border:none !important; background:transparent !important; box-shadow:none !important; padding:4px 12px !important; height:auto !important; line-height:1.4 !important; font-size:0.75em !important; font-weight:700 !important; border-radius:16px !important; color:var(--text-muted) !important; cursor:pointer; transition:all 0.2s ease; }
+			.lang-btn:hover { color:var(--brand-gold) !important; }
+			.lang-btn.active { background:var(--brand-navy) !important; color:#ffffff !important; }
+			.lang-btn.active:hover { color:var(--brand-gold-bright) !important; }
+
+			/* Hero */
+			.compact-hero { padding:1.8em 0 1.2em 0 !important; border-bottom:none !important; }
+			.compact-hero h1 { font-size:2.1em; color:var(--brand-navy); margin-bottom:0.25em; line-height:1.2; }
+			.compact-hero p { color:var(--text-muted); font-size:1.05em; margin-bottom:0; max-width:680px; }
+
+			/* Buttons */
+			.btn-navy, .btn-navy:link, .btn-navy:visited { background-color:var(--brand-navy) !important; color:#ffffff !important; box-shadow:none !important; border-radius:8px !important; padding:0 1.4em !important; height:2.9em !important; line-height:2.9em !important; font-size:0.82em !important; transition:background-color 0.2s ease, color 0.2s ease !important; }
+			.btn-navy:hover, .btn-navy:focus, .btn-navy:active { background-color:var(--brand-navy-light) !important; color:var(--brand-gold-bright) !important; }
+			.btn-outline, .btn-outline:link, .btn-outline:visited { background-color:#ffffff !important; color:var(--brand-navy) !important; box-shadow:inset 0 0 0 1.5px var(--brand-navy) !important; border-radius:8px !important; padding:0 1.4em !important; height:2.9em !important; line-height:2.9em !important; font-size:0.82em !important; transition:background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important; }
+			.btn-outline:hover, .btn-outline:focus, .btn-outline:active { background-color:var(--brand-navy) !important; color:var(--brand-gold-bright) !important; box-shadow:inset 0 0 0 1.5px var(--brand-gold) !important; }
+			.btn-row { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 1.4em 0; }
+
+			/* Cards */
+			.sub-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; margin:1.2em 0 1.8em 0; }
+			.sub-item { background:#ffffff; border:1px solid var(--brand-border); border-radius:10px; padding:1.2em; }
+			.sub-item h4 { color:var(--brand-navy); margin:0 0 0.45em 0; font-size:0.98em; display:flex; align-items:center; gap:8px; }
+			.sub-item h4 .fa { color:var(--brand-gold); }
+			.sub-item p { font-size:0.86em; color:var(--text-muted); margin:0; line-height:1.5; }
+			.sub-item img { display:block; margin-top:0.8em; max-width:100%; height:auto; }
+
+			/* Tabs + panels */
+			.pillar-grid { display:grid; gap:14px; margin:1.2em 0 1.2em 0; }
+			.pillar-grid.cols-2 { grid-template-columns:repeat(2, 1fr); }
+			.pillar-grid.cols-4 { grid-template-columns:repeat(4, 1fr); }
+			.pillar-card { background:#ffffff; border:2px solid var(--brand-border); border-radius:12px; padding:1.2em 1em; cursor:pointer; transition:background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; -webkit-tap-highlight-color:transparent; touch-action:manipulation; display:flex; flex-direction:column; text-align:left; }
+			@media (hover:hover) {
+				.pillar-card:hover { border-color:var(--brand-gold); transform:translateY(-2px); box-shadow:0 8px 20px rgba(4,44,98,0.08); }
+				.pillar-card:hover h3, .pillar-card:hover .pillar-icon { color:var(--brand-gold); }
+				.pillar-card.active:hover { border-color:var(--brand-gold); }
+				.pillar-card.active:hover h3, .pillar-card.active:hover .pillar-icon { color:var(--brand-gold-bright); }
+			}
+			.pillar-card.active { background:var(--brand-navy); border-color:var(--brand-navy); color:#ffffff; box-shadow:0 10px 25px rgba(4,44,98,0.18); }
+			.pillar-icon { font-size:1.6em; color:var(--brand-navy); margin-bottom:0.45em; transition:color 0.2s ease; }
+			.pillar-card.active .pillar-icon { color:#ffffff; }
+			.pillar-card h3 { font-size:1.05em; margin:0 0 0.25em 0; color:var(--text-dark); font-weight:700; transition:color 0.2s ease; }
+			.pillar-card.active h3 { color:#ffffff; }
+			.pillar-card span.subtitle { display:block; font-size:0.82em; color:var(--text-muted); line-height:1.35; }
+			.pillar-card.active span.subtitle { color:rgba(255,255,255,0.82); }
+			.showcase-panel { background:var(--brand-surface); border:1px solid var(--brand-border); border-radius:14px; padding:2em; scroll-margin-top:1rem; }
+			.tab-panel[hidden] { display:none; }
+			.panel-header { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1em; border-bottom:1px solid var(--brand-border); padding-bottom:1.2em; margin-bottom:1.5em; }
+			.panel-header h2 { margin:0 0 0.25em 0; color:var(--brand-navy); font-size:1.5em; }
+			.panel-header p { margin:0; color:var(--text-muted); max-width:600px; }
+			.panel-cta-group { display:flex; gap:10px; flex-wrap:wrap; }
+			.block-head { margin:2em 0 0.9em 0; }
+			.block-head h2 { margin:0 0 0.2em 0; color:var(--brand-navy); font-size:1.5em; }
+			.block-head p { margin:0; color:var(--text-muted); }
+			.gallery { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; }
+			.gallery img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; display:block; }
+			.single-img { display:block; max-width:420px; width:100%; height:auto; border-radius:10px; }
+
+			/* Info boxes, tables, callouts */
+			.info-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin:1.2em 0; }
+			.info-card { background:#ffffff; border:1px solid var(--brand-border); border-radius:10px; padding:1.1em 1.2em; }
+			.info-card h4 { margin:0 0 0.5em 0; color:var(--brand-navy); font-size:0.98em; }
+			.info-card h4 small { display:block; font-weight:400; color:var(--text-muted); font-size:0.8em; }
+			.info-card ul { list-style:none; margin:0; padding:0; }
+			.info-card li { padding:0.35em 0; font-size:0.88em; border-bottom:1px solid var(--brand-border); }
+			.info-card li:last-child { border-bottom:0; }
+			.info-card li strong { color:var(--brand-navy); }
+			.price-wrap { overflow-x:auto; margin:0 0 1em 0; }
+			.price-table { width:100%; border-collapse:collapse; background:#ffffff; border:1px solid var(--brand-border); font-size:0.88em; margin:0; }
+			.price-table th, .price-table td { padding:0.65em 0.8em; text-align:center; border:0; border-bottom:1px solid var(--brand-border); }
+			.price-table th { background:var(--brand-navy); color:#ffffff; font-weight:700; white-space:nowrap; }
+			.price-table td:nth-child(2) { text-align:left; min-width:190px; }
+			.price-table tbody tr:nth-child(odd) { background:#ffffff; }
+			.price-table tbody tr:nth-child(even) { background:var(--brand-surface); }
+			.price-table tr:last-child td { border-bottom:0; }
+			.note { font-size:0.88em; color:var(--text-muted); margin:0 0 1em 0; }
+			.callout { display:flex; gap:12px; align-items:flex-start; padding:1em 1.2em; border-radius:10px; background:#fff8e6; border:1px solid #f0d98a; margin:1em 0; font-size:0.9em; color:var(--text-dark); }
+			.callout .fa { color:var(--brand-gold); margin-top:3px; font-size:1.2em; }
+			.callout p { margin:0; }
+
+			/* Contact form */
+			.cf-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem 1.25rem; }
+			.cf-full { grid-column:1 / -1; }
+			.cf label.cf-label { display:block; margin:0 0 0.35rem 0; font-weight:600; font-size:0.95rem; color:var(--text-dark); }
+			.cf input[type=text], .cf input[type=email], .cf input[type=tel], .cf input[type=datetime-local], .cf textarea, .cf select { width:100%; height:auto; min-height:3rem; font-size:16px; background:#ffffff; }
+			.cf textarea { min-height:8rem; }
+			.cf input:focus, .cf textarea:focus, .cf select:focus { border-color:var(--brand-navy); box-shadow:0 0 0 2px rgba(4,44,98,0.12); }
+			.cf input:user-invalid, .cf textarea:user-invalid, .cf select:user-invalid { border-color:var(--error); box-shadow:0 0 0 2px #fbe9e7; }
+			.cf-error { display:none; margin:0 0 1rem 0; padding:0.75rem 1rem; border-radius:6px; background:#fbe9e7; color:var(--error); }
+			.cf-submit { display:inline-flex; align-items:center; justify-content:center; gap:0.6em; min-width:14em; height:3.2em; padding:0 2em; background:var(--brand-navy) !important; color:#ffffff !important; font-size:0.95em; font-weight:700; letter-spacing:normal; text-transform:none; border-radius:8px; box-shadow:none !important; cursor:pointer; transition:background-color 0.2s ease, color 0.2s ease; }
+			.cf-submit:hover { background:var(--brand-navy-light) !important; color:var(--brand-gold-bright) !important; }
+			.cf-submit[disabled] { opacity:0.65; cursor:wait; }
+			.cf-submit .snd { display:none; }
+			.cf-submit.sending .snd { display:inline; }
+			.cf-submit.sending .lbl { display:none; }
+
+			@media screen and (max-width:980px) { .pillar-grid.cols-4 { grid-template-columns:repeat(2, 1fr); } }
+			@media screen and (max-width:640px) { .cf-grid { grid-template-columns:1fr; } .cf-submit { width:100%; } }
+			@media screen and (max-width:540px) { .pillar-grid.cols-4 { grid-template-columns:1fr; } .showcase-panel { padding:1.3em; } }
+
+			/* Insurance hub */
+			.pillar-grid.cols-3 { grid-template-columns:repeat(3, 1fr); }
+			.legend { font-size:0.82em; color:var(--text-muted); margin:0 0 1em 0; }
+			.badge { display:inline-block; font-size:0.68em; font-weight:700; padding:0.25em 0.7em; border-radius:999px; text-transform:uppercase; letter-spacing:0.04em; vertical-align:middle; }
+			.badge.online { background:#e8f5ec; color:#1f7a3d; }
+			.badge.contact { background:#fff4d6; color:#8a6a0a; }
+			.prod-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:16px; }
+			.prod { background:#ffffff; border:1px solid var(--brand-border); border-radius:12px; padding:1.2em; display:flex; flex-direction:column; gap:0.7em; }
+			.prod-top { display:flex; justify-content:space-between; align-items:center; }
+			.ptile { width:42px; height:42px; border-radius:10px; background:#eef2f9; color:var(--brand-navy); display:flex; align-items:center; justify-content:center; font-size:1.2em; }
+			.prod h3 { margin:0; font-size:1.05em; color:var(--brand-navy); line-height:1.3; }
+			.prod p { margin:0; font-size:0.86em; color:var(--text-muted); line-height:1.5; }
+			.chips { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+			.chips li { padding:0.2em 0.6em; border-radius:999px; background:var(--brand-surface); border:1px solid var(--brand-border); font-size:0.74em; color:var(--text-muted); }
+			.prod-btn { margin-top:auto; padding-top:0.3em; }
+			.partner { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin:1.2em 0 0 0; padding:1em 1.3em; background:#ffffff; border:1px solid var(--brand-border); border-radius:12px; }
+			.partner img { height:46px; width:auto; }
+			.partner p { margin:0; font-size:0.88em; color:var(--text-muted); }
+			.partner strong { color:var(--brand-navy); }
+			.cta-banner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1em; margin:1.2em 0 0 0; padding:1.5em 2em; border-radius:14px; background:linear-gradient(135deg, var(--brand-navy), var(--brand-navy-light)); color:#ffffff; }
+			.cta-banner h3 { margin:0 0 0.2em 0; color:#ffffff; font-size:1.25em; }
+			.cta-banner p { margin:0; color:rgba(255,255,255,0.85); }
+			.cta-actions { display:flex; gap:10px; flex-wrap:wrap; }
+			.cta-btn, .cta-btn:link, .cta-btn:visited { display:inline-flex; align-items:center; gap:0.5em; padding:0.7em 1.2em; border-radius:8px; font-weight:700; font-size:0.9em; text-decoration:none; border-bottom:0 !important; }
+			.cta-main, .cta-main:link, .cta-main:visited { background:var(--brand-gold-bright); color:#1e293b !important; }
+			.cta-main:hover { background:#f0c64f; color:#1e293b !important; }
+			.cta-ghost, .cta-ghost:link, .cta-ghost:visited { border:2px solid rgba(255,255,255,0.6) !important; color:#ffffff !important; }
+			.cta-ghost:hover { background:rgba(255,255,255,0.12); color:#ffffff !important; }
+			@media screen and (max-width:640px) { .pillar-grid.cols-3 { grid-template-columns:1fr; } .cta-banner { padding:1.3em; } }
+			/* Card buttons: fit the card width and wrap if the label is long */
+			.prod { min-width:0; }
+			.prod-btn .button { display:block; width:100%; text-align:center; white-space:normal; height:auto !important; line-height:1.3 !important; padding:0.85em 1em !important; letter-spacing:0.05em; }
+		</style>
 	</head>
 	<body>
 
 		<!-- Wrapper -->
-			<div id="wrapper">
+		<div id="wrapper">
 
-				<!-- Main -->
-					<div id="main">
-						<div class="inner">
+			<!-- Main -->
+			<div id="main">
+				<div class="inner">
 
-							<!-- Header -->
-								<header id="header">
-									<a href="index.html" class="logo"><strong>Emprise</strong> Serviços</small></a>
-									<ul class="icons">
-										<li><a href="https://www.facebook.com/EmpriseServicos/" class="icon fa-facebook"><span class="label">Facebook</span></a></li>
-									</ul>
-								</header>
-                            
-                            
-							<!-- Section -->
-								<section>
-									<header class="major">
-										<h2>EN | PT | Insurance Broker | Agente de Seguros</h2>
-									</header>
+					<!-- Header -->
+					<header id="header">
+						<a href="index.html" class="logo"><strong>Emprise</strong> Serviços</a>
+						<ul class="icons">
+							<li>
+								<div class="lang-switcher" role="group" aria-label="Language Selector">
+									<button type="button" class="lang-btn active" data-lang="pt" onclick="setLanguage('pt')">PT</button>
+									<button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+								</div>
+							</li>
+							<li><a href="https://www.facebook.com/EmpriseServicos/" class="icon fa-facebook" target="_blank" rel="noopener"><span class="label">Facebook</span></a></li>
+						</ul>
+					</header>
 
-									<div class="row">
+					<section class="compact-hero">
+						<h1><span class="pt">Seguros</span><span class="en">Insurance</span></h1>
+						<p><span class="pt">Simulações sem compromisso, soluções adaptáveis a si.</span><span class="en">No-commitment quotes, solutions tailored to you.</span></p>
+					</section>
 
-										
-										<div class="4u 12u$(medium)">
-											<a class="image"><img src="images/alojamentolocalplacaicon.jpg" width="75" height="75" alt="" /></a>
-											<h3>Seguro RC Alojamento Local</h3>
-											<p>Com o seguro Alojamento Local, cumpre a obrigação legal de Responsabilidade Civil e garante proteção contra danos causados por ou a hóspedes, incluindo a terceiros e partes comuns, além de assistência médica no local em caso de doença ou acidente..</p>
-
-										</div>
-
-										<div class="4u 12u$(medium)">
-											<a class="image"><img src="images/carro.jpg" width="75" height="75" alt="" /></a>
-											<h3>Seguro Automóvel e Mota</h3>
-											<p>Seguro automóvel e mota com coberturas adaptáveis a cada cliente. Desde o mínimo obrigatório até cobertura completa de danos próprios.</p>
-
-										</div>
-										<div class="4u 12u$(medium)">
-											<a class="image"><img src="images/saude.jpg" width="75" height="75" alt="" /></a>
-											<h3>Seguro de Proteção Vida, Acidentes e Saúde</h3>
-											<p>Os seguros de Vida e de Saúde oferecem proteção financeira para si e para a sua família em caso de imprevistos como doença, acidente ou falecimento, incluindo ainda coberturas para despesas médicas, hospitalares e assistência personalizada.</p>
-
-										</div>
-				
-											<div class="4u 12u$(medium)">
-											<a class="image"><img src="images/casa.jpg" width="75" height="75" alt="" /></a>
-											<h3>Seguro Lar</h3>
-											<p>O seguro Multirriscos Habitação protege o seu imóvel, bens pessoais e responsabilidade civil contra diversos riscos como incêndios, inundações, roubos e danos, oferecendo também assistência para emergências e reparações urgentes.</p>
-
-										</div>
-
-									</div>
-									<div>
-                                    <a href="Contactos.html"><button class="special button">PT | Solicite qualquer simulação para um seguro.</button></a>
-									<br>
-									<br>
-									<a href="Contactos.html"><button class="button">EN | Request any insurance directly with us.</button></a>
-									</div>
-								</section>
-								
-                            <section>
-                                <center><p>Agente MDS Bónus, Mediação de Seguros.</p>    
-                            </section>
-
+					<div class="pillar-grid cols-3" role="tablist">
+						<div class="pillar-card active" role="tab" tabindex="0" aria-selected="true" data-tab="particulares" onclick="selectTab('particulares')">
+							<div>
+								<div class="pillar-icon"><i class="fa fa-user"></i></div>
+								<h3><span class="pt">Particulares</span><span class="en">Individuals</span></h3>
+							</div>
+							<span class="subtitle"><span class="pt">Auto, casa, saúde, vida e mais</span><span class="en">Car, home, health, life and more</span></span>
+						</div>
+						<div class="pillar-card" role="tab" tabindex="0" aria-selected="false" data-tab="alojamento" onclick="selectTab('alojamento')">
+							<div>
+								<div class="pillar-icon"><i class="fa fa-home"></i></div>
+								<h3><span class="pt">Alojamento Local</span><span class="en">Vacation Rentals</span></h3>
+							</div>
+							<span class="subtitle"><span class="pt">Responsabilidade civil e multirriscos</span><span class="en">Liability and multi-risk</span></span>
+						</div>
+						<div class="pillar-card" role="tab" tabindex="0" aria-selected="false" data-tab="empresas" onclick="selectTab('empresas')">
+							<div>
+								<div class="pillar-icon"><i class="fa fa-briefcase"></i></div>
+								<h3><span class="pt">Empresas</span><span class="en">Business</span></h3>
+							</div>
+							<span class="subtitle"><span class="pt">Trabalho, saúde, frota e instalações</span><span class="en">Work, health, fleet and premises</span></span>
 						</div>
 					</div>
 
-								<!-- Sidebar -->
-								<div id="sidebar">
-									<div class="inner">
-			
-										<!-- Menu -->
-											<nav id="menu">
-												<header class="major">
-													<img src="images/logo.png" height="80" width="80"/><br>
-													<h2>Serviços | Services</h2>
-												</header>
-												<ul>
-													<li><a href="index.html"><i class="fa fa-chevron-circle-left fa-2x" aria-hidden="true" style="color:#042c62"></i></a></li>
-													<li><a href="Seguros.html">Seguros | Insurance</a></li>
-													<li><a href="AlojamentoLocal.html">Alojamento Local | Vacation Homes</a></li>
-													<li><a href="AlojamentoGestao.html">Gestão de Alojamentos | Property Management</a></li>
-													<li><a href="Taxi.html">Taxi Service</a></li>
-													<li><a href="RentaCar.html">Rent a Car</a></li>
-													<li><a href="Contactos.html">Contactos</a></li>
-												</ul>
-											</nav>
-											<section>
-												<header class="major">
-													<h2>Contactos | Contacts</h2>
-												</header>
-												<ul class="contact">
-													<li class="fa-envelope-o"><a href="mailto:empriseservicos@gmail.com">empriseservicos@gmail.com</a></li>
-													<li class="fa-phone">(+351) 291 100 095 | (+351) 291 606 115</li>
-													<li class="fa-phone">(+351) 968 377 262</li>
-													<li class="fa-home">
-															Caminho do Lombo da Rocha Nº133A<br />
-															9370-612<br />
-															Prazeres<br />		
-			
-													<li class="fa-home">
-															Rua Padre José Eduardo Faria Nº30<br />
-															9370-050<br />
-															Arco da Calheta<br />												
-												</ul>
-											</section>
-											
-											<footer id="footer">
-												<p class="copyright">Design by <a href="https://html5up.net">HTML5 UP</a></p>
-											</footer>
-										
-			
-									</div>
-								</div>
-							<!-- Sidebar -->
+					<p class="legend"><span class="badge online"><span class="pt">Simulação online</span><span class="en">Online quote</span></span> <span class="pt">Formulário de simulação próprio</span><span class="en">Has its own quote form</span> &nbsp; <span class="badge contact"><span class="pt">Por contacto</span><span class="en">By contact</span></span> <span class="pt">Peça a cotação diretamente connosco</span><span class="en">Ask us directly for a quote</span></p>
 
+					<div class="showcase-panel tab-panel" data-panel="particulares" role="tabpanel">
+						<div class="panel-header">
+							<div>
+								<h2><span class="pt">Seguros para Particulares</span><span class="en">Insurance for Individuals</span></h2>
+								<p><span class="pt">Proteja o seu carro, a sua casa, a sua saúde e a sua família.</span><span class="en">Protect your car, your home, your health and your family.</span></p>
+							</div>
+						</div>
+						<div class="prod-grid">
+							<div class="prod">
+								<div class="prod-top"><div class="ptile"><i class="fa fa-car" aria-hidden="true"></i></div><span class="badge online"><span class="pt">Simulação online</span><span class="en">Online quote</span></span></div>
+								<h3><span class="pt">Seguro Automóvel</span><span class="en">Car Insurance</span></h3>
+								<p><span class="pt">Proteção para o seu carro, desde a cobertura obrigatória de responsabilidade civil até à proteção completa de danos próprios. Escolha o nível que melhor se adapta a si.</span><span class="en">Protection for your car, from the mandatory third-party liability cover to full own-damage protection. Choose the level that suits you best.</span></p>
+								<ul class="chips"><li><span class="pt">Responsabilidade civil obrigatória</span><span class="en">Mandatory liability</span></li><li><span class="pt">Danos próprios</span><span class="en">Own damage</span></li><li><span class="pt">Assistência em viagem</span><span class="en">Roadside assistance</span></li><li><span class="pt">Quebra de vidros (opcional)</span><span class="en">Glass breakage (optional)</span></li></ul>
+								<div class="prod-btn"><a href="cotação-seguro-auto.html" class="button btn-navy"><span class="pt">Pedir simulação</span><span class="en">Request a quote</span></a></div>
+							</div>
+							<div class="prod">
+								<div class="prod-top"><div class="ptile"><i class="fa fa-motorcycle" aria-hidden="true"></i></div><span class="badge online"><span class="pt">Simulação online</span><span class="en">Online quote</span></span></div>
+								<h3><span class="pt">Seguro Mota</span><span class="en">Motorcycle Insurance</span></h3>
+								<p><span class="pt">Seguro para a sua mota com assistência em viagem e acesso a uma extensa rede de oficinas.</span><span class="en">Insurance for your motorcycle with roadside assistance and access to an extensive network of workshops.</span></p>
+								<ul class="chips"><li><span class="pt">Responsabilidade civil obrigatória</span><span class="en">Mandatory liability</span></li><li><span class="pt">Assistência em viagem</span><span class="en">Roadside assistance</span></li><li><span class="pt">Rede de oficinas</span><span class="en">Workshop network</span></li></ul>
+								<div class="prod-btn"><a href="cotação-seguro-mota.html" class="button btn-navy"><span class="pt">Pedir simulação</span><span class="en">Request a quote</span></a></div>
+							</div>
+							<div class="prod">
+								<div class="prod-top"><div class="ptile"><i class="fa fa-home" aria-hidden="true"></i></div><span class="badge online"><span class="pt">Simulação online</span><span class="en">Online quote</span></span></div>
+								<h3><span class="pt">Seguro Multirriscos (Habitação)</span><span class="en">Home Insurance (Multi-risk)</span></h3>
+								<p><span class="pt">Proteja a sua casa e os seus bens contra riscos como incêndio, inundações e roubo, com assistência para emergências em casa.</span><span class="en">Protect your home and belongings against risks such as fire, flooding and theft, with assistance for household emergencies.</span></p>
+								<ul class="chips"><li><span class="pt">Imóvel e recheio</span><span class="en">Property and contents</span></li><li><span class="pt">Incêndio, água e roubo</span><span class="en">Fire, water and theft</span></li><li><span class="pt">Assistência ao domicílio</span><span class="en">Home assistance</span></li></ul>
+								<div class="prod-btn"><a href="cotação-seguro-mr.html" class="button btn-navy"><span class="pt">Pedir simulação</span><span class="en">Request a quote</span></a></div>
+							</div>
+							<div class="prod">
+								<div class="prod-top"><div class="ptile"><i class="fa fa-heartbeat" aria-hidden="true"></i></div><span class="badge online"><span class="pt">Simulação online</span><span class="en">Online quote</span></span></div>
+								<h3><span class="pt">Seguro Saúde</span><span class="en">Health Insurance</span></h3>
+								<p><span class="pt">Acesso a uma vasta rede de profissionais de saúde, com planos ajustados às necessidades de cada pessoa e da sua família.</span><span class="en">Access to a wide network of healthcare professionals, with plans tailored to each person and their family.</span></p>
+								<ul class="chips"><li><span class="pt">Rede de prestadores</span><span class="en">Provider network</span></li><li><span class="pt">Planos à medida</span><span class="en">Tailored plans</span></li><li><span class="pt">Soluções dentárias e +55 sob consulta</span><span class="en">Dental and 55+ options on request</span></li></ul>
+								<div class="prod-btn"><a href="cotação-seguro-saude.html" class="button btn-navy"><span class="pt">Pedir simulação</span><span class="en">Request a quote</span></a></div>
+							</div>
+							<div class="prod">
+								<div class="prod-top"><div class="ptile"><i class="fa fa-umbrella" aria-hidden="true"></i></div><span class="badge online"><span class="pt">Simulação online</span><span class="en">Online quote</span></span></div>
+								<h3><span class="pt">Seguro Vida Crédito Casa</span><span class="en">Mortgage Life Insurance</span></h3>
+								<p><span class="pt">Garante o pagamento do crédito à habitação em caso de morte ou invalidez, protegendo a sua família. Pode incluir cobertura de doenças graves.</span><span class="en">Covers your mortgage debt in the event of death or disability, protecting your family. Can include critical illness cover.</span></p>
+								<ul class="chips"><li><span class="pt">Morte</span><span class="en">Death</span></li><li><span class="pt">Invalidez</span><span class="en">Disability</span></li><li><span class="pt">Doenças graves (opcional)</span><span class="en">Critical illness (optional)</span></li></ul>
+								<div class="prod-btn"><a href="cotação-seguro-vida.html" class="button btn-navy"><span class="pt">Pedir simulação</span><span class="en">Request a quote</span></a></div>
+							</div>
+							<div class="prod">
+								<div class="prod-top"><div class="ptile"><i class="fa fa-plane" aria-hidden="true"></i></div><span class="badge online"><span class="pt">Simulação online</span><span class="en">Online quote</span></span></div>
+								<h3><span class="pt">Seguro Viagem</span><span class="en">Travel Insurance</span></h3>
+								<p><span class="pt">Despesas médicas e assistência imediata em caso de imprevisto, seja de férias ou em viagens de negócios.</span><span class="en">Medical expenses and immediate assistance in case of the unexpected, whether on holiday or on business trips.</span></p>
+								<ul class="chips"><li><span class="pt">Despesas médicas</span><span class="en">Medical expenses</span></li><li><span class="pt">Assistência imediata</span><span class="en">Immediate assistance</span></li><li><span class="pt">Férias e negócios</span><span class="en">Holidays and business</span></li></ul>
+								<div class="prod-btn"><a href="cotação-seguro-viagem.html" class="button btn-navy"><span class="pt">Pedir simulação</span><span class="en">Request a quote</span></a></div>
+							</div>
+							<div class="prod">
+								<div class="prod-top"><div class="ptile"><i class="fa fa-medkit" aria-hidden="true"></i></div><span class="badge contact"><span class="pt">Por contacto</span><span class="en">By contact</span></span></div>
+								<h3><span class="pt">Seguro Acidentes Pessoais</span><span class="en">Personal Accident Insurance</span></h3>
+								<p><span class="pt">Proteção em caso de acidente, em Portugal e no estrangeiro, com cobertura de despesas médicas e capitais por invalidez ou morte.</span><span class="en">Protection in case of an accident, in Portugal and abroad, covering medical expenses and benefits for disability or death.</span></p>
+								<ul class="chips"><li><span class="pt">Despesas médicas</span><span class="en">Medical expenses</span></li><li><span class="pt">Invalidez permanente</span><span class="en">Permanent disability</span></li><li><span class="pt">Morte por acidente</span><span class="en">Accidental death</span></li></ul>
+								<div class="prod-btn"><a href="Contactos.html" class="button btn-outline"><span class="pt">Contacte-nos para cotação</span><span class="en">Contact us for a quote</span></a></div>
+							</div>
+							<div class="prod">
+								<div class="prod-top"><div class="ptile"><i class="fa fa-line-chart" aria-hidden="true"></i></div><span class="badge contact"><span class="pt">Por contacto</span><span class="en">By contact</span></span></div>
+								<h3><span class="pt">Seguro PPR</span><span class="en">PPR (Retirement Savings Plan)</span></h3>
+								<p><span class="pt">Um investimento de médio-longo prazo para criar um complemento para a sua reforma. Fale connosco para conhecer as condições do produto.</span><span class="en">A medium to long-term investment to build a supplement to your retirement. Talk to us to learn the product conditions.</span></p>
+								<ul class="chips"><li><span class="pt">Preparar a reforma</span><span class="en">Prepare for retirement</span></li><li><span class="pt">Médio-longo prazo</span><span class="en">Medium to long term</span></li></ul>
+								<div class="prod-btn"><a href="Contactos.html" class="button btn-outline"><span class="pt">Contacte-nos para cotação</span><span class="en">Contact us for a quote</span></a></div>
+							</div>
+						</div>
+					</div>
+					<div class="showcase-panel tab-panel" data-panel="alojamento" role="tabpanel" hidden>
+						<div class="panel-header">
+							<div>
+								<h2><span class="pt">Seguros para Alojamento Local</span><span class="en">Vacation Rental Insurance</span></h2>
+								<p><span class="pt">Cumpra a obrigação legal e proteja o seu imóvel, o recheio e os seus hóspedes.</span><span class="en">Meet the legal requirement and protect your property, its contents and your guests.</span></p>
+							</div>
+						</div>
+						<div class="prod-grid">
+							<div class="prod">
+								<div class="prod-top"><div class="ptile"><i class="fa fa-bed" aria-hidden="true"></i></div><span class="badge online"><span class="pt">Simulação online</span><span class="en">Online quote</span></span></div>
+								<h3><span class="pt">Seguro Responsabilidade Civil Alojamento Local</span><span class="en">Vacation Rental Liability Insurance</span></h3>
+								<p><span class="pt">Cumpra a obrigação legal de seguro de responsabilidade civil do Alojamento Local e proteja-se de danos causados a hóspedes e a terceiros.</span><span class="en">Meet the legal requirement for vacation rental liability insurance and protect yourself against damage caused to guests and third parties.</span></p>
+								<ul class="chips"><li><span class="pt">Obrigatório por lei</span><span class="en">Required by law</span></li><li><span class="pt">Hóspedes e terceiros</span><span class="en">Guests and third parties</span></li><li><span class="pt">Comprovativo para o registo</span><span class="en">Proof for registration</span></li></ul>
+								<div class="prod-btn"><a href="cotação-seguro-rcal.html" class="button btn-navy"><span class="pt">Pedir simulação</span><span class="en">Request a quote</span></a></div>
+							</div>
+							<div class="prod">
+								<div class="prod-top"><div class="ptile"><i class="fa fa-building" aria-hidden="true"></i></div><span class="badge online"><span class="pt">Simulação online</span><span class="en">Online quote</span></span></div>
+								<h3><span class="pt">Seguro Multirriscos Alojamento Local</span><span class="en">Vacation Rental Multi-risk Insurance</span></h3>
+								<p><span class="pt">Proteja o imóvel e o recheio, incluindo os bens dos hóspedes, com coberturas ajustadas ao seu negócio de Alojamento Local.</span><span class="en">Protect the property and its contents, including your guests’ belongings, with cover tailored to your vacation rental business.</span></p>
+								<ul class="chips"><li><span class="pt">Imóvel e recheio</span><span class="en">Property and contents</span></li><li><span class="pt">Bens dos hóspedes</span><span class="en">Guests’ belongings</span></li><li><span class="pt">Coberturas à medida</span><span class="en">Tailored cover</span></li></ul>
+								<div class="prod-btn"><a href="cotação-seguro-mral.html" class="button btn-navy"><span class="pt">Pedir simulação</span><span class="en">Request a quote</span></a></div>
+							</div>
+						</div>
+					</div>
+					<div class="showcase-panel tab-panel" data-panel="empresas" role="tabpanel" hidden>
+						<div class="panel-header">
+							<div>
+								<h2><span class="pt">Seguros para Empresas</span><span class="en">Business Insurance</span></h2>
+								<p><span class="pt">Soluções para a sua equipa, as suas viaturas e as suas instalações. A cotação é feita por contacto direto.</span><span class="en">Solutions for your team, your vehicles and your premises. Quotes are made by direct contact.</span></p>
+							</div>
+						</div>
+						<div class="prod-grid">
+							<div class="prod">
+								<div class="prod-top"><div class="ptile"><i class="fa fa-industry" aria-hidden="true"></i></div><span class="badge contact"><span class="pt">Por contacto</span><span class="en">By contact</span></span></div>
+								<h3><span class="pt">Seguro Acidentes de Trabalho</span><span class="en">Workers’ Compensation Insurance</span></h3>
+								<p><span class="pt">Seguro obrigatório para quem tem trabalhadores, que garante despesas e indemnizações em caso de acidente de trabalho.</span><span class="en">Mandatory insurance for employers, covering expenses and compensation in the event of a work accident.</span></p>
+								<ul class="chips"><li><span class="pt">Obrigatório por lei</span><span class="en">Required by law</span></li><li><span class="pt">Despesas médicas</span><span class="en">Medical expenses</span></li><li><span class="pt">Indemnizações</span><span class="en">Compensation</span></li></ul>
+								<div class="prod-btn"><a href="Contactos.html" class="button btn-outline"><span class="pt">Contacte-nos para cotação</span><span class="en">Contact us for a quote</span></a></div>
+							</div>
+							<div class="prod">
+								<div class="prod-top"><div class="ptile"><i class="fa fa-stethoscope" aria-hidden="true"></i></div><span class="badge contact"><span class="pt">Por contacto</span><span class="en">By contact</span></span></div>
+								<h3><span class="pt">Seguro de Saúde para Empresas</span><span class="en">Business Health Insurance</span></h3>
+								<p><span class="pt">Ofereça aos seus colaboradores acesso a uma rede de profissionais de saúde, com condições adequadas à sua equipa.</span><span class="en">Give your employees access to a network of healthcare professionals, with terms suited to your team.</span></p>
+								<ul class="chips"><li><span class="pt">Rede de prestadores</span><span class="en">Provider network</span></li><li><span class="pt">Benefício para colaboradores</span><span class="en">Employee benefit</span></li><li><span class="pt">Planos à medida</span><span class="en">Tailored plans</span></li></ul>
+								<div class="prod-btn"><a href="Contactos.html" class="button btn-outline"><span class="pt">Contacte-nos para cotação</span><span class="en">Contact us for a quote</span></a></div>
+							</div>
+							<div class="prod">
+								<div class="prod-top"><div class="ptile"><i class="fa fa-truck" aria-hidden="true"></i></div><span class="badge contact"><span class="pt">Por contacto</span><span class="en">By contact</span></span></div>
+								<h3><span class="pt">Seguro Automóvel para Empresas</span><span class="en">Business Car Insurance</span></h3>
+								<p><span class="pt">Proteção para as viaturas da sua empresa, de uma única viatura a uma frota, com responsabilidade civil obrigatória e assistência em viagem.</span><span class="en">Protection for your company vehicles, from a single car to a fleet, with mandatory liability cover and roadside assistance.</span></p>
+								<ul class="chips"><li><span class="pt">Responsabilidade civil obrigatória</span><span class="en">Mandatory liability</span></li><li><span class="pt">Assistência em viagem</span><span class="en">Roadside assistance</span></li><li><span class="pt">Proteção jurídica</span><span class="en">Legal protection</span></li></ul>
+								<div class="prod-btn"><a href="Contactos.html" class="button btn-outline"><span class="pt">Contacte-nos para cotação</span><span class="en">Contact us for a quote</span></a></div>
+							</div>
+							<div class="prod">
+								<div class="prod-top"><div class="ptile"><i class="fa fa-building-o" aria-hidden="true"></i></div><span class="badge contact"><span class="pt">Por contacto</span><span class="en">By contact</span></span></div>
+								<h3><span class="pt">Seguro Multirriscos para Empresas</span><span class="en">Business Multi-risk Insurance</span></h3>
+								<p><span class="pt">Proteja as instalações, o equipamento e a atividade da sua empresa contra riscos como incêndio ou responsabilidade civil de exploração.</span><span class="en">Protect your company’s premises, equipment and activity against risks such as fire or operating liability.</span></p>
+								<ul class="chips"><li><span class="pt">Incêndio</span><span class="en">Fire</span></li><li><span class="pt">Responsabilidade civil de exploração</span><span class="en">Operating liability</span></li><li><span class="pt">Coberturas por setor</span><span class="en">Sector-specific cover</span></li></ul>
+								<div class="prod-btn"><a href="Contactos.html" class="button btn-outline"><span class="pt">Contacte-nos para cotação</span><span class="en">Contact us for a quote</span></a></div>
+							</div>
+						</div>
+					</div>
+
+					<div class="block-head">
+						<h2><span class="pt">Porquê pedir a sua simulação connosco?</span><span class="en">Why request your quote with us?</span></h2>
+					</div>
+					<div class="sub-grid" style="margin-top:0"><div class="sub-item"><h4><i class="fa fa-clock-o" aria-hidden="true"></i> <span class="pt">Resposta até 12 horas úteis</span><span class="en">Reply within 12 working hours</span></h4><p><span class="pt">As simulações são respondidas até 12 horas, em dias úteis.</span><span class="en">Quotes are answered within 12 hours, on working days.</span></p></div><div class="sub-item"><h4><i class="fa fa-handshake-o" aria-hidden="true"></i> <span class="pt">Sem compromisso</span><span class="en">No commitment</span></h4><p><span class="pt">Peça a sua simulação sem qualquer compromisso.</span><span class="en">Request your quote with no commitment at all.</span></p></div><div class="sub-item"><h4><i class="fa fa-refresh" aria-hidden="true"></i> <span class="pt">Propostas ajustáveis</span><span class="en">Adjustable proposals</span></h4><p><span class="pt">Pode alterar a proposta até encontrar a solução ideal para si.</span><span class="en">You can change the proposal until you find the ideal solution for you.</span></p></div><div class="sub-item"><h4><i class="fa fa-user" aria-hidden="true"></i> <span class="pt">Cuidado individualizado</span><span class="en">Personal attention</span></h4><p><span class="pt">Cada pessoa é única: analisamos as suas necessidades e propomos a solução certa.</span><span class="en">Every person is unique: we look at your needs and suggest the right solution.</span></p></div><div class="sub-item"><h4><i class="fa fa-laptop" aria-hidden="true"></i> <span class="pt">Tudo online</span><span class="en">Fully online</span></h4><p><span class="pt">Faça todo o processo, da primeira proposta à emissão, sem sair de casa nem se deslocar.</span><span class="en">Do the whole process, from the first proposal to issue, without leaving home or travelling.</span></p></div></div>
+
+					<div class="partner">
+						<img src="images/seguros/generali-logo.jpg" alt="Generali Tranquilidade" />
+						<p><strong><span class="pt">Mediadores Generali Tranquilidade</span><span class="en">Generali Tranquilidade brokers</span></strong></p>
+					</div>
+
+					<div class="cta-banner">
+						<div>
+							<h3><span class="pt">Não encontra o que procura?</span><span class="en">Can’t find what you are looking for?</span></h3>
+							<p><span class="pt">Fale connosco e ajudamos a encontrar a solução certa para si.</span><span class="en">Talk to us and we will help you find the right solution.</span></p>
+						</div>
+						<div class="cta-actions">
+							<a href="tel:+351968377262" class="cta-btn cta-main"><i class="fa fa-phone" aria-hidden="true"></i><span>(+351) 968 377 262</span></a>
+							<a href="Contactos.html" class="cta-btn cta-ghost"><i class="fa fa-envelope-o" aria-hidden="true"></i><span><span class="pt">Todos os contactos</span><span class="en">All contacts</span></span></a>
+						</div>
+					</div>
+
+
+
+					
+
+				</div>
 			</div>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/skel.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
-			<script src="assets/js/main.js"></script>
-        
+			<!-- Sidebar (Kept Exactly As Provided) -->
+			<div id="sidebar">
+				<div class="inner">
 
-        <!--  Form -->
-            <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js">
-            </script>
-            <script>
-            function postContactToGoogle() {
-            var Nome=$('#Nome').val();
-            var Telefone=$('#Telefone').val();
-            var Email=$('#Email').val();
-            var Matricula=$('#Matricula').val();   
-            var DatadaPrimeiraMatricula=$('#DatadaPrimeiraMatricula').val();
-            var Combustível=$('#Combustível').val();
-            var Marca=$('#Marca').val();
-            var Modelo=$('#Modelo').val();
-            var Cilindrada=$('#Cilindrada').val();
-            var DatadeNascimento=$('#DatadeNascimento').val();
-            var DataCartadeCondução=$('#DataCartadeCondução').val();
-            var Sexo=$('#Sexo').val();
-            var Numerodeanoscomseguro=$('#Numerodeanoscomseguro').val();
-            var Jasegurado=$('#Jasegurado').val();
-            var CodigoPostal=$('#CodigoPostal').val();
-            var NIF=$('#NIF').val();
-            var NCarta=$('#Ncarta').val();
-            var QV=$('#QV').val();
-                
-              
-            $.ajax({
-            url:"https://docs.google.com/forms/d/1Izwmv0xqG0k-Jn-lMrzN9VzQaH_ijFBNQEA0XMcvpjg/formResponse",data:{"entry.1470953227":Nome,"entry.1744960072":Telefone,"entry.771707804":Email,"entry.371038216":Matricula,"entry.73737971":DatadaPrimeiraMatricula,"entry.2052185844":Combustível,"entry.1702398671":Marca,"entry.485482698":Modelo,"entry.114310647":Cilindrada,"entry.1952014090":DatadeNascimento,"entry.51849102":DataCartadeCondução,"entry.1982439059":Sexo,"entry.652823950":Numerodeanoscomseguro,"entry.1089358811":Jasegurado,"entry.752664848":CodigoPostal,"entry.226748004":NIF,"entry.1510904915":NCarta,"entry.300929721":QV},type:"POST",dataType:"xml",statusCode: {0:function() { window.location.replace("Obrigado.html");},200:function(){window.location.replace("Obrigado.html");}}
-            });
-            }
-            </script>
+					<!-- Menu -->
+					<nav id="menu">
+						<header class="major">
+							<img src="images/logo.png" height="80" width="80" alt="Emprise Serviços Logo" /><br>
+							<h2>Serviços | Services</h2>
+						</header>
+						<ul>
+							<li><a href="index.html"><i class="fa fa-chevron-circle-left fa-2x" aria-hidden="true" style="color:#042c62"></i></a></li>
+							<li><a href="Seguros.html">Seguros | Insurance</a></li>
+							<li><a href="AlojamentoLocal.html">Alojamento Local | Vacation Homes</a></li>
+							<li><a href="AlojamentoGestao.html">Gestão de Alojamentos | Property Management</a></li>
+							<li><a href="Taxi.html">Taxi Service</a></li>
+							<li><a href="RentaCar.html">Rent a Car</a></li>
+							<li><a href="Contactos.html">Contactos</a></li>
+						</ul>
+					</nav>
+					<section>
+						<header class="major">
+							<h2>Contactos | Contacts</h2>
+						</header>
+						<ul class="contact">
+							<li class="fa-envelope-o"><a href="mailto:empriseservicos@gmail.com">empriseservicos@gmail.com</a></li>
+							<li class="fa-phone">(+351) 291 100 095 | (+351) 291 606 115</li>
+							<li class="fa-phone">(+351) 968 377 262</li>
+							<li class="fa-home">
+								Caminho do Lombo da Rocha Nº133A<br />
+								9370-612<br />
+								Prazeres<br />
+							</li>
+							<li class="fa-home">
+								Rua Padre José Eduardo Faria Nº30<br />
+								9370-050<br />
+								Arco da Calheta<br />
+							</li>
+						</ul>
+					</section>
+
+					<footer id="footer">
+						<p class="copyright">Design by <a href="https://html5up.net">HTML5 UP</a></p>
+					</footer>
+
+				</div>
+			</div>
+			<!-- Sidebar -->
+
+		</div>
+
+		<!-- Scripts -->
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/skel.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
+		<script src="assets/js/main.js"></script>
+
+		<script>
+			// Language switch (PT / EN), remembered between visits
+			function applyLang(l, save) {
+				document.documentElement.lang = l;
+				if (save) { try { localStorage.setItem('lang', l); } catch (e) {} }
+				document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === l); });
+				document.querySelectorAll('[data-pt]').forEach(function (el) { el.textContent = el.getAttribute('data-' + l); });
+				document.querySelectorAll('[data-ph-pt]').forEach(function (el) { el.placeholder = el.getAttribute('data-ph-' + l); });
+			}
+			function setLanguage(l) { applyLang(l, true); }
+			applyLang(document.documentElement.lang === 'en' ? 'en' : 'pt', false);
+
+			// Tabs: show the chosen panel, fade it in, and scroll to it if it is below the fold
+			function selectTab(key) {
+				document.querySelectorAll('.pillar-card').forEach(function (el) {
+					var on = el.getAttribute('data-tab') === key;
+					el.classList.toggle('active', on);
+					el.setAttribute('aria-selected', on);
+				});
+				var shown = null;
+				document.querySelectorAll('.tab-panel').forEach(function (p) {
+					var on = p.getAttribute('data-panel') === key;
+					p.hidden = !on;
+					if (on) { shown = p; }
+				});
+				var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				if (!reduce && shown.animate) {
+					shown.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'ease' });
+				}
+				var top = shown.getBoundingClientRect().top;
+				if (top > window.innerHeight * 0.6 || top < 0) {
+					shown.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+				}
+			}
+			document.querySelectorAll('.pillar-card').forEach(function (card) {
+				card.addEventListener('keydown', function (e) {
+					if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectTab(card.getAttribute('data-tab')); }
+				});
+			});
+
+			// Open a specific tab from a link such as Seguros.html#alojamento
+			(function () {
+				var h = location.hash.slice(1);
+				if (['particulares', 'alojamento', 'empresas'].indexOf(h) > -1) { selectTab(h); }
+			})();
+
+		</script>
 
 	</body>
 </html>

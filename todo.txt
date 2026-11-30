@@ -1,34 +1,4 @@
-> Adicionar Form Seguro Mota
-> Adicionar Form Seguro Multirriscos
-> Adicionar Form Seguro RC AL
-> Adicionar Form Seguro Multirriscos Alojamento Local
-> Adicionar Form Seguro Saúde
-> Adicionar Form Seguro Viagem
-> Adicionar Form Seguro Vida Crédito Casa
-
-Seguros que temos formulário portanto têm o seu respetivo link:
-- Seguro Automóvel, reencaminhar para a página de pedido de cotação em (cotação-seguro-auto.html)
-- Seguro Mota, reencaminhar para a página de pedido de cotação em (cotação-seguro-mota.html) 
-- Seguro Multirriscos, reencaminhar para a página de pedido de cotação em (cotação-seguro-mr.html)
-- Seguro Saúde, reencaminhar para a página de pedido de cotação em (cotação-seguro-saude.html)
-- Seguro Vida Crédito Casa, reencaminhar para a página de pedido de cotação em (cotação-seguro-vida.html)
-- Seguro Responsabilidade Civil Alojamento Local, reencaminhar para a página de pedido de cotação em (cotação-seguro-rcal.html)
-- Seguro Multirriscos Alojamento Local, reencaminhar para a página de pedido de cotação em (cotação-seguro-mral.html)
-- Seguro Viagem, reencaminhar para a página de pedido de cotação em (cotação-seguro-viagem.html)
-
-Seguros que não temos formulário e que a cotação tem de ser pedida por contacto direto (reencaminhar para página dos Contactos.html):
-- Seguro Acidentes Pessoais 
-- Seguro Acidentes de Trabalho
-- Seguro de Saúde para Empresas
-- Seguro Automóvel para Empresas
-- Seguro Multirriscos para Empresas
-- Seguro PPR
-
-> Finalizar Implementações Página Seguros
-> Finalizar Index
-
 > SEO improvements
-
 > Social Media
 
 
