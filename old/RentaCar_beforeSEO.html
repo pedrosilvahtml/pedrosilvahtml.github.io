@@ -1,0 +1,395 @@
+<!DOCTYPE HTML>
+<html lang="pt">
+	<head>
+		<title>Emprise Serviços - Rent a Car</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<!--[if lte IE 8]><script src="assets/js/ie/html5shiv.js"></script><![endif]-->
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<!--[if lte IE 9]><link rel="stylesheet" href="assets/css/ie9.css" /><![endif]-->
+		<!--[if lte IE 8]><link rel="stylesheet" href="assets/js/ie/ie8.css" /><![endif]-->
+		<link rel="icon" type="image/png" href="images/favicon.png" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+		<!-- Language: remembered choice, default Portuguese -->
+		<script>
+			try { document.documentElement.lang = (localStorage.getItem('lang') === 'en') ? 'en' : 'pt'; } catch (e) {}
+		</script>
+
+		<!-- Google Analytics -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-4ZV1L8R3JR"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'G-4ZV1L8R3JR');
+		</script>
+
+		<!-- Scoped styles (same design language as the homepage; does not affect #sidebar) -->
+		<style>
+			:root { --brand-navy:#042c62; --brand-navy-light:#0a428c; --brand-gold:#c59b27; --brand-gold-bright:#e0b63e; --brand-surface:#f8fafc; --brand-border:#e2e8f0; --text-dark:#1e293b; --text-muted:#64748b; --error:#b3261e; }
+			html[lang="pt"] .en, html[lang="en"] .pt { display:none !important; }
+			html { scroll-behavior:smooth; }
+			@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+			/* Language switcher */
+			.lang-switcher { display:inline-flex; background:var(--brand-surface); border:1px solid var(--brand-border); border-radius:20px; padding:3px; margin-right:12px; vertical-align:middle; }
+			.lang-btn { border:none !important; background:transparent !important; box-shadow:none !important; padding:4px 12px !important; height:auto !important; line-height:1.4 !important; font-size:0.75em !important; font-weight:700 !important; border-radius:16px !important; color:var(--text-muted) !important; cursor:pointer; transition:all 0.2s ease; }
+			.lang-btn:hover { color:var(--brand-gold) !important; }
+			.lang-btn.active { background:var(--brand-navy) !important; color:#ffffff !important; }
+			.lang-btn.active:hover { color:var(--brand-gold-bright) !important; }
+
+			/* Hero */
+			.compact-hero { padding:1.8em 0 1.2em 0 !important; border-bottom:none !important; }
+			.compact-hero h1 { font-size:2.1em; color:var(--brand-navy); margin-bottom:0.25em; line-height:1.2; }
+			.compact-hero p { color:var(--text-muted); font-size:1.05em; margin-bottom:0; max-width:680px; }
+
+			/* Buttons */
+			.btn-navy, .btn-navy:link, .btn-navy:visited { background-color:var(--brand-navy) !important; color:#ffffff !important; box-shadow:none !important; border-radius:8px !important; padding:0 1.4em !important; height:2.9em !important; line-height:2.9em !important; font-size:0.82em !important; transition:background-color 0.2s ease, color 0.2s ease !important; }
+			.btn-navy:hover, .btn-navy:focus, .btn-navy:active { background-color:var(--brand-navy-light) !important; color:var(--brand-gold-bright) !important; }
+			.btn-outline, .btn-outline:link, .btn-outline:visited { background-color:#ffffff !important; color:var(--brand-navy) !important; box-shadow:inset 0 0 0 1.5px var(--brand-navy) !important; border-radius:8px !important; padding:0 1.4em !important; height:2.9em !important; line-height:2.9em !important; font-size:0.82em !important; transition:background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important; }
+			.btn-outline:hover, .btn-outline:focus, .btn-outline:active { background-color:var(--brand-navy) !important; color:var(--brand-gold-bright) !important; box-shadow:inset 0 0 0 1.5px var(--brand-gold) !important; }
+			.btn-row { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 1.4em 0; }
+
+			/* Cards */
+			.sub-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; margin:1.2em 0 1.8em 0; }
+			.sub-item { background:#ffffff; border:1px solid var(--brand-border); border-radius:10px; padding:1.2em; }
+			.sub-item h4 { color:var(--brand-navy); margin:0 0 0.45em 0; font-size:0.98em; display:flex; align-items:center; gap:8px; }
+			.sub-item h4 .fa { color:var(--brand-gold); }
+			.sub-item p { font-size:0.86em; color:var(--text-muted); margin:0; line-height:1.5; }
+			.sub-item img { display:block; margin-top:0.8em; max-width:100%; height:auto; }
+
+			/* Tabs + panels */
+			.pillar-grid { display:grid; gap:14px; margin:1.2em 0 1.2em 0; }
+			.pillar-grid.cols-2 { grid-template-columns:repeat(2, 1fr); }
+			.pillar-grid.cols-4 { grid-template-columns:repeat(4, 1fr); }
+			.pillar-card { background:#ffffff; border:2px solid var(--brand-border); border-radius:12px; padding:1.2em 1em; cursor:pointer; transition:background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; -webkit-tap-highlight-color:transparent; touch-action:manipulation; display:flex; flex-direction:column; text-align:left; }
+			@media (hover:hover) {
+				.pillar-card:hover { border-color:var(--brand-gold); transform:translateY(-2px); box-shadow:0 8px 20px rgba(4,44,98,0.08); }
+				.pillar-card:hover h3, .pillar-card:hover .pillar-icon { color:var(--brand-gold); }
+				.pillar-card.active:hover { border-color:var(--brand-gold); }
+				.pillar-card.active:hover h3, .pillar-card.active:hover .pillar-icon { color:var(--brand-gold-bright); }
+			}
+			.pillar-card.active { background:var(--brand-navy); border-color:var(--brand-navy); color:#ffffff; box-shadow:0 10px 25px rgba(4,44,98,0.18); }
+			.pillar-icon { font-size:1.6em; color:var(--brand-navy); margin-bottom:0.45em; transition:color 0.2s ease; }
+			.pillar-card.active .pillar-icon { color:#ffffff; }
+			.pillar-card h3 { font-size:1.05em; margin:0 0 0.25em 0; color:var(--text-dark); font-weight:700; transition:color 0.2s ease; }
+			.pillar-card.active h3 { color:#ffffff; }
+			.pillar-card span.subtitle { display:block; font-size:0.82em; color:var(--text-muted); line-height:1.35; }
+			.pillar-card.active span.subtitle { color:rgba(255,255,255,0.82); }
+			.showcase-panel { background:var(--brand-surface); border:1px solid var(--brand-border); border-radius:14px; padding:2em; scroll-margin-top:1rem; }
+			.tab-panel[hidden] { display:none; }
+			.panel-header { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1em; border-bottom:1px solid var(--brand-border); padding-bottom:1.2em; margin-bottom:1.5em; }
+			.panel-header h2 { margin:0 0 0.25em 0; color:var(--brand-navy); font-size:1.5em; }
+			.panel-header p { margin:0; color:var(--text-muted); max-width:600px; }
+			.panel-cta-group { display:flex; gap:10px; flex-wrap:wrap; }
+			.block-head { margin:2em 0 0.9em 0; }
+			.block-head h2 { margin:0 0 0.2em 0; color:var(--brand-navy); font-size:1.5em; }
+			.block-head p { margin:0; color:var(--text-muted); }
+			.gallery { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; }
+			.gallery img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; display:block; }
+			.single-img { display:block; max-width:420px; width:100%; height:auto; border-radius:10px; }
+
+			/* Info boxes, tables, callouts */
+			.info-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin:1.2em 0; }
+			.info-card { background:#ffffff; border:1px solid var(--brand-border); border-radius:10px; padding:1.1em 1.2em; }
+			.info-card h4 { margin:0 0 0.5em 0; color:var(--brand-navy); font-size:0.98em; }
+			.info-card h4 small { display:block; font-weight:400; color:var(--text-muted); font-size:0.8em; }
+			.info-card ul { list-style:none; margin:0; padding:0; }
+			.info-card li { padding:0.35em 0; font-size:0.88em; border-bottom:1px solid var(--brand-border); }
+			.info-card li:last-child { border-bottom:0; }
+			.info-card li strong { color:var(--brand-navy); }
+			.price-wrap { overflow-x:auto; margin:0 0 1em 0; }
+			.price-table { width:100%; border-collapse:collapse; background:#ffffff; border:1px solid var(--brand-border); font-size:0.88em; margin:0; }
+			.price-table th, .price-table td { padding:0.65em 0.8em; text-align:center; border:0; border-bottom:1px solid var(--brand-border); }
+			.price-table th { background:var(--brand-navy); color:#ffffff; font-weight:700; white-space:nowrap; }
+			.price-table td:nth-child(2) { text-align:left; min-width:190px; }
+			.price-table tbody tr:nth-child(odd) { background:#ffffff; }
+			.price-table tbody tr:nth-child(even) { background:var(--brand-surface); }
+			.price-table tr:last-child td { border-bottom:0; }
+			.note { font-size:0.88em; color:var(--text-muted); margin:0 0 1em 0; }
+			.callout { display:flex; gap:12px; align-items:flex-start; padding:1em 1.2em; border-radius:10px; background:#fff8e6; border:1px solid #f0d98a; margin:1em 0; font-size:0.9em; color:var(--text-dark); }
+			.callout .fa { color:var(--brand-gold); margin-top:3px; font-size:1.2em; }
+			.callout p { margin:0; }
+
+			/* Contact form */
+			.cf-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem 1.25rem; }
+			.cf-full { grid-column:1 / -1; }
+			.cf label.cf-label { display:block; margin:0 0 0.35rem 0; font-weight:600; font-size:0.95rem; color:var(--text-dark); }
+			.cf input[type=text], .cf input[type=email], .cf input[type=tel], .cf input[type=datetime-local], .cf textarea, .cf select { width:100%; height:auto; min-height:3rem; font-size:16px; background:#ffffff; }
+			.cf textarea { min-height:8rem; }
+			.cf input:focus, .cf textarea:focus, .cf select:focus { border-color:var(--brand-navy); box-shadow:0 0 0 2px rgba(4,44,98,0.12); }
+			.cf input:user-invalid, .cf textarea:user-invalid, .cf select:user-invalid { border-color:var(--error); box-shadow:0 0 0 2px #fbe9e7; }
+			.cf-error { display:none; margin:0 0 1rem 0; padding:0.75rem 1rem; border-radius:6px; background:#fbe9e7; color:var(--error); }
+			.cf-submit { display:inline-flex; align-items:center; justify-content:center; gap:0.6em; min-width:14em; height:3.2em; padding:0 2em; background:var(--brand-navy) !important; color:#ffffff !important; font-size:0.95em; font-weight:700; letter-spacing:normal; text-transform:none; border-radius:8px; box-shadow:none !important; cursor:pointer; transition:background-color 0.2s ease, color 0.2s ease; }
+			.cf-submit:hover { background:var(--brand-navy-light) !important; color:var(--brand-gold-bright) !important; }
+			.cf-submit[disabled] { opacity:0.65; cursor:wait; }
+			.cf-submit .snd { display:none; }
+			.cf-submit.sending .snd { display:inline; }
+			.cf-submit.sending .lbl { display:none; }
+
+			@media screen and (max-width:980px) { .pillar-grid.cols-4 { grid-template-columns:repeat(2, 1fr); } }
+			@media screen and (max-width:640px) { .cf-grid { grid-template-columns:1fr; } .cf-submit { width:100%; } }
+			@media screen and (max-width:540px) { .pillar-grid.cols-4 { grid-template-columns:1fr; } .showcase-panel { padding:1.3em; } }
+		</style>
+	</head>
+	<body>
+
+		<!-- Wrapper -->
+		<div id="wrapper">
+
+			<!-- Main -->
+			<div id="main">
+				<div class="inner">
+
+					<!-- Header -->
+					<header id="header">
+						<a href="index.html" class="logo"><strong>Emprise</strong> Serviços</a>
+						<ul class="icons">
+							<li>
+								<div class="lang-switcher" role="group" aria-label="Language Selector">
+									<button type="button" class="lang-btn active" data-lang="pt" onclick="setLanguage('pt')">PT</button>
+									<button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+								</div>
+							</li>
+							<li><a href="https://www.facebook.com/EmpriseServicos/" class="icon fa-facebook" target="_blank" rel="noopener"><span class="label">Facebook</span></a></li>
+						</ul>
+					</header>
+
+					<section class="compact-hero">
+						<h1><span class="pt">Rent a Car Madeira</span><span class="en">Rent a Car Madeira</span></h1>
+						<p><span class="pt">Entrega em qualquer ponto da Calheta, Funchal ou no Aeroporto.</span><span class="en">Delivery anywhere in Calheta, Funchal or at the Airport.</span></p>
+					</section>
+
+					<div class="pillar-grid cols-2" role="tablist">
+						<div class="pillar-card active" role="tab" tabindex="0" aria-selected="true" data-tab="cars" onclick="selectTab('cars')">
+							<div>
+								<div class="pillar-icon"><i class="fa fa-car"></i></div>
+								<h3><span class="pt">Carros</span><span class="en">Cars</span></h3>
+							</div>
+							<span class="subtitle"><span class="pt">Grupos A a J</span><span class="en">Groups A to J</span></span>
+						</div>
+						<div class="pillar-card" role="tab" tabindex="0" aria-selected="false" data-tab="motos" onclick="selectTab('motos')">
+							<div>
+								<div class="pillar-icon"><i class="fa fa-motorcycle"></i></div>
+								<h3><span class="pt">Motas</span><span class="en">Motorcycles</span></h3>
+							</div>
+							<span class="subtitle"><span class="pt">125cc a +500cc</span><span class="en">125cc to +500cc</span></span>
+						</div>
+					</div>
+
+					<div class="showcase-panel tab-panel" data-panel="cars" role="tabpanel">
+						<div class="panel-header"><div><h2><span class="pt">Carros</span><span class="en">Cars</span></h2><p><span class="pt">Preços por dia, consoante a duração do aluguer.</span><span class="en">Prices per day, depending on the rental duration.</span></p></div></div>
+						<div class="price-wrap"><table class="price-table"><thead><tr><th><span class="pt">Grupo</span><span class="en">Group</span></th><th><span class="pt">Veículo</span><span class="en">Vehicle</span></th><th><span class="pt">1-2 Dias</span><span class="en">1-2 Days</span></th><th><span class="pt">3-6 Dias</span><span class="en">3-6 Days</span></th><th><span class="pt">7-14 Dias</span><span class="en">7-14 Days</span></th><th><span class="pt">15+ Dias</span><span class="en">15+ Days</span></th></tr></thead><tbody><tr><td><span class="pt">A</span><span class="en">A</span></td><td><span class="pt">VW UP | Fiat Panda</span><span class="en">VW UP | Fiat Panda</span></td><td>52€</td><td>50€</td><td>46€</td><td>42€</td></tr><tr><td><span class="pt">B</span><span class="en">B</span></td><td><span class="pt">Seat Ibiza | Peugeot 208 | Ford Fiesta | SmartforTwo</span><span class="en">Seat Ibiza | Peugeot 208 | Ford Fiesta | SmartforTwo</span></td><td>55€</td><td>52€</td><td>49€</td><td>47€</td></tr><tr><td><span class="pt">C</span><span class="en">C</span></td><td><span class="pt">Renault Clio A/C | VW Polo A/C | Seat Ibiza A/C</span><span class="en">Renault Clio A/C | VW Polo A/C | Seat Ibiza A/C</span></td><td>58€</td><td>55€</td><td>51€</td><td>49€</td></tr><tr><td><span class="pt">C1 Automático</span><span class="en">C1 Automatic</span></td><td><span class="pt">Renault Clio A/C | Citroen C3 A/C</span><span class="en">Renault Clio A/C | Citroen C3 A/C</span></td><td>64€</td><td>61€</td><td>58€</td><td>55€</td></tr><tr><td><span class="pt">D</span><span class="en">D</span></td><td><span class="pt">Renault Clio A/C Diesel | Seat Ibiza A/C Diesel</span><span class="en">Renault Clio A/C Diesel | Seat Ibiza A/C Diesel</span></td><td>67€</td><td>62€</td><td>58€</td><td>55€</td></tr><tr><td><span class="pt">E</span><span class="en">E</span></td><td><span class="pt">Renault Megane ST A/C Diesel | Renault Captur A/C Diesel</span><span class="en">Renault Megane ST A/C Diesel | Renault Captur A/C Diesel</span></td><td>72€</td><td>69€</td><td>62€</td><td>58€</td></tr><tr><td><span class="pt">E1 Automático</span><span class="en">E1 Automatic</span></td><td><span class="pt">Renault Captur Diesel | Renault Megane Diesel</span><span class="en">Renault Captur Diesel | Renault Megane Diesel</span></td><td>78€</td><td>75€</td><td>72€</td><td>69€</td></tr><tr><td><span class="pt">F</span><span class="en">F</span></td><td><span class="pt">Renault Traffic (9 lugares) | Fiat Talento (9 lugares)</span><span class="en">Renault Traffic (9 Seater) | Fiat Talento (9 Seater)</span></td><td>108€</td><td>103€</td><td>98€</td><td>93€</td></tr><tr><td><span class="pt">F1</span><span class="en">F1</span></td><td><span class="pt">Dacia Jogger (7 lugares)</span><span class="en">Dacia Jogger (7 Seater)</span></td><td>98€</td><td>93€</td><td>88€</td><td>83€</td></tr><tr><td><span class="pt">I</span><span class="en">I</span></td><td><span class="pt">BMW Serie 3 Diesel | Mercedes-Benz A Diesel</span><span class="en">BMW Serie 3 Diesel | Mercedes-Benz A Diesel</span></td><td>161€</td><td>158€</td><td>140€</td><td>137€</td></tr><tr><td><span class="pt">J</span><span class="en">J</span></td><td><span class="pt">BMW Serie 5 Diesel</span><span class="en">BMW Serie 5 Diesel</span></td><td>233€</td><td>213€</td><td>202€</td><td>198€</td></tr></tbody></table></div>
+						<p class="note"><b><span class="pt">Nota:</span><span class="en">Note:</span></b> <span class="pt">Os preços indicados são por dia. Os veículos apresentados são apenas de referência e podem ser substituídos por outro semelhante.</span><span class="en">The prices shown are rates per day. The vehicles presented are only for reference and can be substituted with another similar vehicle.</span><br><b><span class="pt">Política de combustível:</span><span class="en">Fuel Policy:</span></b> <span class="pt">Cheio-Cheio</span><span class="en">Full-Full</span></p>
+						<div class="info-grid"><div class="info-card"><h4><span class="pt">Extras</span><span class="en">Extras</span></h4><ul><li><span class="pt">Seguro contra todos os riscos - <strong>10€/dia</strong></span><span class="en">Fully Comprehensive Insurance - <strong>10€/Day</strong></span></li><li><span class="pt">Condutor adicional</span><span class="en">Additional Driver</span> - <strong>12€</strong></li><li><span class="pt">Cadeirinhas de bebé - <strong>5€/dia</strong></span><span class="en">Baby Seats - <strong>5€/Day</strong></span></li><li><span class="pt">Entrega no aeroporto</span><span class="en">Airport Delivery</span> - <strong>20€</strong></li><li><span class="pt">Devolução no aeroporto</span><span class="en">Airport Return</span> - <strong>20€</strong></li><li><span class="pt">GPS - <strong>5€/dia</strong></span><span class="en">GPS - <strong>5€/Day</strong></span></li></ul></div><div class="info-card"><h4><span class="pt">Cauções</span><span class="en">Security Deposits</span><small><span class="pt">(não exigidas com seguro contra todos os riscos)</span><span class="en">(not required with a Fully Comprehensive Insurance)</span></small></h4><ul><li><span class="pt">Grupos A e B</span><span class="en">Group A and B</span> - <strong>500€</strong></li><li><span class="pt">Grupos C e D</span><span class="en">Group C and D</span> - <strong>600€</strong></li><li><span class="pt">Restantes grupos</span><span class="en">Remaining Groups</span> - <strong>750€</strong></li></ul></div><div class="info-card"><h4><span class="pt">Todos os alugueres incluem</span><span class="en">All car rentals include</span></h4><ul><li><span class="pt">IVA</span><span class="en">IVA/VAT</span></li><li><span class="pt">Seguro de responsabilidade civil a terceiros</span><span class="en">Third Party Insurance</span></li><li><span class="pt">Quilómetros ilimitados</span><span class="en">Unlimited KM’s</span></li></ul></div></div>
+						<p><a href="#request-form" class="button btn-navy"><span class="pt">Reservar aqui!</span><span class="en">Book here!</span></a></p>
+					</div>
+					<div class="showcase-panel tab-panel" data-panel="motos" role="tabpanel" hidden>
+						<div class="panel-header"><div><h2><span class="pt">Motas</span><span class="en">Motorcycles</span></h2><p><span class="pt">Preços por dia, consoante a duração do aluguer.</span><span class="en">Prices per day, depending on the rental duration.</span></p></div></div>
+						<div class="price-wrap"><table class="price-table"><thead><tr><th><span class="pt">Grupo</span><span class="en">Group</span></th><th><span class="pt">Veículo</span><span class="en">Vehicle</span></th><th><span class="pt">1-2 Dias</span><span class="en">1-2 Days</span></th><th><span class="pt">3-6 Dias</span><span class="en">3-6 Days</span></th><th><span class="pt">7+ Dias</span><span class="en">7+ Days</span></th></tr></thead><tbody><tr><td><span class="pt">A</span><span class="en">A</span></td><td><span class="pt">125cc</span><span class="en">125cc</span></td><td>29€</td><td>26€</td><td>23€</td></tr><tr><td><span class="pt">B</span><span class="en">B</span></td><td><span class="pt">250cc</span><span class="en">250cc</span></td><td>39€</td><td>37€</td><td>35€</td></tr><tr><td><span class="pt">C</span><span class="en">C</span></td><td><span class="pt">+500cc</span><span class="en">+500cc</span></td><td>49€</td><td>47€</td><td>45€</td></tr></tbody></table></div>
+						<p class="note"><b><span class="pt">Nota:</span><span class="en">Note:</span></b> <span class="pt">Os preços indicados são por dia.</span><span class="en">The prices shown are rates per day.</span><br><b><span class="pt">Política de combustível:</span><span class="en">Fuel Policy:</span></b> <span class="pt">Cheio-Cheio</span><span class="en">Full-Full</span></p>
+						<div class="callout"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i><p><strong><span class="pt">O seguro para motas é obrigatório e custa 10€/dia adicionais!</span><span class="en">Insurance for motorcycles is mandatory and the cost is 10€/day extra!</span></strong></p></div>
+						<div class="info-grid"><div class="info-card"><h4><span class="pt">Extras</span><span class="en">Extras</span></h4><ul><li><span class="pt">Condutor adicional</span><span class="en">Additional Driver</span> - <strong>12€</strong></li><li><span class="pt">Entrega no aeroporto</span><span class="en">Airport Delivery</span> - <strong>20€</strong></li><li><span class="pt">Devolução no aeroporto</span><span class="en">Airport Return</span> - <strong>20€</strong></li></ul></div><div class="info-card"><h4><span class="pt">Todos os alugueres de motas incluem</span><span class="en">All motorcycle rentals include</span></h4><ul><li><span class="pt">IVA</span><span class="en">IVA/VAT</span></li><li><span class="pt">Quilómetros ilimitados</span><span class="en">Unlimited KM’s</span></li></ul></div></div>
+						<p><a href="#request-form" class="button btn-navy"><span class="pt">Reservar aqui!</span><span class="en">Book here!</span></a></p>
+					</div>
+
+					<div class="callout"><i class="fa fa-calendar-check-o" aria-hidden="true"></i><p><strong><span class="pt">Trabalhamos por reserva; não existe aluguer ao balcão.</span><span class="en">We operate by reservations and walk-in rental services are not available.</span></strong><br><span class="pt">É necessária uma reserva mínima de dois dias.</span><span class="en">A minimum reservation of two days is required.</span></p></div>
+					<div class="callout"><i class="fa fa-info-circle" aria-hidden="true"></i><p><strong><span class="pt">Aviso: a partir de 1 de junho de 2026, todos os alugueres têm uma taxa turística de 2€/dia, até 10 dias, imposta pelo governo.</span><span class="en">Notice: as of the 1st of June 2026, all rentals have a tourist tax imposed by the government of 2€/day up to 10 days.</span></strong><br><small>Decreto Legislativo Regional n.º 7/2025/M, de 4 de dezembro</small></p></div>
+
+					<div class="block-head">
+						<h2><span class="pt">O que nos distingue de mais uma empresa de aluguer?</span><span class="en">What makes us different from yet another rental car company?</span></h2>
+					</div>
+					<div class="sub-grid" style="margin-top:0"><div class="sub-item"><h4><i class="fa fa-hand-peace-o" aria-hidden="true"></i> <span class="pt">Flexibilidade</span><span class="en">Flexibility</span></h4><p><span class="pt">Somos flexíveis e consideramos sempre o melhor interesse do cliente.</span><span class="en">We are flexible and always take the customer’s best interest into account.</span></p></div><div class="sub-item"><h4><i class="fa fa-ban" aria-hidden="true"></i> <span class="pt">Sem taxas de cancelamento</span><span class="en">No cancellation fees</span></h4><p><span class="pt">Pode cancelar sem qualquer custo.</span><span class="en">You can cancel at no cost.</span></p></div><div class="sub-item"><h4><i class="fa fa-credit-card" aria-hidden="true"></i> <span class="pt">Sem cartão de crédito</span><span class="en">No credit card required</span></h4><p><span class="pt">O pagamento é feito apenas na entrega, em dinheiro ou cartão. Revolut ou PayPal também disponíveis se a entrega for nos nossos escritórios dos Prazeres ou do Arco da Calheta.</span><span class="en">Payment is only done on delivery with cash or card. Revolut or PayPal is also available if the delivery is at our offices in Prazeres or Arco da Calheta.</span></p></div><div class="sub-item"><h4><i class="fa fa-id-card-o" aria-hidden="true"></i> <span class="pt">Sem idade mínima</span><span class="en">No minimum age</span></h4><p><span class="pt">Desde que tenha carta de condução, pode alugar connosco: sem idade mínima e sem taxas adicionais.</span><span class="en">As long as you have a driver’s license, you can rent with us, no minimum age required and no added fees.</span></p></div><div class="sub-item"><h4><i class="fa fa-smile-o" aria-hidden="true"></i> <span class="pt">Empresa local</span><span class="en">Local business</span></h4><p><span class="pt">Apoie uma pequena empresa local, num oceano de grandes empresas de aluguer.</span><span class="en">Support a small local business in an ocean of big rental whales.</span></p></div></div>
+
+					<!-- Request form -->
+					<div class="showcase-panel cf" id="request-form">
+						<div class="panel-header">
+							<div>
+								<h2><span class="pt">Reserve ou contacte-nos</span><span class="en">Contact us or request a reservation</span></h2>
+								<p><span class="pt">Email: empriseservicos@gmail.com · Tel.: +351 968 377 262</span><span class="en">Email: empriseservicos@gmail.com · Phone: +351 968 377 262</span></p>
+							</div>
+						</div>
+
+						<form id="contactForm" onsubmit="postContactToGoogle(event)" autocomplete="on">
+							<div class="cf-grid">
+								<div class="cf-full"><label class="cf-label" for="Nome"><span class="pt">Nome</span><span class="en">Name</span></label><input type="text" id="Nome" maxlength="100" autocomplete="name" required /></div>
+								<div><label class="cf-label" for="Email"><span class="pt">Email</span><span class="en">Email</span></label><input type="email" id="Email" maxlength="100" autocomplete="email" inputmode="email" required /></div>
+								<div><label class="cf-label" for="Telefone"><span class="pt">Contacto</span><span class="en">Contact</span></label><input type="tel" id="Telefone" maxlength="100" autocomplete="tel" inputmode="tel" placeholder="Indicativo do país e número de telefone" data-ph-pt="Indicativo do país e número de telefone" data-ph-en="Country code and phone number" required /></div>
+								<div class="cf-full"><label class="cf-label" for="Group"><span class="pt">Grupo de veículo preferido</span><span class="en">Preferred Vehicle Group</span></label><select id="Group" required><option value="" disabled selected data-pt="Selecione um grupo" data-en="Select a group">Selecione um grupo</option><option value="A" data-pt="A" data-en="A">A</option><option value="B" data-pt="B" data-en="B">B</option><option value="C" data-pt="C" data-en="C">C</option><option value="C1 Automatic" data-pt="C1 Automático" data-en="C1 Automatic">C1 Automático</option><option value="D" data-pt="D" data-en="D">D</option><option value="E" data-pt="E" data-en="E">E</option><option value="E1" data-pt="E1 Automático" data-en="E1 Automatic">E1 Automático</option><option value="F" data-pt="F" data-en="F">F</option><option value="F1" data-pt="F1" data-en="F1">F1</option><option value="I" data-pt="I" data-en="I">I</option><option value="J" data-pt="J" data-en="J">J</option><option value="125CC" data-pt="125CC" data-en="125CC">125CC</option><option value="250CC" data-pt="250CC" data-en="250CC">250CC</option><option value="+500CC" data-pt="+500CC" data-en="+500CC">+500CC</option></select></div>
+								<div><label class="cf-label" for="DeliveryDate"><span class="pt">Data e hora de entrega</span><span class="en">Delivery Date and Time</span></label><input type="datetime-local" id="DeliveryDate" required /></div>
+								<div><label class="cf-label" for="DeliveryLocal"><span class="pt">Local de entrega preferido</span><span class="en">Preferred Delivery Location</span></label><input type="text" id="DeliveryLocal" maxlength="100" placeholder="Aeroporto (indique o nº do voo) | Hotel | Escritório" data-ph-pt="Aeroporto (indique o nº do voo) | Hotel | Escritório" data-ph-en="Airport (must include flight number) | Hotel | Office Location" required /></div>
+								<div><label class="cf-label" for="ReturnDate"><span class="pt">Data e hora de devolução</span><span class="en">Return Date and Time</span></label><input type="datetime-local" id="ReturnDate" required /></div>
+								<div><label class="cf-label" for="ReturnLocal"><span class="pt">Local de devolução preferido</span><span class="en">Preferred Return Location</span></label><input type="text" id="ReturnLocal" maxlength="100" placeholder="Aeroporto | Hotel | Escritório" data-ph-pt="Aeroporto | Hotel | Escritório" data-ph-en="Airport | Hotel | Office Location" required /></div>
+								<div class="cf-full"><label class="cf-label" for="ExtraInfo"><span class="pt">Informação adicional</span><span class="en">Additional Information</span></label><input type="text" id="ExtraInfo" maxlength="100" placeholder="Peça aqui informação adicional, como extras" data-ph-pt="Peça aqui informação adicional, como extras" data-ph-en="Request additional information here such as extras" required /></div>
+								<div class="cf-full">
+									<input type="checkbox" id="Consentimento" required />
+									<label for="Consentimento"><span class="pt">Aceito o tratamento dos meus dados pessoais para efeitos de resposta ao meu pedido</span><span class="en">I agree to the processing of my personal data in order to answer my request</span></label>
+								</div>
+								<div class="cf-full">
+									<div class="cf-error" id="cfError" role="alert"><span class="pt">Não foi possível enviar o pedido. Tente novamente ou contacte-nos por telefone.</span><span class="en">We could not send your request. Please try again or call us.</span></div>
+									<button type="submit" id="cfSubmit" class="cf-submit"><i class="fa fa-paper-plane" aria-hidden="true"></i><span class="lbl"><span class="pt">Enviar pedido</span><span class="en">Send request</span></span><span class="snd"><span class="pt">A enviar...</span><span class="en">Sending...</span></span></button>
+								</div>
+							</div>
+						</form>
+					</div>
+
+					<section>
+								<p style="font-size: 12px;">
+									EN | By submitting any form, you agree that your personal data will be used to process your request in accordance with General Data Protection Regulation (GDPR).
+									We will not share your data with third parties except where required to fulfill your request.
+								</p>
+								<p style="font-size: 12px;">
+									PT | Ao submeter qualquer formulário, concorda que os seus dados pessoais serão utilizados para processar o seu pedido em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD).
+									Não partilharemos os seus dados com terceiros, exceto quando necessário para cumprir o seu pedido.
+								</p>
+							</section>
+
+				</div>
+			</div>
+
+			<!-- Sidebar (Kept Exactly As Provided) -->
+			<div id="sidebar">
+				<div class="inner">
+
+					<!-- Menu -->
+					<nav id="menu">
+						<header class="major">
+							<img src="images/logo.png" height="80" width="80" alt="Emprise Serviços Logo" /><br>
+							<h2>Serviços | Services</h2>
+						</header>
+						<ul>
+							<li><a href="index.html"><i class="fa fa-chevron-circle-left fa-2x" aria-hidden="true" style="color:#042c62"></i></a></li>
+							<li><a href="Seguros.html">Seguros | Insurance</a></li>
+							<li><a href="AlojamentoLocal.html">Alojamento Local | Vacation Homes</a></li>
+							<li><a href="AlojamentoGestao.html">Gestão de Alojamentos | Property Management</a></li>
+							<li><a href="Taxi.html">Taxi Service</a></li>
+							<li><a href="RentaCar.html">Rent a Car</a></li>
+							<li><a href="Contactos.html">Contactos</a></li>
+						</ul>
+					</nav>
+					<section>
+						<header class="major">
+							<h2>Contactos | Contacts</h2>
+						</header>
+						<ul class="contact">
+							<li class="fa-envelope-o"><a href="mailto:empriseservicos@gmail.com">empriseservicos@gmail.com</a></li>
+							<li class="fa-phone">(+351) 291 100 095 | (+351) 291 606 115</li>
+							<li class="fa-phone">(+351) 968 377 262</li>
+							<li class="fa-home">
+								Caminho do Lombo da Rocha Nº133A<br />
+								9370-612<br />
+								Prazeres<br />
+							</li>
+							<li class="fa-home">
+								Rua Padre José Eduardo Faria Nº30<br />
+								9370-050<br />
+								Arco da Calheta<br />
+							</li>
+						</ul>
+					</section>
+
+					<footer id="footer">
+						<p class="copyright">Design by <a href="https://html5up.net">HTML5 UP</a></p>
+					</footer>
+
+				</div>
+			</div>
+			<!-- Sidebar -->
+
+		</div>
+
+		<!-- Scripts -->
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/skel.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
+		<script src="assets/js/main.js"></script>
+
+		<script>
+			// Language switch (PT / EN), remembered between visits
+			function applyLang(l, save) {
+				document.documentElement.lang = l;
+				if (save) { try { localStorage.setItem('lang', l); } catch (e) {} }
+				document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === l); });
+				document.querySelectorAll('[data-pt]').forEach(function (el) { el.textContent = el.getAttribute('data-' + l); });
+				document.querySelectorAll('[data-ph-pt]').forEach(function (el) { el.placeholder = el.getAttribute('data-ph-' + l); });
+			}
+			function setLanguage(l) { applyLang(l, true); }
+			applyLang(document.documentElement.lang === 'en' ? 'en' : 'pt', false);
+
+			// Tabs: show the chosen panel, fade it in, and scroll to it if it is below the fold
+			function selectTab(key) {
+				document.querySelectorAll('.pillar-card').forEach(function (el) {
+					var on = el.getAttribute('data-tab') === key;
+					el.classList.toggle('active', on);
+					el.setAttribute('aria-selected', on);
+				});
+				var shown = null;
+				document.querySelectorAll('.tab-panel').forEach(function (p) {
+					var on = p.getAttribute('data-panel') === key;
+					p.hidden = !on;
+					if (on) { shown = p; }
+				});
+				var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				if (!reduce && shown.animate) {
+					shown.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'ease' });
+				}
+				var top = shown.getBoundingClientRect().top;
+				if (top > window.innerHeight * 0.6 || top < 0) {
+					shown.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+				}
+			}
+			document.querySelectorAll('.pillar-card').forEach(function (card) {
+				card.addEventListener('keydown', function (e) {
+					if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectTab(card.getAttribute('data-tab')); }
+				});
+			});
+
+			// Request form -> Google Form
+			function postContactToGoogle(event) {
+				event.preventDefault();
+
+				var $btn = $('#cfSubmit');
+				if ($btn.prop('disabled')) { return; }   // blocks double submits
+				$('#cfError').hide();
+				$btn.prop('disabled', true).addClass('sending');
+
+				function v(id) { return $.trim($('#' + id).val()); }
+
+				var data = {
+					"entry.259016074": v('Nome'),
+					"entry.1029668925": v('Email'),
+					"entry.590983158": v('Telefone'),
+					"entry.1908237199": v('Group'),
+					"entry.493437020": v('DeliveryDate'),
+					"entry.993757913": v('DeliveryLocal'),
+					"entry.173438298": v('ReturnDate'),
+					"entry.458079173": v('ReturnLocal'),
+					"entry.301512744": v('ExtraInfo')
+				};
+
+				function done() { window.location.replace("FormSent.html"); }
+
+				$.ajax({
+					url: "https://docs.google.com/forms/u/0/d/e/1FAIpQLSf6lEduCx0J49OBMfcI8vMwY2RtN-Zcxor_HW3wuivJGwguRw/formResponse",
+					data: data,
+					type: "POST",
+					dataType: "xml",
+					timeout: 15000,
+					statusCode: { 0: done, 200: done },
+					error: function (xhr) {
+						// Status 0 (blocked cross-origin reply) is handled above and counts as sent.
+						// Anything else, such as a timeout, means the user can retry.
+						if (xhr.status !== 0 && xhr.status !== 200) {
+							$('#cfError').show();
+							$btn.prop('disabled', false).removeClass('sending');
+						}
+					}
+				});
+			}
+
+		</script>
+
+	</body>
+</html>
