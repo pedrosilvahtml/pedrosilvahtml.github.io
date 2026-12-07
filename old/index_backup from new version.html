@@ -1,0 +1,759 @@
+<!DOCTYPE HTML>
+<html lang="pt">
+	<head>
+		<title>Emprise Serviços - Homepage</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<!--[if lte IE 8]><script src="assets/js/ie/html5shiv.js"></script><![endif]-->
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<!--[if lte IE 9]><link rel="stylesheet" href="assets/css/ie9.css" /><![endif]-->
+		<!--[if lte IE 8]><link rel="stylesheet" href="assets/js/ie/ie8.css" /><![endif]-->
+		<link rel="icon" type="image/png" href="images/favicon.png" />
+		<meta name="google-site-verification" content="6R5rEACkKUaOSy8JZ1GgA7A_Bivasb-mHLufBgo-oUY" />
+		<meta name="google-site-verification" content="kAG6LxuyCRPz3rINiFFn6usDGi7AWH_ISQ2BmMbqKA4" />
+		<meta name="description" content="Somos uma Empresa de Prestação de Serviços, Realizamos a Mediação de Seguros, Gestão de Imóveis e AL, Rent a Car e Táxi na Madeira." />
+		<link rel="image_src" href="images/logo.png" />
+
+		<!-- Google Analytics -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-4ZV1L8R3JR"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'G-4ZV1L8R3JR');
+		</script>
+
+		<!-- Scoped Modern Hub Styles (Does not affect #sidebar) -->
+		<style>
+			:root {
+				--brand-navy: #042c62;
+				--brand-navy-light: #0a428c;
+				--brand-gold: #c59b27;
+				--brand-gold-bright: #e0b63e;
+				--brand-surface: #f8fafc;
+				--brand-border: #e2e8f0;
+				--text-dark: #1e293b;
+				--text-muted: #64748b;
+			}
+
+			/* Language Switcher */
+			.lang-switcher {
+				display: inline-flex;
+				background: var(--brand-surface);
+				border: 1px solid var(--brand-border);
+				border-radius: 20px;
+				padding: 3px;
+				margin-right: 12px;
+				vertical-align: middle;
+			}
+			.lang-btn {
+				border: none !important;
+				background: transparent !important;
+				box-shadow: none !important;
+				padding: 4px 12px !important;
+				height: auto !important;
+				line-height: 1.4 !important;
+				font-size: 0.75em !important;
+				font-weight: 700 !important;
+				border-radius: 16px !important;
+				color: var(--text-muted) !important;
+				cursor: pointer;
+				transition: all 0.2s ease;
+			}
+			.lang-btn:hover {
+				color: var(--brand-gold) !important;
+			}
+			.lang-btn.active {
+				background: var(--brand-navy) !important;
+				color: #ffffff !important;
+			}
+			.lang-btn.active:hover {
+				color: var(--brand-gold-bright) !important;
+			}
+
+			/* Compact Hero */
+			.compact-hero {
+				padding: 1.8em 0 1.2em 0 !important;
+				border-bottom: none !important;
+			}
+			.compact-hero h1 {
+				font-size: 2.1em;
+				color: var(--brand-navy);
+				margin-bottom: 0.25em;
+				line-height: 1.2;
+			}
+			.compact-hero p {
+				color: var(--text-muted);
+				font-size: 1.05em;
+				margin-bottom: 0;
+				max-width: 680px;
+			}
+
+			/* 4-Pillar Selector Grid (Ordered: 1. Insurance, 2. Housing, 3. Taxi, 4. Rent a Car) */
+			.pillar-grid {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 14px;
+				margin: 1.2em 0 1.8em 0;
+			}
+			.pillar-card {
+				background: #ffffff;
+				border: 2px solid var(--brand-border);
+				border-radius: 12px;
+				padding: 1.2em 1em;
+				cursor: pointer;
+				transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+				-webkit-tap-highlight-color: transparent;
+				touch-action: manipulation;
+				position: relative;
+				display: flex;
+				flex-direction: column;
+				justify-content: flex-start;
+				text-align: left;
+			}
+			@media (hover: hover) {
+			.pillar-card:hover {
+				border-color: var(--brand-gold);
+				transform: translateY(-2px);
+				box-shadow: 0 8px 20px rgba(4, 44, 98, 0.08);
+			}
+			.pillar-card:hover h3,
+			.pillar-card:hover .pillar-icon {
+				color: var(--brand-gold);
+			}
+			}
+			.pillar-card.active {
+				background: var(--brand-navy);
+				border-color: var(--brand-navy);
+				color: #ffffff;
+				box-shadow: 0 10px 25px rgba(4, 44, 98, 0.18);
+			}
+			@media (hover: hover) {
+			.pillar-card.active:hover {
+				border-color: var(--brand-gold);
+			}
+			.pillar-card.active:hover h3,
+			.pillar-card.active:hover .pillar-icon {
+				color: var(--brand-gold-bright);
+			}
+			}
+			.pillar-badge {
+				display: inline-block;
+				font-size: 0.7em;
+				font-weight: 700;
+				text-transform: uppercase;
+				letter-spacing: 0.06em;
+				padding: 2px 8px;
+				border-radius: 6px;
+				background: rgba(4, 44, 98, 0.08);
+				color: var(--brand-navy);
+				margin-bottom: 0.8em;
+				width: fit-content;
+			}
+			.pillar-card.active .pillar-badge {
+				background: rgba(255, 255, 255, 0.18);
+				color: #ffffff;
+			}
+			.pillar-icon {
+				font-size: 1.6em;
+				color: var(--brand-navy);
+				margin-bottom: 0.45em;
+				transition: color 0.2s ease;
+			}
+			.pillar-card.active .pillar-icon {
+				color: #ffffff;
+			}
+			.pillar-card h3 {
+				font-size: 1.05em;
+				margin: 0 0 0.25em 0;
+				color: var(--text-dark);
+				font-weight: 700;
+				transition: color 0.2s ease;
+			}
+			.pillar-card.active h3 {
+				color: #ffffff;
+			}
+			.pillar-card span.subtitle {
+				display: block;
+				margin-top: 0.1em;
+				font-size: 0.82em;
+				color: var(--text-muted);
+				line-height: 1.35;
+			}
+			.pillar-card.active span.subtitle {
+				color: rgba(255, 255, 255, 0.82);
+			}
+
+			/* Interactive Showcase Panel */
+			.showcase-panel {
+				background: var(--brand-surface);
+				border: 1px solid var(--brand-border);
+				border-radius: 14px;
+				padding: 2em;
+				scroll-margin-top: 1rem;
+			}
+			@keyframes fadeIn {
+				from { opacity: 0; transform: translateY(6px); }
+				to { opacity: 1; transform: translateY(0); }
+			}
+			.panel-header {
+				display: flex;
+				justify-content: space-between;
+				align-items: flex-start;
+				flex-wrap: wrap;
+				gap: 1em;
+				border-bottom: 1px solid var(--brand-border);
+				padding-bottom: 1.2em;
+				margin-bottom: 1.5em;
+			}
+			.panel-header h2 {
+				margin: 0 0 0.25em 0;
+				color: var(--brand-navy);
+				font-size: 1.5em;
+			}
+			.panel-header p {
+				margin: 0;
+				color: var(--text-muted);
+				max-width: 600px;
+			}
+			.panel-cta-group {
+				display: flex;
+				gap: 10px;
+				flex-wrap: wrap;
+			}
+			.btn-navy,
+			.btn-navy:link,
+			.btn-navy:visited {
+				background-color: var(--brand-navy) !important;
+				color: #ffffff !important;
+				box-shadow: none !important;
+				border-radius: 8px !important;
+				padding: 0 1.4em !important;
+				height: 2.9em !important;
+				line-height: 2.9em !important;
+				font-size: 0.82em !important;
+				transition: background-color 0.2s ease, color 0.2s ease !important;
+			}
+			.btn-navy:hover,
+			.btn-navy:focus,
+			.btn-navy:active {
+				background-color: var(--brand-navy-light) !important;
+				color: var(--brand-gold-bright) !important;
+			}
+
+			.btn-outline,
+			.btn-outline:link,
+			.btn-outline:visited {
+				background-color: #ffffff !important;
+				color: var(--brand-navy) !important;
+				box-shadow: inset 0 0 0 1.5px var(--brand-navy) !important;
+				border-radius: 8px !important;
+				padding: 0 1.4em !important;
+				height: 2.9em !important;
+				line-height: 2.9em !important;
+				font-size: 0.82em !important;
+				transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;
+			}
+			.btn-outline:hover,
+			.btn-outline:focus,
+			.btn-outline:active {
+				background-color: var(--brand-navy) !important;
+				color: var(--brand-gold-bright) !important;
+				box-shadow: inset 0 0 0 1.5px var(--brand-gold) !important;
+			}
+
+			/* Sub-services Grid inside Panel */
+			.sub-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+				gap: 16px;
+			}
+			.sub-item {
+				background: #ffffff;
+				border: 1px solid var(--brand-border);
+				border-radius: 10px;
+				padding: 1.2em;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+			}
+			.sub-item h4 {
+				color: var(--brand-navy);
+				margin: 0 0 0.45em 0;
+				font-size: 0.98em;
+				display: flex;
+				align-items: center;
+				gap: 8px;
+			}
+			.sub-item p {
+				font-size: 0.86em;
+				color: var(--text-muted);
+				margin: 0 0 0.9em 0;
+				line-height: 1.45;
+			}
+			.sub-link,
+			.sub-link:link,
+			.sub-link:visited {
+				font-size: 0.82em;
+				font-weight: 700;
+				color: var(--brand-navy) !important;
+				text-decoration: none;
+				border-bottom: none !important;
+				transition: color 0.2s ease;
+			}
+			.sub-link:hover,
+			.sub-link:focus {
+				color: var(--brand-gold) !important;
+				text-decoration: underline;
+			}
+
+			@media screen and (max-width: 980px) {
+				.pillar-grid {
+					grid-template-columns: repeat(2, 1fr);
+				}
+			}
+			@media screen and (max-width: 540px) {
+				.pillar-grid {
+					grid-template-columns: 1fr;
+				}
+				.showcase-panel {
+					padding: 1.3em;
+				}
+			}
+
+			/* Why us (desktop) */
+			.trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 1.8em 0 0 0; }
+			.trust-item { display: flex; gap: 12px; align-items: flex-start; padding: 1em 1.1em; border: 1px solid var(--brand-border); border-radius: 10px; background: #ffffff; }
+			.trust-item .fa { font-size: 1.4em; color: var(--brand-gold); margin-top: 2px; }
+			.trust-item h4 { margin: 0 0 0.2em 0; font-size: 0.95em; color: var(--brand-navy); }
+			.trust-item p { margin: 0; font-size: 0.82em; color: var(--text-muted); line-height: 1.45; }
+
+			/* Contact banner */
+			.cta-banner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1em; margin: 1.2em 0 0 0; padding: 1.5em 2em; border-radius: 14px; background: linear-gradient(135deg, var(--brand-navy), var(--brand-navy-light)); color: #ffffff; }
+			.cta-banner h3 { margin: 0 0 0.2em 0; color: #ffffff; font-size: 1.25em; }
+			.cta-banner p { margin: 0; color: rgba(255, 255, 255, 0.85); }
+			.cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+			.cta-btn, .cta-btn:link, .cta-btn:visited { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.7em 1.2em; border-radius: 8px; font-weight: 700; font-size: 0.9em; text-decoration: none; border-bottom: 0 !important; }
+			.cta-main, .cta-main:link, .cta-main:visited { background: var(--brand-gold-bright); color: #1e293b !important; }
+			.cta-main:hover { background: #f0c64f; color: #1e293b !important; }
+			.cta-ghost, .cta-ghost:link, .cta-ghost:visited { border: 2px solid rgba(255, 255, 255, 0.6) !important; color: #ffffff !important; }
+			.cta-ghost:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff !important; }
+
+			/* Back to services (mobile) */
+			.back-top, .back-top:link, .back-top:visited { display: none; margin-top: 1.2em; font-size: 0.85em; font-weight: 700; color: var(--brand-navy) !important; border-bottom: 0 !important; }
+			.back-top:hover { color: var(--brand-gold) !important; }
+			@media screen and (max-width: 980px) {
+				.trust-grid { display: none; }
+				.back-top { display: inline-block; }
+				.cta-banner { padding: 1.3em; }
+			}
+			/* Featured card (all insurance): blue box, gold text */
+			.sub-item.sub-item-gold { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1em; background: linear-gradient(135deg, var(--brand-navy), var(--brand-navy-light)); border-color: var(--brand-navy); box-shadow: 0 8px 20px rgba(4, 44, 98, 0.22); }
+			.sub-item-gold h4 { color: var(--brand-gold-bright); font-size: 1.1em; margin-bottom: 0.3em; }
+			.sub-item-gold h4 .fa { color: var(--brand-gold-bright); }
+			.sub-item-gold p { color: #f3dc96; margin: 0; }
+			.sub-item-gold .sub-link, .sub-item-gold .sub-link:link, .sub-item-gold .sub-link:visited { background: var(--brand-gold-bright); color: var(--brand-navy) !important; padding: 0.75em 1.3em; border-radius: 8px; font-size: 0.85em; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; }
+			.sub-item-gold .sub-link:hover, .sub-item-gold .sub-link:focus { background: #f0c64f; color: var(--brand-navy) !important; text-decoration: none; }
+		</style>
+	</head>
+	<body>
+
+		<!-- Wrapper -->
+		<div id="wrapper">
+
+			<!-- Main -->
+			<div id="main">
+				<div class="inner">
+
+					<!-- Header -->
+					<header id="header">
+						<a href="index.html" class="logo"><strong>Emprise</strong> Serviços</a>
+						<ul class="icons">
+							<li>
+								<div class="lang-switcher" role="group" aria-label="Language Selector">
+									<button type="button" class="lang-btn active" data-lang="pt" onclick="setLanguage('pt')">PT</button>
+									<button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+								</div>
+							</li>
+							<li><a href="https://www.facebook.com/EmpriseServicos/" class="icon fa-facebook" target="_blank" rel="noopener"><span class="label">Facebook</span></a></li>
+						</ul>
+					</header>
+
+					<!-- Compact Welcome Banner -->
+					<section class="compact-hero">
+						<h1 data-i18n="hero_title">Soluções integradas na Madeira, num só lugar.</h1>
+						<p data-i18n="hero_subtitle">Selecione um dos nossos serviços abaixo para explorar as nossas soluções.</p>
+					</section>
+
+					<!-- 4-Pillar Interactive Selector (Priority Order) -->
+					<div class="pillar-grid" id="pillars" role="tablist">
+						<!-- 1. Insurance -->
+						<div class="pillar-card active" role="tab" tabindex="0" aria-selected="true" data-tab="insurance" onclick="selectTab('insurance')">
+							<div>
+								<div class="pillar-icon"><i class="fa fa-shield"></i></div>
+								<h3 data-i18n="tab_1_title">Seguros</h3>
+							</div>
+							<span class="subtitle" data-i18n="tab_1_sub">Conheça as nossas melhor ofertas</span>
+						</div>
+
+						<!-- 2. Housing Services -->
+						<div class="pillar-card" role="tab" tabindex="0" aria-selected="false" data-tab="housing" onclick="selectTab('housing')">
+							<div>
+								<div class="pillar-icon"><i class="fa fa-home"></i></div>
+								<h3 data-i18n="tab_2_title">Habitação &amp; AL</h3>
+							</div>
+							<span class="subtitle" data-i18n="tab_2_sub">Alojamento Local, Arrendamento e Gestão</span>
+						</div>
+
+						<!-- 3. Taxi -->
+						<div class="pillar-card" role="tab" tabindex="0" aria-selected="false" data-tab="taxi" onclick="selectTab('taxi')">
+							<div>
+								<div class="pillar-icon"><i class="fa fa-taxi"></i></div>
+								<h3 data-i18n="tab_3_title">Serviço de Táxi</h3>
+							</div>
+							<span class="subtitle" data-i18n="tab_3_sub">Transfers Aeroporto, Tours e Levadas, Serviço Regular</span>
+						</div>
+
+						<!-- 4. Car Rentals -->
+						<div class="pillar-card" role="tab" tabindex="0" aria-selected="false" data-tab="rentacar" onclick="selectTab('rentacar')">
+							<div>
+								<div class="pillar-icon"><i class="fa fa-car"></i></div>
+								<h3 data-i18n="tab_4_title">Rent a Car</h3>
+							</div>
+							<span class="subtitle" data-i18n="tab_4_sub">Sem cartão de crédito nem taxas ocultas</span>
+						</div>
+					</div>
+
+					<!-- Dynamic Content Viewport -->
+					<div id="showcase-container" class="showcase-panel" role="tabpanel" aria-live="polite">
+						<!-- Populated automatically via JS -->
+					</div>
+
+					<!-- Why us (desktop only: fills the space below the panel) -->
+					<div class="trust-grid">
+						<div class="trust-item"><i class="fa fa-map-marker" aria-hidden="true"></i><div><h4 data-i18n="why_1_t">Apoio local</h4><p data-i18n="why_1_d">Estamos nos Prazeres, Arco da Calheta e Online, perto de si.</p></div></div>
+						<div class="trust-item"><i class="fa fa-comments-o" aria-hidden="true"></i><div><h4 data-i18n="why_2_t">Acompanhamento personalizado</h4><p data-i18n="why_2_d">Falamos consigo e encontramos a solução certa para cada caso.</p></div></div>
+						<div class="trust-item"><i class="fa fa-check-circle-o" aria-hidden="true"></i><div><h4 data-i18n="why_3_t">Disponibilidade</h4><p data-i18n="why_3_d">Estamos cá para lhe acompanhar em todo o momento, sempre.</p></div></div>
+						<div class="trust-item"><i class="fa fa-th-large" aria-hidden="true"></i><div><h4 data-i18n="why_4_t">Tudo num só contacto</h4><p data-i18n="why_4_d">Seguros, Imóveis, Táxi e Rent a Car com a mesma equipa.</p></div></div>
+					</div>
+
+					<!-- Contact banner -->
+					<div class="cta-banner">
+						<div>
+							<h3 data-i18n="cta_title">Precisa de ajuda?</h3>
+							<p data-i18n="cta_text">Fale connosco e indicamos a melhor solução para si.</p>
+						</div>
+						<div class="cta-actions">
+							<a href="tel:+351968377262" class="cta-btn cta-main"><i class="fa fa-phone" aria-hidden="true"></i><span>(+351) 968 377 262</span></a>
+							<a href="Contactos.html" class="cta-btn cta-ghost"><i class="fa fa-envelope-o" aria-hidden="true"></i><span data-i18n="cta_contacts">Todos os contactos</span></a>
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+			<!-- Sidebar (Kept Exactly As Provided) -->
+			<div id="sidebar">
+				<div class="inner">
+
+					<!-- Menu -->
+					<nav id="menu">
+						<header class="major">
+							<img src="images/logo.png" height="80" width="80" alt="Emprise Serviços Logo" /><br>
+							<h2>Serviços | Services</h2>
+						</header>
+						<ul>
+							<li><a href="Seguros.html">Seguros | Insurance</a></li>
+							<li><a href="AlojamentoLocal.html">Alojamento Local | Vacation Homes</a></li>
+							<li><a href="AlojamentoGestao.html">Gestão de Alojamentos | Property Management</a></li>
+							<li><a href="Taxi.html">Taxi Service</a></li>
+							<li><a href="RentaCar.html">Rent a Car</a></li>
+							<li><a href="Contactos.html">Contactos</a></li>
+						</ul>
+					</nav>
+					<section>
+						<header class="major">
+							<h2>Contactos | Contacts</h2>
+						</header>
+						<ul class="contact">
+							<li class="fa-envelope-o"><a href="mailto:empriseservicos@gmail.com">empriseservicos@gmail.com</a></li>
+							<li class="fa-phone">(+351) 291 100 095 | (+351) 291 606 115</li>
+							<li class="fa-phone">(+351) 968 377 262</li>
+							<li class="fa-home">
+								Caminho do Lombo da Rocha Nº133A<br />
+								9370-612<br />
+								Prazeres<br />
+							</li>
+							<li class="fa-home">
+								Rua Padre José Eduardo Faria Nº30<br />
+								9370-050<br />
+								Arco da Calheta<br />
+							</li>
+						</ul>
+					</section>
+
+					<footer id="footer">
+						<p class="copyright">Design by <a href="https://html5up.net">HTML5 UP</a></p>
+					</footer>
+
+				</div>
+			</div>
+			<!-- Sidebar -->
+
+		</div>
+
+		<!-- Scripts -->
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/skel.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
+		<script src="assets/js/main.js"></script>
+
+		<!-- Interactive Hub & Bilingual Engine -->
+		<script>
+			let currentLang = 'pt';
+			let currentTab = 'insurance';
+
+			const i18nStatic = {
+				pt: {
+					hero_title: 'Soluções integradas na Madeira, num só lugar.',
+					hero_subtitle: 'Selecione um dos nossos serviços abaixo para explorar as nossas soluções.',
+					badge_1: '01 · Destaque',
+					back_top: 'Ver outros serviços ↑',
+					why_1_t: 'Apoio local', why_1_d: 'Estamos nos Prazeres, Arco da Calheta e Online, perto de si.',
+					why_2_t: 'Acompanhamento personalizado', why_2_d: 'Falamos consigo e encontramos a solução certa para cada caso.',
+					why_3_t: 'Disponibilidade', why_3_d: 'Estamos cá para lhe acompanhar em todo o momento, sempre.',
+					why_4_t: 'Tudo num só contacto', why_4_d: 'Seguros, imóveis, táxi e rent a car com a mesma equipa.',
+					cta_title: 'Precisa de ajuda?', cta_text: 'Fale connosco e indicamos a melhor solução para si.', cta_contacts: 'Todos os contactos',
+					tab_1_title: 'Seguros',
+					tab_1_sub: 'Auto, casa, saúde, AL e empresas',
+					tab_2_title: 'Habitação & AL',
+					tab_2_sub: 'Alojamento Local, Arrendamento e Gestão',
+					tab_3_title: 'Serviço de Táxi',
+					tab_3_sub: 'Transfers Aeroporto, Tours e Levadas, Serviço Regular',
+					tab_4_title: 'Rent a Car',
+					tab_4_sub: 'Sem cartão de crédito nem taxas ocultas'
+				},
+				en: {
+					hero_title: 'Integrated services in Madeira, all in one place.',
+					hero_subtitle: 'Select one of our services below to explore more options.',
+					badge_1: '01 · Featured',
+					back_top: 'See other services ↑',
+					why_1_t: 'Local support', why_1_d: 'We are in Prazeres, Arco da Calheta and Online, close to you.',
+					why_2_t: 'Personal follow-up', why_2_d: 'We talk with you and find the right solution for each case.',
+					why_3_t: 'Availability', why_3_d: 'We are here to support you in every moment, always.',
+					why_4_t: 'One point of contact', why_4_d: 'Insurance, property, taxi and car rental with the same team.',
+					cta_title: 'Need help?', cta_text: 'Talk to us and we will recommend the best solution for you.', cta_contacts: 'All contacts',
+					tab_1_title: 'Insurance',
+					tab_1_sub: 'Car, home, health, rentals and business',
+					tab_2_title: 'Housing & Stays',
+					tab_2_sub: 'Vacation Homes, Long-Term & Management',
+					tab_3_title: 'Taxi Service',
+					tab_3_sub: 'Airport Transfers, Island Tours & Levadas, Regular Service',
+					tab_4_title: 'Rent a Car',
+					tab_4_sub: 'No credit card required, no hidden fees'
+				}
+			};
+
+			const tabContent = {
+				insurance: {
+					pt: {
+						title: 'Mediação de Seguros à Sua Medida',
+						desc: 'Simulações sem compromisso e soluções adaptáveis a si, para particulares, alojamento local e empresas.',
+						primaryBtn: { text: 'Pedir Simulação Gratuita', url: 'Seguros.html' },
+						secondaryBtn: { text: 'Ver Todos os Seguros', url: 'Seguros.html' },
+						cards: [
+							{ icon: 'fa-th-large', title: 'Todos os Seguros', text: 'Particulares, alojamento local e empresas: explore todas as soluções e peça a sua simulação.', linkText: 'Ver todos os seguros →', url: 'Seguros.html', featured: true },
+							{ icon: 'fa-car', title: 'Seguro Automóvel', text: 'Da cobertura obrigatória de responsabilidade civil à proteção completa de danos próprios, com assistência em viagem.', linkText: 'Simular Auto →', url: 'cotação-seguro-auto.html' },
+							{ icon: 'fa-home', title: 'Multirriscos Habitação', text: 'Proteja a sua casa e os seus bens contra incêndio, inundações e roubo, com assistência em emergências.', linkText: 'Simular Lar →', url: 'cotação-seguro-mr.html' },
+							{ icon: 'fa-heartbeat', title: 'Seguro Saúde', text: 'Acesso a uma vasta rede de profissionais de saúde, com planos ajustados a cada pessoa e à sua família.', linkText: 'Simular Saúde →', url: 'cotação-seguro-saude.html' },
+							{ icon: 'fa-building-o', title: 'Alojamento Local', text: 'Responsabilidade civil obrigatória e multirriscos para proteger o seu imóvel, o recheio e os hóspedes.', linkText: 'Simular AL →', url: 'Seguros.html#alojamento' },
+							{ icon: 'fa-briefcase', title: 'Seguros para Empresas', text: 'Acidentes de trabalho, saúde, frota e multirriscos. A cotação é feita por contacto direto.', linkText: 'Ver Soluções →', url: 'Seguros.html#empresas' }
+						]
+					},
+					en: {
+						title: 'Tailored Insurance Brokerage',
+						desc: 'No-commitment quotes and solutions tailored to you, for individuals, vacation rentals and businesses.',
+						primaryBtn: { text: 'Request Free Quote', url: 'Seguros.html' },
+						secondaryBtn: { text: 'Explore All Insurance', url: 'Seguros.html' },
+						cards: [
+							{ icon: 'fa-th-large', title: 'All Insurance', text: 'Individuals, vacation rentals and businesses: explore every solution and request your quote.', linkText: 'View all insurance →', url: 'Seguros.html', featured: true },
+							{ icon: 'fa-car', title: 'Car Insurance', text: 'From mandatory third-party liability to full own-damage protection, with roadside assistance.', linkText: 'Get Auto Quote →', url: 'cotação-seguro-auto.html' },
+							{ icon: 'fa-home', title: 'Home Multi-Risk', text: 'Protect your home and belongings against fire, flooding and theft, with help in emergencies.', linkText: 'Get Home Quote →', url: 'cotação-seguro-mr.html' },
+							{ icon: 'fa-heartbeat', title: 'Health Insurance', text: 'Access to a wide network of healthcare professionals, with plans tailored to each person and family.', linkText: 'Get Health Quote →', url: 'cotação-seguro-saude.html' },
+							{ icon: 'fa-building-o', title: 'Vacation Rental (AL)', text: 'Mandatory liability and multi-risk cover to protect your property, its contents and your guests.', linkText: 'Get AL Quote →', url: 'Seguros.html#alojamento' },
+							{ icon: 'fa-briefcase', title: 'Business Insurance', text: 'Workers’ compensation, health, fleet and multi-risk. Quotes are made by direct contact.', linkText: 'View Solutions →', url: 'Seguros.html#empresas' }
+						]
+					}
+				},
+				housing: {
+					pt: {
+						title: 'Alojamento Local, Arrendamento e Gestão',
+						desc: 'Quer procure férias na Madeira, arrendamento de longa duração ou gestão profissional do seu imóvel, tratamos de todo o processo.',
+						primaryBtn: { text: 'Ver Casas de Férias', url: 'AlojamentoLocal.html' },
+						secondaryBtn: { text: 'Gestão de Propriedades', url: 'AlojamentoGestao.html' },
+						cards: [
+							{ icon: 'fa-sun-o', title: 'Alojamento Local', text: 'Reserve diretamente connosco na Calheta e Madeira sem taxas extra de plataformas externas.', linkText: 'Explorar Alojamentos →', url: 'AlojamentoLocal.html' },
+							{ icon: 'fa-line-chart', title: 'Gestão de Alojamento Local', text: 'Rentabilize o seu imóvel sem preocupações: licenciamento, check-in, limpeza e gestão de reservas.', linkText: 'Saber Mais →', url: 'AlojamentoGestao.html' },
+							{ icon: 'fa-key', title: 'Arrendamento Habitacional e Comercial', text: 'Procura casa ou apartamento para arrendar? Acompanhamos todo o processo contratual e legal.', linkText: 'Falar Connosco →', url: 'Contactos.html' },
+							{ icon: 'fa-file-text-o', title: 'Gestão de Arrendamento Habitacional e Comercial', text: 'Divulgação, seleção de inquilinos e acompanhamento legal completo da sua fração arrendada.', linkText: 'Saber Mais →', url: 'AlojamentoGestao.html' }
+						]
+					},
+					en: {
+						title: 'Vacation Homes, Rentals & Property Management',
+						desc: 'Whether booking a Madeira holiday, seeking a long-term rental, or delegating property management, we handle every detail.',
+						primaryBtn: { text: 'View Vacation Homes', url: 'AlojamentoLocal.html' },
+						secondaryBtn: { text: 'Property Management', url: 'AlojamentoGestao.html' },
+						cards: [
+							{ icon: 'fa-sun-o', title: 'Vacation Homes (Direct Booking)', text: 'Stay in Calheta and across Madeira. Book directly with us and avoid extra third-party platform fees.', linkText: 'Browse Homes →', url: 'AlojamentoLocal.html' },
+							{ icon: 'fa-line-chart', title: 'Vacation Rental Management', text: 'Maximize your property revenue hassle-free: licensing, guest check-in, cleaning, and reservations.', linkText: 'Learn More →', url: 'AlojamentoGestao.html' },
+							{ icon: 'fa-key', title: 'Long-Term & Commercial Rentals', text: 'Looking for a residential apartment or commercial space? We manage the entire leasing process.', linkText: 'Contact Us →', url: 'Contactos.html' },
+							{ icon: 'fa-file-text-o', title: 'Long-Term Lease Management', text: 'Tenant sourcing, marketing, and complete legal administration for your rental property.', linkText: 'Learn More →', url: 'AlojamentoGestao.html' }
+						]
+					}
+				},
+				taxi: {
+					pt: {
+						title: 'Serviço de Táxi e Transfers na Madeira',
+						desc: 'Conhecemos cada estrada e trilho da ilha. Transporte pontual, confortável e flexível a qualquer hora.',
+						primaryBtn: { text: 'Ver Serviços de Táxi', url: 'Taxi.html' },
+						secondaryBtn: { text: 'Agendar Transfer', url: 'Taxi.html' },
+						cards: [
+							{ icon: 'fa-taxi', title: 'Serviço Regular', text: 'Precisa de um táxi para as suas deslocações do dia a dia? Contacte-nos e levamo-lo a qualquer destino, com conforto e pontualidade.', linkText: 'Pedir Táxi →', url: 'Taxi.html' },
+							{ icon: 'fa-plane', title: 'Transfers Aeroporto (FNC)', text: 'Recolha pontual no Aeroporto da Madeira diretamente para o seu alojamento na Calheta ou qualquer ponto da ilha.', linkText: 'Reservar Transfer →', url: 'Taxi.html' },
+							{ icon: 'fa-map-o', title: 'Tours Privados pela Ilha', text: 'Roteiros personalizados pelos miradouros, vilas e paisagens icónicas da Madeira ao seu ritmo.', linkText: 'Contactar →', url: 'Taxi.html' },
+							{ icon: 'fa-compass', title: 'Levadas e Trilhos', text: 'Transporte de ida e volta para o início e fim das principais caminhadas e levadas da Madeira.', linkText: 'Planear Caminhada →', url: 'Taxi.html' }
+						]
+					},
+					en: {
+						title: 'Madeira Taxi & Private Transfers',
+						desc: 'We know every road and trail on the island. Punctual, comfortable, and flexible transport whenever you need it.',
+						primaryBtn: { text: 'Explore Taxi Services', url: 'Taxi.html' },
+						secondaryBtn: { text: 'Book a Transfer', url: 'Taxi.html' },
+						cards: [
+							{ icon: 'fa-taxi', title: 'Regular Service', text: 'Need a taxi for everyday trips? Contact us and we will take you wherever you need to go, comfortably and on time.', linkText: 'Request a Taxi →', url: 'Taxi.html' },
+							{ icon: 'fa-plane', title: 'Airport Transfers (FNC)', text: 'Punctual pick-up from Madeira Airport straight to your accommodation in Calheta or anywhere on the island.', linkText: 'Book Airport Transfer →', url: 'Taxi.html' },
+							{ icon: 'fa-map-o', title: 'Private Island Tours', text: 'Custom sightseeing tours covering Madeira’s best viewpoints, coastal villages, and mountain peaks.', linkText: 'Contact →', url: 'Taxi.html' },
+							{ icon: 'fa-compass', title: 'Levadas & Trail Drop-offs', text: 'Hassle-free drop-off and pick-up at trailheads so you can hike point-to-point walks with ease.', linkText: 'Plan Your Hike →', url: 'Taxi.html' }
+						]
+					}
+				},
+				rentacar: {
+					pt: {
+						title: 'Rent a Car Sem Complicações',
+						desc: 'Descubra a Madeira com total liberdade. Condições transparentes pensadas para uma viagem sem stress.',
+						primaryBtn: { text: 'Ver Viaturas Disponíveis', url: 'RentaCar.html' },
+						secondaryBtn: { text: 'Pedir Disponibilidade', url: 'RentaCar.html' },
+						cards: [
+							{ icon: 'fa-credit-card', title: 'Sem Cartão de Crédito', text: 'Alugue facilmente sem bloqueios avultados no cartão de crédito e com pagamento apenas na entrega.', linkText: 'Ver Condições →', url: 'RentaCar.html' },
+							{ icon: 'fa-check-circle-o', title: 'Sem Taxas Ocultas', text: 'Cancelamento gratuito, sem limites de idade restritivos e apenas com a sua carta de condução.', linkText: 'Escolher Carro →', url: 'RentaCar.html' },
+							{ icon: 'fa-road', title: 'Entrega Flexível', text: 'Seja uma escapadinha rápida ou férias prolongadas, adaptamos o aluguer à sua estadia na ilha.', linkText: 'Reservar Agora →', url: 'RentaCar.html' }
+						]
+					},
+					en: {
+						title: 'Hassle-Free Rent a Car',
+						desc: 'Discover Madeira with total freedom. Transparent rental terms built around a stress-free holiday.',
+						primaryBtn: { text: 'View Available Cars', url: 'RentaCar.html' },
+						secondaryBtn: { text: 'Check Availability', url: 'RentaCar.html' },
+						cards: [
+							{ icon: 'fa-credit-card', title: 'No Credit Card Required', text: 'Rent easily without heavy credit card deposits—pay conveniently only upon vehicle delivery.', linkText: 'See Rental Terms →', url: 'RentaCar.html' },
+							{ icon: 'fa-check-circle-o', title: 'Zero Hidden Costs', text: 'No cancellation fees, no restrictive age limits, and rent with just your valid driver’s license.', linkText: 'Browse Vehicles →', url: 'RentaCar.html' },
+							{ icon: 'fa-road', title: 'Flexible Duration & Delivery', text: 'Whether for a quick getaway or an extended stay, our rentals are tailored around your itinerary.', linkText: 'Book Now →', url: 'RentaCar.html' }
+						]
+					}
+				}
+			};
+
+			function renderPanel() {
+				const data = tabContent[currentTab][currentLang];
+				const container = document.getElementById('showcase-container');
+
+				const cardsHtml = data.cards.map(card => `
+					<div class="sub-item${card.featured ? ' sub-item-gold' : ''}">
+						<div>
+							<h4><i class="fa ${card.icon}"></i> ${card.title}</h4>
+							<p>${card.text}</p>
+						</div>
+						<a href="${card.url}" class="sub-link">${card.linkText}</a>
+					</div>
+				`).join('');
+
+				container.innerHTML = `
+					<div class="panel-header">
+						<div>
+							<h2>${data.title}</h2>
+							<p>${data.desc}</p>
+						</div>
+						<div class="panel-cta-group">
+							<a href="${data.primaryBtn.url}" class="button btn-navy">${data.primaryBtn.text}</a>
+							<a href="${data.secondaryBtn.url}" class="button btn-outline">${data.secondaryBtn.text}</a>
+						</div>
+					</div>
+					<div class="sub-grid">
+						${cardsHtml}
+					</div>
+					<a href="#pillars" class="back-top" onclick="document.getElementById('pillars').scrollIntoView({behavior:'smooth',block:'start'});return false;">${i18nStatic[currentLang].back_top}</a>
+				`;
+			}
+
+			function selectTab(tabKey) {
+				currentTab = tabKey;
+				document.querySelectorAll('.pillar-card').forEach(el => {
+					const on = el.getAttribute('data-tab') === tabKey;
+					el.classList.toggle('active', on);
+					el.setAttribute('aria-selected', on);
+				});
+				renderPanel();
+
+				const panel = document.getElementById('showcase-container');
+				const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+				// Soft fade on tab change only (Web Animations API, so page resize/scroll can never replay it)
+				if (!reduce && panel.animate) {
+					panel.animate(
+						[{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+						{ duration: 280, easing: 'ease' }
+					);
+				}
+
+				// On mobile the panel is below the cards: bring it into view so the change is noticed
+				const top = panel.getBoundingClientRect().top;
+				if (top > window.innerHeight * 0.6 || top < 0) {
+					panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+				}
+			}
+
+			function setLanguage(lang) {
+				currentLang = lang;
+				document.documentElement.lang = lang;
+
+				document.querySelectorAll('.lang-btn').forEach(btn => {
+					btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+				});
+
+				document.querySelectorAll('[data-i18n]').forEach(el => {
+					const key = el.getAttribute('data-i18n');
+					if (i18nStatic[lang][key]) {
+						el.textContent = i18nStatic[lang][key];
+					}
+				});
+
+				renderPanel();
+			}
+
+			// Keyboard accessibility for cards
+			document.querySelectorAll('.pillar-card').forEach(card => {
+				card.addEventListener('keydown', (e) => {
+					if (e.key === 'Enter' || e.key === ' ') {
+						e.preventDefault();
+						selectTab(card.getAttribute('data-tab'));
+					}
+				});
+			});
+
+			// Initial render
+			renderPanel();
+		</script>
+
+	</body>
+</html>

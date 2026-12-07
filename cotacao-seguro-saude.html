@@ -51,11 +51,11 @@
 			.qf-field-error { display:none; margin:.4rem 0 0; font-size:.85rem; color:var(--error); font-weight:600; }
 
 			/* Coverage reference tab / drawer */
-			.qf-tab-wrap { margin:.5rem 0 .85rem; }
-			.qf-tab-btn { display:inline-flex; align-items:center; gap:.45rem; padding:.5rem .9rem; font-size:.9rem; font-weight:600; color:var(--blue); background:var(--blue-soft); border:1px solid #b8c9e0; border-radius:6px 6px 0 0; cursor:pointer; }
+			.qf-tab-wrap { margin:.5rem 0 .85rem; max-width:100%; box-sizing:border-box; }
+			.qf-tab-btn { display:inline-flex; align-items:center; gap:.45rem; max-width:100%; height:auto; line-height:1.35; white-space:normal; text-align:left; box-sizing:border-box; padding:.55rem .9rem; font-size:.9rem; font-weight:600; color:var(--blue); background:var(--blue-soft); border:1px solid #b8c9e0; border-radius:6px 6px 0 0; cursor:pointer; }
 			.qf-tab-btn[aria-expanded="false"] { border-radius:6px; }
 			.qf-tab-btn:hover { background:#dce7f5; }
-			.qf-tab-panel { display:none; border:1px solid #b8c9e0; border-radius:0 6px 6px 6px; background:#fff; padding:.75rem; }
+			.qf-tab-panel { display:none; max-width:100%; box-sizing:border-box; border:1px solid #b8c9e0; border-radius:0 6px 6px 6px; background:#fff; padding:.75rem; }
 			.qf-tab-panel img { display:block; max-width:100%; height:auto; border-radius:4px; }
 
 			/* Consent + submit */
@@ -179,11 +179,11 @@
 											</div>
 											<div>
 												<input type="checkbox" id="Cobertura_2" name="CoberturasSaude" value="Mais (inclui Ambulatório)" />
-												<label for="Cobertura_2">Mais (inclui Ambulatório)</label>
+												<label for="Cobertura_2">Mais</label>
 											</div>
 											<div>
 												<input type="checkbox" id="Cobertura_3" name="CoberturasSaude" value="Top (inclui Ambulatório)" />
-												<label for="Cobertura_3">Top (inclui Ambulatório)</label>
+												<label for="Cobertura_3">Top</label>
 											</div>
 										</div>
 										<p class="qf-field-error" id="coberturasError">Selecione pelo menos uma cobertura. | Please select at least one coverage.</p>
@@ -385,4 +385,4 @@
 		</script>
 
 	</body>
-</html>
+</html>[cite: 2, 3]

@@ -1,88 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"> 
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-<url>
-  <loc>http://empriseservicos.com/</loc>
-  <lastmod>2017-07-11T11:04:30+00:00</lastmod>
-  <changefreq>daily</changefreq>
-  <priority>1.00</priority>
-</url>
-<url>
-  <loc>http://empriseservicos.com/index.html</loc>
-  <lastmod>2017-07-11T11:04:30+00:00</lastmod>
-  <changefreq>daily</changefreq>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>http://empriseservicos.com/SeguroAuto.html</loc>
-  <lastmod>2017-07-11T11:04:30+00:00</lastmod>
-  <changefreq>daily</changefreq>
-  <priority>0.10</priority>
-</url>
-<url>
-  <loc>http://empriseservicos.com/SeguroSaude.html</loc>
-  <lastmod>2017-07-11T11:04:30+00:00</lastmod>
-  <changefreq>daily</changefreq>
-  <priority>0.10</priority>
-</url>
-<url>
-  <loc>http://empriseservicos.com/SeguroLar.html</loc>
-  <lastmod>2017-07-11T11:04:30+00:00</lastmod>
-  <changefreq>daily</changefreq>
-  <priority>0.10</priority>
-</url>
-<url>
-  <loc>http://empriseservicos.com/AlojamentoLocal.html</loc>
-  <lastmod>2017-07-11T11:04:30+00:00</lastmod>
-  <changefreq>daily</changefreq>
-  <priority>0.70</priority>
-</url>
-<url>
-  <loc>http://empriseservicos.com/AlojamentoGestao.html</loc>
-  <lastmod>2017-07-11T11:04:30+00:00</lastmod>
-  <changefreq>daily</changefreq>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>http://empriseservicos.com/Taxi.html</loc>
-  <lastmod>2017-07-11T11:04:30+00:00</lastmod>
-  <changefreq>daily</changefreq>
-  <priority>0.50</priority>
-</url>
-<url>
-  <loc>http://empriseservicos.com/RentaCar.html</loc>
-  <lastmod>2017-07-11T11:04:30+00:00</lastmod>
-  <changefreq>daily</changefreq>
-  <priority>0.90</priority>
-</url>
-<url>
-  <loc>http://empriseservicos.com/Contactos.html</loc>
-  <lastmod>2017-07-11T11:04:30+00:00</lastmod>
-  <changefreq>daily</changefreq>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>http://empriseservicos.com/SimularVida.html</loc>
-  <lastmod>2017-07-11T11:04:30+00:00</lastmod>
-  <changefreq>daily</changefreq>
-  <priority>0.1</priority>
-</url>
-<url>
-  <loc>http://empriseservicos.com/SimularAcidentes.html</loc>
-  <lastmod>2017-07-11T11:04:30+00:00</lastmod>
-  <changefreq>daily</changefreq>
-  <priority>0.1</priority>
-</url>
-<url>
-  <loc>http://empriseservicos.com/SimularSaude.html</loc>
-  <lastmod>2017-07-11T11:04:30+00:00</lastmod>
-  <changefreq>daily</changefreq>
-  <priority>0.1</priority>
-</url>
-<url>
-  <loc>http://empriseservicos.com/SimularSaudeDentaria.html</loc>
-  <lastmod>2017-07-11T11:04:30+00:00</lastmod>
-  <changefreq>daily</changefreq>
-  <priority>0.1</priority>
-</url>
+  <url>
+    <loc>http://empriseservicos.com/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>http://empriseservicos.com/index.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://empriseservicos.com/Seguros.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>http://empriseservicos.com/AlojamentoLocal.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>http://empriseservicos.com/AlojamentoGestao.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>http://empriseservicos.com/Taxi.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>http://empriseservicos.com/RentaCar.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>http://empriseservicos.com/Contactos.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>http://empriseservicos.com/cotacao-seguro-auto.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>http://empriseservicos.com/cotacao-seguro-mr.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>http://empriseservicos.com/cotacao-seguro-saude.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
 </urlset>
